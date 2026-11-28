@@ -44,4 +44,4 @@ Useful checks are: zero recorded overlaps throughout the whole-object sequence; 
 
 This is an inspectable fixture, not a production renderer or a performance benchmark. It uses fixed horizontal camera positions and logical geometry; it does not establish zoom, multitouch, responsive-layout equivalence in a real world, every animation frame, or general accessibility conformance. Delayed retrieval is simulated by a step transition, not a request or timer. Browser/device checks actually performed belong in the repository's validation record.
 
-The colors, objects and sample prose were created for this example. They do not reproduce a NUDISCO world or define a shared design system. New example material follows der's MIT license; external works retain their own rights.
+The colors, objects and sample prose were created for this example. They do not reproduce a world from the nudiscoverse or define a shared design system. New example material follows der's MIT license; external works retain their own rights.
