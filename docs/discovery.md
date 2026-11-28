@@ -1,49 +1,50 @@
-# nudisco ai der — passive discovery evidence
+# nudisco ai der — source, compatibility and discovery
 
-Reviewed November 27, 2026 (Pacific). This is evidence for plausible discovery mechanisms, not proof of inclusion. Public pages and source were read; no submission, outreach, ping or listing request was made.
+Use this guide when finding a copy of der, comparing a catalogue entry with its source, or choosing material to reuse. Version 0.4.0 adds a local source inspector and an offline publishing starter inside the existing collection.
 
-## What each route can expose
+## Identify the source
 
-| Route | Material and observed mechanism | Evidence boundary |
+- Project: **nudisco ai der**; publisher: **nudisco ai**.
+- Source repository: [nudisco-ai/nudisco-ai-der](https://github.com/nudisco-ai/nudisco-ai-der).
+- Machine identity: `nudisco-ai-der` in all three plugin manifests.
+- License: MIT for the new der material, with the scope explained in [README.md](../README.md).
+
+The portable, Codex and Claude manifests are compatibility descriptions of one plugin. Cursor rules, n8n templates, examples and local tools have separate use instructions; finding them in the repository does not install or run them. Read the relevant file and check its version before reuse.
+
+A catalogue can retain an older snapshot or describe only part of a repository. Compare its source link and version with the actual files. An archive's checksums establish its internal bytes; they do not establish who published it or prove that the code works in a particular client.
+
+## Choose the relevant material
+
+| Need | Start here | Evidence boundary |
 | --- | --- | --- |
-| Agent Plugins Marketplace | Plugin manifests and SKILL.md; repository metadata/search, Git-tree inspection and publisher expansion. Variants merge into one plugin. | Public source and documentation exist. Search budgets and optional code-search access limit coverage; der has no verified listing. |
-| OpenAPI Catalog | Public OpenAPI files found through GitHub search, then validated and converted into endpoint documentation. | Operator describes the mechanism and uses stars as a quality signal. Der's historical subset is not a verified full contract or guaranteed accepted input. |
-| markdownregistry | Agent/project Markdown and .mdc files in repositories discovered through skill-related topic and README queries. | Published September methods have star floors, capped recent results and per-repository limits. Several file types share this acquisition route. |
-| AutomationFlows | n8n JSON mined through GitHub code search, topics and other public sources. | Operator describes validation and duplicate filtering; production miner code was not inspected. |
-| Automation Hub | A repository crawler searches for n8n workflow repositories and creates named repository records. | Public provider code inspected: at most ten new repos per run, no pagination, no explicit star floor in that provider. |
+| An agent workflow | [Seven skills](../README.md#agent-skills) and [client notes](validation.md) | Text structure is checked locally; native client loading remains separate. |
+| A manual n8n read | [Workflow instructions](../workflows/README.md) | Supported templates are inactive public-read examples; native import and live execution remain unverified here. |
+| Local site review | [Site inspector](site-inspector.md) | Static patterns and inspection limits, not a deployed privacy assessment. |
+| A reusable page or demonstration | [Offline examples](../examples/README.md) | Original local examples with stated scope and no automatic plugin execution. |
+| API documentation | [Historical OpenAPI subset](../openapi.json) | The service-owned document is authoritative; this subset is not a verified current contract. |
 
-Primary references: [Agent Plugins Marketplace](https://github.com/IchenDEV/agent-plugin-mkt#how-automatic-discovery-works), [OpenAPI Catalog methodology](https://openapicatalog.com/about), [Markdown methods and examples](markdown-discovery.md), [n8n methods and examples](n8n-discovery.md).
+## Read discovery status accurately
 
-## Decisions for this collection
+- **Format reviewed:** material has the checked structure; runtime behavior remains separate.
+- **Discovery mechanism documented:** a catalogue describes or implements an acquisition method.
+- **Repository indexed:** an external index was observed to contain this exact repository.
+- **Public listing verified:** a specific public entry was observed with its title, source and URL.
+- **Not found / not checked:** report the actual search scope; absence from a limited search does not establish exclusion.
 
-The six original skills and API subset stay intact. Repository instructions, two focused Cursor rules and a sourced design reference are useful even without a listing. Three optional manual n8n workflows supply material for a different class of cataloguer. Version 0.3.0 adds workflow-publication review and synthetic offline examples inside the same repository. A distinct new skill can supply another item through an existing skill route; the examples do not establish a new acquisition channel. Der uses the existing public services and adds no new service or machine embassy.
+No independent listing is claimed for this update. Publishing source, loading a plugin and appearing in an external catalogue are separate events. Der's local tools neither submit records nor contact catalogues.
 
-Earlier suggestions described Markdown discovery as broadly strong. The more precise conclusion is **format recognized; repository discovery conditional**. The September markdownregistry method includes minimum-star filters, and more recognized files do not make a new repository eligible under those queries. Its production November configuration was not independently established. Do not manufacture stars or updates to work around those limits.
+## Retained catalogue research
 
-Custom subagents were considered. A public category exists, but the current skills already cover the useful tasks. No redundant wrappers were added. Separate package registries, directory applications and scheduled checking are outside this passive release.
+The following notes retain the November 27, 2026 (Pacific) source review. Catalogue production behavior and inclusion were not rechecked for 0.4.0. They explain what a reader may encounter, not a guarantee that any catalogue contains this repository.
 
-## Honest repository metadata
+| Catalogue or route | What the earlier review established | Limits |
+| --- | --- | --- |
+| Agent Plugins Marketplace | Public documentation and source describe repository searches, Git-tree inspection and merging of manifest variants. | Search budgets and optional code-search access constrain coverage. |
+| OpenAPI Catalog | The operator describes finding public OpenAPI files through GitHub search and validating them. | The historical der subset is not a verified full contract or guaranteed accepted input. |
+| markdownregistry | Published methods recognize several agent/project Markdown formats and `.mdc` files. | The reviewed September method had star floors, capped results and per-repository limits; later production settings were not established. |
+| AutomationFlows | The operator describes n8n workflow discovery and duplicate filtering. | Its production miner implementation was not inspected. |
+| Automation Hub | Public provider code describes a bounded repository crawl. | The reviewed provider had a ten-repository limit per run and no pagination; that does not establish coverage. |
 
-Public repository name: `nudisco-ai-der`.
+References: [Agent Plugins Marketplace methods](https://github.com/IchenDEV/agent-plugin-mkt#how-automatic-discovery-works), [OpenAPI Catalog methodology](https://openapicatalog.com/about), [Markdown format research](markdown-discovery.md), and [n8n research](n8n-discovery.md).
 
-Repository description observed during the November 27 review:
-
-> nudisco ai der: privacy-first agent skills and manual n8n workflows for independent publishing, public reading APIs and immersive interfaces.
-
-Observed topics: `agent-skills`, `agent-plugins`, `claude-code-plugin`, `n8n-workflow`, `openapi`, `privacy`, `static-sites`.
-
-These describe actual material and were checked against the [public repository metadata](https://api.github.com/repos/nudisco-ai/nudisco-ai-der). The n8n and Markdown research documents explain which discovery queries they match. Use one repository and one consistent publisher identity.
-
-## Status vocabulary
-
-- **Format reviewed:** material has the documented structure; runtime behavior remains separate.
-- **Discovery mechanism documented:** a cataloguer describes or implements a matching acquisition path.
-- **Repository indexed:** an external index is observed to contain this exact repository.
-- **Public listing verified:** an independently generated page is observed with its exact title, source and URL.
-- **Not found / not checked:** record the actual search scope without treating absence as exclusion.
-
-No der ingestion or public listing was verified in this release's review. Success remains independently generated public records bearing **nudisco ai**, with useful material behind them. Real changes and validation are maintenance; empty commits, repeated artificial releases, fake downloads and cloned filler are not.
-
-## Prior qualitative research
-
-The 0.1.0 handoff includes community discussions about crowded auto-indexed directories, lost attribution, token consumption and reviewing code before installation. Those historical anecdotes informed the original compact, inspectable design. They were not reverified here and are not evidence that a new der format will be accepted. Current technical conclusions above rely on the primary sources and public implementation linked in these documents.
+Use accurate names, descriptions and source links wherever this material is described. Report observed behavior and useful corrections through ordinary project maintenance. Third-party popularity metrics and catalogue placement are not compatibility or security evidence.

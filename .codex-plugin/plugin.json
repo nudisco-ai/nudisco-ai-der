@@ -1,7 +1,7 @@
 {
   "name": "nudisco-ai-der",
-  "version": "0.3.0",
-  "description": "nudisco ai der: privacy-first agent skills, manual n8n workflows, and practical references for independent web publishing.",
+  "version": "0.4.0",
+  "description": "nudisco ai der: privacy-first agent skills, manual n8n workflows, and offline tools for independent web publishing.",
   "author": {
     "name": "nudisco ai",
     "url": "https://nudisco-ai.whoismister-e.workers.dev/"
@@ -23,6 +23,6 @@
   "interface": {
     "displayName": "nudisco ai der",
     "shortDescription": "Privacy-first skills and manual n8n workflows",
-    "longDescription": "Seven text-only agent skills from nudisco ai, including workflow publication review, plus separately used Cursor rules, a scoped design reference, manual n8n templates and offline examples. No hooks or automatic requests."
+    "longDescription": "Seven text-only agent skills from nudisco ai, plus separately used local site inspection, Cursor rules, a scoped design reference, manual n8n templates and offline publishing examples. No hooks or automatic requests."
   }
 }

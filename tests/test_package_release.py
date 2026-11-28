@@ -51,7 +51,7 @@ class NudiscoAiPublicReleaseTests(unittest.TestCase):
         self.assertEqual(first.read_bytes(), second.read_bytes())
         result = verify(first)
         self.assertEqual(result['public_files'], len(PUBLIC_FILES))
-        self.assertEqual(result['version'], '0.3.0')
+        self.assertEqual(result['version'], '0.4.0')
         with zipfile.ZipFile(first) as archive:
             self.assertEqual(set(archive.namelist()),
                              {f'{ARCHIVE_ROOT}/{name}' for name in PUBLIC_FILES} |

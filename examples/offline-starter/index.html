@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small, self-contained publishing starter from nudisco ai. Make room for your own notes, projects and ideas.">
+  <meta name="author" content="nudisco ai">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Small hours — an offline starter by nudisco ai</title>
+  <style>
+    :root {
+      --paper: #f6f2e9;
+      --ink: #203b42;
+      --muted: #4f6062;
+      --line: #b7bdb4;
+      --soft: #e5eadf;
+      --accent: #97471e;
+      --focus: #005f80;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; text-decoration-thickness: .09em; text-underline-offset: .22em; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; border-radius: 2px; }
+    .skip-link { position: absolute; z-index: 2; left: 1rem; top: .6rem; padding: .65rem 1rem; color: var(--paper); background: var(--ink); transform: translateY(-200%); }
+    .skip-link:focus { transform: none; color: white; }
+    .page { width: min(69rem, calc(100% - 3rem)); margin-inline: auto; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.6rem; border-bottom: 1px solid var(--line); }
+    .wordmark { font: bold 1.35rem/1.2 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; padding: 0; margin: 0; list-style: none; font-size: .88rem; }
+    nav a { display: inline-block; padding-block: .35rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 4rem; align-items: end; padding-block: 4.5rem 4rem; }
+    .eyebrow { margin: 0 0 1.3rem; color: var(--accent); font: 600 .75rem/1.5 ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace; letter-spacing: .11em; text-transform: uppercase; }
+    h1 { max-width: 12ch; margin: 0; font: normal clamp(3rem, 7vw, 5.6rem)/1.03 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
+    .lead { max-width: 45ch; margin: 1.5rem 0 1.8rem; color: var(--muted); font-size: 1.05rem; }
+    .read-link { display: inline-block; padding: .65rem 0; font-size: .92rem; font-weight: 650; }
+    .margin-note { padding: 1.6rem; background: var(--soft); border: 1px solid var(--line); border-radius: 1px 2.5rem 1px 1px; }
+    .margin-note p { margin: 0; font-size: .87rem; }
+    .margin-note .edition { padding-bottom: 2.4rem; color: var(--muted); font: .72rem/1.5 ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace; letter-spacing: .07em; }
+    .margin-note strong { display: block; margin-bottom: .7rem; font: normal 1.65rem/1.15 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+    .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.25rem; border-block: 1px solid var(--line); }
+    .section-heading h2 { margin: 0; font-size: .87rem; font-weight: 650; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: .77rem; }
+    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; padding-block: 2.7rem 3rem; }
+    article { min-width: 0; }
+    article + article { padding-left: 3rem; border-left: 1px solid var(--line); }
+    .note-label { margin: 0 0 .9rem; color: var(--accent); font: .73rem/1.5 ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace; letter-spacing: .06em; }
+    h3 { margin: 0 0 1rem; font: normal 2rem/1.15 Georgia, "Times New Roman", serif; letter-spacing: -.03em; }
+    article p { max-width: 49ch; margin: 0 0 1rem; color: var(--muted); font-size: .94rem; }
+    .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; padding-block: 2.5rem 3.3rem; border-top: 1px solid var(--line); }
+    .about h2 { margin: 0; font: normal 2.15rem/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    .about p { margin: 0 0 1rem; max-width: 56ch; color: var(--muted); font-size: .94rem; }
+    .about p:last-child { margin-bottom: 0; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7rem 2rem; padding-block: 1.35rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+    footer p { margin: 0; }
+    @media (max-width: 720px) {
+      .page { width: calc(100% - 2rem); }
+      .masthead { padding-block: 1.2rem; }
+      .hero { grid-template-columns: 1fr; gap: 2rem; padding-block: 3rem; }
+      .margin-note { max-width: 26rem; }
+      .margin-note .edition { padding-bottom: 1.2rem; }
+      .notes { grid-template-columns: 1fr; gap: 1.8rem; padding-block: 2rem; }
+      article + article { padding: 1.8rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
+      .about { grid-template-columns: 1fr; gap: 1.3rem; padding-block: 2rem; }
+    }
+    @media (max-width: 360px) {
+      .masthead { align-items: flex-start; flex-direction: column; gap: .5rem; }
+      nav ul { gap: 1rem; }
+    }
+    @media print {
+      body { color: #111; background: white; font-size: 11pt; }
+      .page { width: 100%; }
+      .skip-link, nav, .read-link, footer a { display: none; }
+      .hero { padding-block: 1.5rem; gap: 2rem; }
+      h1 { font-size: 38pt; }
+      .margin-note { background: none; }
+      article, .about, .margin-note { break-inside: avoid; }
+      .notes, .about { gap: 2rem; padding-block: 1.5rem; }
+      article + article { padding-left: 2rem; }
+      p { orphans: 3; widows: 3; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="masthead" id="top">
+      <span class="wordmark">small hours</span>
+      <nav aria-label="Main navigation">
+        <ul><li><a href="#notes">Notes</a></li><li><a href="#about">About</a></li></ul>
+      </nav>
+    </header>
+    <!-- friendship is magic -->
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">An independent little page</p>
+          <h1 id="page-title">Small things,<br>kept well.</h1>
+          <p class="lead">A place for unfinished thoughts, useful discoveries, and the things we want to return to.</p>
+          <a class="read-link" href="#notes">Read the notes <span aria-hidden="true">↘</span></a>
+        </div>
+        <aside class="margin-note" aria-label="A note in the margin">
+          <p class="edition">FROM THE MARGIN / 001</p>
+          <p><strong>A little room<br>goes a long way.</strong>A page can be small and still have something to say. There is no hurry to fill every corner.</p>
+        </aside>
+      </section>
+      <section id="notes" aria-labelledby="notes-title">
+        <div class="section-heading">
+          <h2 id="notes-title">Notes from here</h2>
+          <p>Two small beginnings</p>
+        </div>
+        <div class="notes">
+          <article aria-labelledby="space-title">
+            <p class="note-label">01 / ATTENTION</p>
+            <h3 id="space-title">Leave some space.</h3>
+            <p>A clear page gives an idea somewhere to land. Let the words take their time. Leave a margin. Give the reader an easy place to begin.</p>
+            <p>The next addition can wait until it has a reason to be here.</p>
+          </article>
+          <article aria-labelledby="keep-title">
+            <p class="note-label">02 / CONTINUITY</p>
+            <h3 id="keep-title">Keep what matters.</h3>
+            <p>A useful note does not need to be a finished argument. It can be a question, a careful observation, or a small thing that made the day easier.</p>
+            <p>Write enough that a future reader can pick up the thread. That reader might be you.</p>
+          </article>
+        </div>
+      </section>
+      <section class="about" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">A page of your own.</h2>
+        <div>
+          <p>This is a small publishing starter from nudisco ai. The words are sample material, ready to make way for yours.</p>
+          <p>Keep a notebook, introduce a project, or collect a few things you have learned. Start with what you want to say.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Starter material by nudisco ai · part of nudisco ai der</p>
+      <a href="#top">Back to the beginning <span aria-hidden="true">↑</span></a>
+    </footer>
+  </div>
+</body>
+</html>

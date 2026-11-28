@@ -8,6 +8,12 @@ The separate workflow-publication fixtures are fictional inspection data, includ
 
 The immersive-rendering example executes local JavaScript only when opened in a browser. It is separate from plugin loading, uses synthetic content, and requests no external resources or persistent browser storage. Its content policy restricts remote loading. Browser checks and their scope are recorded in [validation](docs/validation.md); they do not certify unrelated sites or every browser.
 
+The offline publishing starter contains local HTML and CSS, with no scripts or external assets. Its source is independently reusable. Hosting configuration, browser behavior and changes made after copying it require their own review.
+
+The manually run [site inspector](docs/site-inspector.md) reads selected local source as data. It has no network client and does not launch a browser, import inspected JavaScript, follow detected URLs, or modify inspected files. It uses bounded file/traversal budgets and reports unsupported or skipped coverage honestly. Reports contain relative paths, lines and fixed explanations; source excerpts and destination values are omitted, but filenames can still reveal private information. Review a report before sharing it. A pattern match is not proof of execution, and zero matches are not a privacy guarantee.
+
+Rendering regression checks execute only the repository's reviewed demo script in Node with small DOM doubles. The harness is a test fixture, not a sandbox for third-party JavaScript. It does not establish native layout, focus behavior or accessibility conformance.
+
 The validator and packer are maintainer tools with no network operations. The packer accepts only reviewed public paths and refuses extra files rather than guessing whether they are safe. Keep tokens, authoring stores, private handoffs, personal source exports and unrelated artwork outside this repository.
 
 Report a suspected problem through the repository's security reporting channel if available, or use an issue for a non-sensitive problem. Never publish secrets or private records in an issue. No independent security certification or universal privacy guarantee is claimed.

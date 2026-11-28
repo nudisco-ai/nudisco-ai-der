@@ -11,16 +11,16 @@ Maintain a small collection of useful, inspectable material for independent web 
 
 ## Layout and change discipline
 
-- `skills/` contains seven text workflows. Manifest variants describe one plugin identity and share the collection version. Unchanged skills keep their individual version metadata; 0.3.0 retains the original six skill files unchanged and adds workflow publication review at its own 0.1.0 version.
+- `skills/` contains seven text workflows. Manifest variants describe one plugin identity and share the collection version. Unchanged skills keep their individual version metadata; 0.4.0 retains all seven skill files at their existing 0.1.0 versions.
 - `.cursor/rules/` contains separately reusable Cursor project rules. `CLAUDE.md` imports this file; keep shared contributor instructions here.
 - Workflow JSON files are separate, manually imported examples. Preserve their explicit execution model, bounded public reads, and lack of credentials, schedules, or outbound notifications.
 - `examples/` contains separately opened or inspected synthetic material. Workflow review fixtures are data, not supported import templates; keep them outside `workflows/n8n/`. Keep the browser demonstration local, without external assets or persistent state. Optional examples must not be hidden prerequisites for a standalone skill.
-- `tools/` and `tests/` are maintainer-side offline validation code. They must not call APIs, submit catalogue entries, or publish artifacts as a side effect.
+- `tools/` contains manually run offline utilities: local site inspection and repository validation/packaging. `tests/` exercises their stated boundaries. They must not call APIs, submit catalogue entries, or publish artifacts as a side effect. The site inspector must treat selected source as data, bound its reads and reports, and distinguish incomplete inspection from a complete scan with no recognized patterns.
 - Keep changes focused. Retain useful evidence and update documentation when behavior changes. Do not add formats, near-identical skills, dependencies, or executable components merely to increase file counts.
 
 ## Validate from the repository root
 
-Use Python 3.10 or later; these commands use the standard library:
+Use Python 3.10 or later; these commands use the standard library. The rendering model checks additionally use an available Node executable and explicitly skip when it is absent; they need no npm packages and are not native browser tests:
 
 ```bash
 python3 tools/validate.py

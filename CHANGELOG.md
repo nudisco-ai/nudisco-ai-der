@@ -1,5 +1,14 @@
 # Changelog — nudisco ai der
 
+## 0.4.0 — local site review and publishing starter (2026-11-27, Pacific)
+
+- Added a manually run, standard-library Python inspector for recognizable network, storage and dynamic-code patterns in local HTML, CSS and JavaScript. Reports identify source locations without copying source excerpts or destination values and distinguish incomplete inspection from no recognized patterns.
+- Added bounded file and traversal limits, symlink/non-regular-file handling and focused inspector regression cases.
+- Added a reusable, self-contained offline publishing starter with semantic HTML, local CSS, keyboard focus and print styles.
+- Turned the rendering demonstration's model checks into repeatable regression tests. They use an available Node executable with small DOM doubles and explicitly skip if Node is absent; native browser testing remains separate.
+- Updated the source/discovery guide around identity, provenance and compatibility evidence, and extended the explicit public-file inventory.
+- Kept all seven text skills, supported n8n templates, API subset, Cursor rules and scoped design reference unchanged. Local tools are separate from plugin loading.
+
 ## 0.3.0 — workflow publication and offline examples (2026-11-27, Pacific)
 
 - Added a seventh text-only skill for reviewing n8n JSON exports before public sharing, with field-level findings and explicit verification limits.
