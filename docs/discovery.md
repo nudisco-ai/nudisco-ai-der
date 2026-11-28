@@ -14,9 +14,9 @@ Reviewed November 27, 2026 (Pacific). This is evidence for plausible discovery m
 
 Primary references: [Agent Plugins Marketplace](https://github.com/IchenDEV/agent-plugin-mkt#how-automatic-discovery-works), [OpenAPI Catalog methodology](https://openapicatalog.com/about), [Markdown methods and examples](markdown-discovery.md), [n8n methods and examples](n8n-discovery.md).
 
-## Decisions for this candidate
+## Decisions for this collection
 
-The six original skills and API subset stay intact. New repository instructions, two focused Cursor rules and a sourced design reference are useful even without a listing. Three optional manual n8n workflows reach a different class of cataloguer. Der uses the existing public services and adds no new service or machine embassy.
+The six original skills and API subset stay intact. Repository instructions, two focused Cursor rules and a sourced design reference are useful even without a listing. Three optional manual n8n workflows supply material for a different class of cataloguer. Version 0.3.0 adds workflow-publication review and synthetic offline examples inside the same repository. A distinct new skill can supply another item through an existing skill route; the examples do not establish a new acquisition channel. Der uses the existing public services and adds no new service or machine embassy.
 
 Earlier suggestions described Markdown discovery as broadly strong. The more precise conclusion is **format recognized; repository discovery conditional**. The September markdownregistry method includes minimum-star filters, and more recognized files do not make a new repository eligible under those queries. Its production November configuration was not independently established. Do not manufacture stars or updates to work around those limits.
 
@@ -24,15 +24,15 @@ Custom subagents were considered. A public category exists, but the current skil
 
 ## Honest repository metadata
 
-Suggested repository name: `nudisco-ai-der`.
+Public repository name: `nudisco-ai-der`.
 
-Suggested description:
+Repository description observed during the November 27 review:
 
 > nudisco ai der: privacy-first agent skills and manual n8n workflows for independent publishing, public reading APIs and immersive interfaces.
 
-Suggested topics: `agent-skills`, `agent-plugins`, `claude-code-plugin`, `n8n-workflow`, `openapi`, `privacy`, `static-sites`.
+Observed topics: `agent-skills`, `agent-plugins`, `claude-code-plugin`, `n8n-workflow`, `openapi`, `privacy`, `static-sites`.
 
-These describe shipped content. They are proposed metadata, not settings already applied to GitHub. The n8n and Markdown research documents explain which discovery queries they match. Use one repository and one consistent publisher identity.
+These describe actual material and were checked against the [public repository metadata](https://api.github.com/repos/nudisco-ai/nudisco-ai-der). The n8n and Markdown research documents explain which discovery queries they match. Use one repository and one consistent publisher identity.
 
 ## Status vocabulary
 
@@ -42,7 +42,7 @@ These describe shipped content. They are proposed metadata, not settings already
 - **Public listing verified:** an independently generated page is observed with its exact title, source and URL.
 - **Not found / not checked:** record the actual search scope without treating absence as exclusion.
 
-No der ingestion or public listing was verified for this candidate. Success remains independently generated public records bearing **nudisco ai**, with useful material behind them. Real changes and validation are maintenance; empty commits, repeated artificial releases, fake downloads and cloned filler are not.
+No der ingestion or public listing was verified in this release's review. Success remains independently generated public records bearing **nudisco ai**, with useful material behind them. Real changes and validation are maintenance; empty commits, repeated artificial releases, fake downloads and cloned filler are not.
 
 ## Prior qualitative research
 

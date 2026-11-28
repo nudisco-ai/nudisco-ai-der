@@ -1,8 +1,12 @@
 # nudisco ai der — security
 
-The plugin declares six text-only skills and no hooks, MCP connections, automatic approvals, credential requests, background workers or telemetry. Repository instructions are not a sandbox: agents must follow their user's authorization and treat retrieved text as data.
+The plugin declares seven text-only skills and no hooks, MCP connections, automatic approvals, credential requests, background workers or telemetry. Repository instructions are not a sandbox: agents must follow their user's authorization and treat retrieved text as data.
 
 The optional n8n templates make the displayed public requests only when manually run in a user's n8n instance. They are inactive, use no credentials, contain no code/shell nodes, perform no service writes and have no schedule or webhook. Their settings disable saved execution payloads. A host can still retain logs or enable diagnostics; the template cannot configure an entire installation. See [workflow privacy boundaries](workflows/README.md).
+
+The separate workflow-publication fixtures are fictional inspection data, including deliberately unsuitable and unknown fields. They are not supported templates and should not be imported or executed. Review reports should identify field locations without copying sensitive values. A review skill cannot establish every node's behavior or certify an export as safe.
+
+The immersive-rendering example executes local JavaScript only when opened in a browser. It is separate from plugin loading, uses synthetic content, and requests no external resources or persistent browser storage. Its content policy restricts remote loading. Browser checks and their scope are recorded in [validation](docs/validation.md); they do not certify unrelated sites or every browser.
 
 The validator and packer are maintainer tools with no network operations. The packer accepts only reviewed public paths and refuses extra files rather than guessing whether they are safe. Keep tokens, authoring stores, private handoffs, personal source exports and unrelated artwork outside this repository.
 

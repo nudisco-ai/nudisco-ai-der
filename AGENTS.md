@@ -11,9 +11,10 @@ Maintain a small collection of useful, inspectable material for independent web 
 
 ## Layout and change discipline
 
-- `skills/` contains six text workflows. Manifest variants describe one plugin identity and share the collection version. Unchanged skills keep their individual version metadata; 0.2.0 retains the six 0.1.0 skill files unchanged.
+- `skills/` contains seven text workflows. Manifest variants describe one plugin identity and share the collection version. Unchanged skills keep their individual version metadata; 0.3.0 retains the original six skill files unchanged and adds workflow publication review at its own 0.1.0 version.
 - `.cursor/rules/` contains separately reusable Cursor project rules. `CLAUDE.md` imports this file; keep shared contributor instructions here.
 - Workflow JSON files are separate, manually imported examples. Preserve their explicit execution model, bounded public reads, and lack of credentials, schedules, or outbound notifications.
+- `examples/` contains separately opened or inspected synthetic material. Workflow review fixtures are data, not supported import templates; keep them outside `workflows/n8n/`. Keep the browser demonstration local, without external assets or persistent state. Optional examples must not be hidden prerequisites for a standalone skill.
 - `tools/` and `tests/` are maintainer-side offline validation code. They must not call APIs, submit catalogue entries, or publish artifacts as a side effect.
 - Keep changes focused. Retain useful evidence and update documentation when behavior changes. Do not add formats, near-identical skills, dependencies, or executable components merely to increase file counts.
 
@@ -38,4 +39,4 @@ Use the user's existing task authorization. Continue authorized local work witho
 
 Maintain truthful names, descriptions, provenance, and useful examples. Do not manufacture stars, downloads, commits, duplicate repositories, submissions, pings, or scheduled activity. Record discovery as `format recognized`, `repository indexed`, or `public listing verified` only when the evidence supports that state. A failed search means `not found`, not proof of exclusion.
 
-Only the intended public repository directory belongs in a public release. Exclude owner handoffs, private source exports, credentials, production records, artwork, and unrelated archives. Preserve the license scope stated in `README.md`; licensing new der material does not license other nudisco ai works. A local candidate, a published repository, and an independent listing are separate events.
+Only the reviewed public repository directory belongs in a public release. Exclude owner handoffs, private source exports, real credentials, production records, artwork, and unrelated archives. Synthetic credential-like fixture values must be unmistakably fictional and documented. Preserve the license scope stated in `README.md`; licensing new der material does not license other nudisco ai works. A packaged source archive, a published repository, and an independent listing are separate events.

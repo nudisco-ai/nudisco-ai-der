@@ -1,5 +1,15 @@
 # Changelog — nudisco ai der
 
+## 0.3.0 — workflow publication and offline examples (2026-11-27, Pacific)
+
+- Added a seventh text-only skill for reviewing n8n JSON exports before public sharing, with field-level findings and explicit verification limits.
+- Added three synthetic inspection fixtures and expected findings, separately from the supported n8n templates.
+- Added an offline immersive-rendering demonstration and walkthrough using original synthetic content.
+- Added a public-release walkthrough showing an unexpected file rejected before a clean package is verified.
+- Extended the explicit public-file inventory for the reviewed examples, preserving strict text-skill and workflow boundaries.
+- Updated collection manifests together and reconciled current publication/license wording with the existing public repository. Packaging remains a local operation, separate from publication.
+- Preserved the original six skills, three supported workflows, historical OpenAPI subset, Cursor rules and scoped design reference unchanged. No new hosted service or catalogue submission is introduced.
+
 ## 0.2.0 — broader useful material (2026-11-27, Pacific)
 
 - Added three inactive, manual n8n templates: a ten-item RSS reading list, a public API search and a HEAD response-header inspection.
@@ -17,4 +27,4 @@
 - A non-authoritative public reading API documentation subset.
 - Local structural validator, regression tests and read-only GitHub Actions validation.
 
-Prepared as a release candidate. No external catalogue submission or official client marketplace publication has been performed.
+The initial material was prepared as a release candidate and was subsequently published in the public repository. No external catalogue submission or official client marketplace publication has been performed.

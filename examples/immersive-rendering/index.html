@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A small offline nudisco ai der example of offscreen admission, delayed responses and continuity.">
+  <title>Room to arrive — nudisco ai der</title>
+  <style>
+    :root { --paper:#f5f3ed; --surface:#fffef9; --ink:#213c36; --muted:#5b6e66; --line:#cbd5cb; --green:#275e4d; --mint:#d9eddf; --amber:#945025; --orange:#fbe4d3; --focus:#245caa; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button { font:inherit; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+    button { min-height:44px; padding:10px 17px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); cursor:pointer; font-size:.88rem; font-weight:650; }
+    button:hover:not(:disabled) { background:#edf2e9; border-color:#849c8c; }
+    button:disabled { opacity:.48; cursor:default; }
+    .shell { width:min(1120px,calc(100% - 48px)); margin:auto; }
+    .masthead { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:27px 0; border-bottom:1px solid var(--line); }
+    .brand { font-weight:750; letter-spacing:-.03em; }
+    .eyebrow, .kicker { font:600 .7rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+    .offline { display:flex; align-items:center; gap:8px; font-size:.76rem; color:var(--muted); }
+    .offline::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--green); }
+    .intro { display:grid; grid-template-columns:1.15fr 1fr; align-items:end; gap:64px; padding:50px 0 34px; }
+    h1 { margin:10px 0 0; font:normal clamp(2.5rem,5.5vw,4.1rem)/1.05 Georgia,"Times New Roman",serif; letter-spacing:-.045em; }
+    .intro p { margin:0 0 3px; max-width:44ch; color:var(--muted); font-size:.99rem; }
+    .lab { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--surface); box-shadow:0 12px 40px #213c3606; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:20px 24px; border-bottom:1px solid var(--line); }
+    fieldset { margin:0; padding:0; border:0; min-width:0; }
+    legend { margin-bottom:8px; font-size:.72rem; font-weight:650; color:var(--muted); }
+    .rule-buttons { display:flex; gap:5px; padding:4px; border:1px solid var(--line); border-radius:10px; background:var(--paper); }
+    .rule-buttons button { border:0; background:transparent; min-height:38px; padding:7px 12px; }
+    .rule-buttons button[aria-pressed="true"] { background:var(--green); color:white; }
+    .rule-buttons #rule-center[aria-pressed="true"] { background:var(--amber); }
+    .transport { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+    #next { background:var(--green); border-color:var(--green); color:white; }
+    #next:hover:not(:disabled) { background:#1e4b3d; }
+    .scene-wrap { padding:20px 18px 4px; }
+    svg { display:block; width:100%; height:auto; overflow:hidden; }
+    svg text { font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .svg-label { font-size:12px; letter-spacing:1.8px; font-weight:650; fill:var(--muted); }
+    .world-card { fill:#e6eddf; stroke:#76987c; stroke-width:1.5; }
+    .world-card.fresh { fill:#d2ebdb; stroke:var(--green); stroke-width:3; }
+    .world-card.failed { fill:var(--orange); stroke:var(--amber); stroke-width:3; }
+    .queued-card { fill:#fffef9b3; stroke:#9a704a; stroke-width:2; stroke-dasharray:7 5; }
+    .card-label { fill:var(--ink); font-size:12px; font-weight:650; }
+    .card-detail { fill:var(--muted); font-size:10px; }
+    .scene-key { display:flex; justify-content:center; flex-wrap:wrap; gap:9px 24px; margin:3px 16px 22px; color:var(--muted); font-size:.72rem; }
+    .key { display:inline-flex; align-items:center; gap:7px; }
+    .swatch { width:15px; height:10px; display:inline-block; border:1.5px solid var(--green); background:var(--mint); }
+    .swatch.margin { border:1.5px dashed var(--amber); background:transparent; }
+    .swatch.waiting { border:1.5px dashed #9a704a; background:var(--surface); }
+    .reading { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr); gap:32px; padding:25px 28px 28px; border-top:1px solid var(--line); background:#fafaf4; }
+    .step-line { display:flex; gap:12px; align-items:center; margin-bottom:7px; }
+    .step-count { display:inline-block; font:600 .69rem/1 ui-monospace,SFMono-Regular,Consolas,monospace; border:1px solid var(--line); border-radius:5px; padding:6px 8px; color:var(--muted); }
+    h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.4; letter-spacing:-.02em; }
+    #story { margin:0; color:var(--muted); font-size:.89rem; line-height:1.65; max-width:65ch; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:4px 0 0; align-content:start; }
+    .metrics div { border-left:1px solid var(--line); padding-left:13px; }
+    dt { color:var(--muted); font-size:.67rem; line-height:1.4; }
+    dd { margin:8px 0 0; font:normal 1.8rem/1.1 Georgia,"Times New Roman",serif; font-variant-numeric:tabular-nums; }
+    .metric-small { font:500 .65rem/1 system-ui,sans-serif; color:var(--muted); }
+    [data-has-failure="true"] #overlaps { color:var(--amber); }
+    .below { display:grid; grid-template-columns:1.2fr 1fr; gap:50px; padding:27px 5px 38px; }
+    .below p { margin:0 0 14px; color:var(--muted); font-size:.81rem; }
+    .below strong { color:var(--ink); }
+    .text-button { border-color:#aabdab; padding:8px 13px; font-size:.8rem; }
+    details { font-size:.81rem; color:var(--muted); }
+    summary { cursor:pointer; color:var(--ink); font-weight:650; padding:4px 0; }
+    details p { padding-top:9px; }
+    .footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; padding:19px 0 27px; border-top:1px solid var(--line); color:var(--muted); font-size:.7rem; }
+    dialog { width:min(460px,calc(100% - 36px)); border:1px solid var(--line); border-radius:14px; padding:30px; color:var(--ink); background:var(--surface); box-shadow:0 20px 80px #11291f33; }
+    dialog::backdrop { background:#203c3670; }
+    dialog h2 { margin:14px 0; font:normal 1.8rem/1.15 Georgia,"Times New Roman",serif; }
+    dialog p { font-size:.93rem; color:var(--muted); }
+    dialog button { margin-top:10px; }
+    noscript { display:block; padding:20px; border:1px solid var(--amber); }
+    @media (max-width:760px) {
+      .shell { width:min(100% - 28px,600px); }
+      .masthead { padding:19px 0; }
+      .intro { grid-template-columns:1fr; gap:20px; padding:32px 0 28px; }
+      .intro p { max-width:55ch; }
+      .toolbar { flex-direction:column; align-items:stretch; padding:16px; gap:17px; }
+      .transport { justify-content:flex-start; }
+      .rule-buttons { width:fit-content; max-width:100%; }
+      .reading { grid-template-columns:1fr; gap:23px; padding:21px; }
+      .metrics { max-width:380px; }
+      .metrics div:first-child { border-left:0; padding-left:0; }
+      .scene-wrap { padding:16px 3px 4px; }
+      .scene-key { gap:8px 14px; font-size:.65rem; }
+      .below { grid-template-columns:1fr; gap:17px; padding:24px 3px 30px; }
+      .offline { font-size:.67rem; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; } }
+    @media print { body { background:white; } .shell { width:100%; } .toolbar,.transport,.below button { display:none; } .intro { padding-top:20px; } .lab { break-inside:avoid; box-shadow:none; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <span class="brand">nudisco ai der</span>
+      <span class="offline">an offline example</span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div><div class="eyebrow">Immersive rendering / 01</div><h1 id="page-title">Room to arrive.</h1></div>
+        <p>New objects should arrive beyond the edge, then move into view naturally. Step through a tiny scene to see why the whole object—and the timing—matter.</p>
+      </section>
+      <noscript>This example needs JavaScript to step through its local simulation. It makes no network requests. The accompanying README explains each step.</noscript>
+      <section class="lab" aria-label="Offscreen admission demonstration" data-has-failure="false">
+        <div class="toolbar">
+          <fieldset>
+            <legend>Choose the admission rule · changing it restarts the scene</legend>
+            <div class="rule-buttons">
+              <button type="button" id="rule-bounds" aria-pressed="true">Whole object</button>
+              <button type="button" id="rule-center" aria-pressed="false">Center only</button>
+            </div>
+          </fieldset>
+          <div class="transport" aria-label="Scene controls">
+            <button type="button" id="next">Next step <span aria-hidden="true">→</span></button>
+            <button type="button" id="play" aria-pressed="false">Play steps</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+        </div>
+        <div class="scene-wrap">
+          <svg id="scene" viewBox="0 0 960 435" role="img" aria-labelledby="scene-title scene-description" data-step="0" data-mode="bounds">
+            <title id="scene-title">A fixed viewing window inside a larger scene</title>
+            <desc id="scene-description">Two objects are present in the initial scene. Use Next step to inspect arrivals.</desc>
+            <defs>
+              <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#becbbd"/></pattern>
+            </defs>
+            <rect width="960" height="435" fill="#f7f8f0" rx="8"/>
+            <rect width="960" height="435" fill="url(#dots)" rx="8"/>
+            <rect x="300" y="95" width="360" height="260" fill="#dcebdd" fill-opacity=".65"/>
+            <text x="300" y="50" class="svg-label">VISIBLE VIEW</text>
+            <text x="680" y="70" class="svg-label" text-anchor="end">20-UNIT MARGIN</text>
+            <g id="objects"></g>
+            <g id="waiting"></g>
+            <rect x="280" y="75" width="400" height="300" fill="none" stroke="#945025" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <rect x="300" y="95" width="360" height="260" fill="none" stroke="#275e4d" stroke-width="2"/>
+            <text x="480" y="407" text-anchor="middle" class="svg-label" id="camera-label">CAMERA 0</text>
+          </svg>
+        </div>
+        <div class="scene-key" aria-hidden="true">
+          <span class="key"><i class="swatch"></i> visible view</span>
+          <span class="key"><i class="swatch margin"></i> protected margin</span>
+          <span class="key"><i class="swatch waiting"></i> queued outline</span>
+        </div>
+        <div class="reading">
+          <div aria-live="polite" aria-atomic="true">
+            <div class="step-line"><span class="step-count" id="step-count">1 / 7</span><span class="kicker" id="phase">Starting scene</span></div>
+            <h2 id="story-title">Already here.</h2>
+            <p id="story">These two objects belong to the initial scene. The arrival check applies to new background objects, not to a scene deliberately shown at the start.</p>
+          </div>
+          <dl class="metrics" aria-label="Simulation counts, not visitor statistics">
+            <div><dt>Queued objects</dt><dd id="queued">0</dd></div>
+            <div><dt>New overlaps</dt><dd id="overlaps">0</dd></div>
+            <div><dt>Scene objects</dt><dd><span id="active">2</span><span class="metric-small"> / 4</span></dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="below" aria-label="How to read this example">
+        <div>
+          <p><strong>Try both rules.</strong> The first arrival overlaps the margin even though its center is outside. A dotted outline is a teaching marker for queued content; it is not an admitted scene object.</p>
+          <button type="button" class="text-button" id="open-note">Open a sample note</button>
+        </div>
+        <details>
+          <summary>What this example establishes</summary>
+          <p>Seven fixed states demonstrate rectangle checks, an intentionally failing center-only rule, a simulated late response, and continuity after admission. All coordinates are logical units. The camera pans; this example does not test zoom, touch gestures, every animation frame, or a production renderer.</p>
+          <p>Everything starts paused. Play advances the same fixed states and stops at the end or when this tab becomes hidden. There are no transition animations. Reset clears the in-memory scene.</p>
+        </details>
+      </section>
+    </main>
+    <footer class="footer"><span>Example material by nudisco ai</span><span>Synthetic content · local execution · no network or storage</span></footer>
+  </div>
+  <dialog id="note" aria-labelledby="note-title">
+    <div class="eyebrow">A synthetic sample note</div>
+    <h2 id="note-title">A moment of continuity.</h2>
+    <p>A view can change without losing its place. Something that arrived beyond the edge can become visible as we move. It was already there; now we have reached it.</p>
+    <p>This small note also gives the example a focus check. Close it, or press Escape, and focus returns to the button that opened it.</p>
+    <button type="button" id="close-note" autofocus>Close note</button>
+  </dialog>
+  <script>
+  (() => {
+    'use strict';
+    const VIEW = Object.freeze({ x:300, y:95, width:360, height:260 });
+    const PROTECTED = Object.freeze({ x:280, y:75, width:400, height:300 });
+    const MAX_ACTIVE = 4;
+    const MAX_QUEUED = 2;
+    const CAMERAS = Object.freeze([0, 0, -140, 0, 450, 850, 450]);
+    const INITIAL = Object.freeze([
+      { id:'note-a', x:58, y:60, width:104, height:86, title:'A small note', detail:'initial scene' },
+      { id:'note-b', x:213, y:153, width:106, height:78, title:'A quiet corner', detail:'initial scene' }
+    ]);
+    const EDGE = Object.freeze({ id:'edge', x:352, y:82, width:112, height:88, title:'At the edge', detail:'first arrival' });
+    const LATE = Object.freeze({ id:'late', x:600, y:80, width:112, height:88, title:'A late note', detail:'delayed response' });
+    const el = id => document.getElementById(id);
+    const svgNS = 'http://www.w3.org/2000/svg';
+    let mode = 'bounds';
+    let state;
+    let timer = null;
+    let opener = null;
+
+    function rectangle(item) {
+      return { x:VIEW.x + item.x - state.camera, y:VIEW.y + item.y, width:item.width, height:item.height };
+    }
+    function intersects(a, b) {
+      return a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+    }
+    function centerInside(rect) {
+      const x = rect.x + rect.width / 2, y = rect.y + rect.height / 2;
+      return x > PROTECTED.x && x < PROTECTED.x + PROTECTED.width && y > PROTECTED.y && y < PROTECTED.y + PROTECTED.height;
+    }
+    function queue(item) {
+      if (state.queued.length < MAX_QUEUED && !state.queued.some(entry => entry.id === item.id)) state.queued.push({ ...item });
+    }
+    function admitWaiting() {
+      state.queued = state.queued.filter(item => {
+        const rect = rectangle(item);
+        const blocked = mode === 'bounds' ? intersects(rect, PROTECTED) : centerInside(rect);
+        if (blocked || state.active.length >= MAX_ACTIVE) return true;
+        const overlap = intersects(rect, PROTECTED);
+        state.active.push({ ...item, admittedStep:state.step });
+        state.admissions.push({ id:item.id, step:state.step, rect, overlap });
+        if (overlap) state.overlaps += 1;
+        return false;
+      });
+    }
+    function stop() {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = null;
+      state.playing = false;
+      el('play').textContent = 'Play steps';
+      el('play').setAttribute('aria-pressed', 'false');
+    }
+    function reset(nextMode = mode) {
+      if (state) stop();
+      mode = nextMode;
+      state = { step:0, camera:0, active:INITIAL.map(item => ({ ...item, admittedStep:0 })), queued:[], admissions:[], overlaps:0, awaitingResponse:false, playing:false };
+      render();
+    }
+    function step() {
+      if (state.step >= CAMERAS.length - 1) return;
+      state.step += 1;
+      state.camera = CAMERAS[state.step];
+      if (state.step === 1) queue(EDGE);
+      if (state.step === 3) state.awaitingResponse = true;
+      if (state.step === 4) { state.awaitingResponse = false; queue(LATE); }
+      admitWaiting();
+      if (state.step === CAMERAS.length - 1) stop();
+      render();
+    }
+    function schedule() {
+      timer = window.setTimeout(() => {
+        timer = null;
+        if (document.hidden) { stop(); return; }
+        step();
+        if (state.playing) schedule();
+      }, 1800);
+    }
+    function togglePlay() {
+      if (state.playing) { stop(); return; }
+      if (document.hidden || state.step === CAMERAS.length - 1) return;
+      state.playing = true;
+      el('play').textContent = 'Pause';
+      el('play').setAttribute('aria-pressed', 'true');
+      schedule();
+    }
+    function svgElement(tag, attributes, text) {
+      const node = document.createElementNS(svgNS, tag);
+      Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function draw(item, queued) {
+      const rect = rectangle(item);
+      const admission = state.admissions.find(record => record.id === item.id);
+      const fresh = !queued && item.admittedStep === state.step && state.step > 0;
+      const failed = fresh && admission.overlap;
+      const group = svgElement('g', { 'data-object':item.id, 'data-queued':queued, 'data-admitted-step':queued ? '' : item.admittedStep });
+      group.append(svgElement('rect', { ...rect, rx:8, class:queued ? 'queued-card' : 'world-card' + (failed ? ' failed' : fresh ? ' fresh' : '') }));
+      group.append(svgElement('text', { x:rect.x + 12, y:rect.y + 32, class:'card-label' }, queued ? 'Queued' : item.title));
+      group.append(svgElement('text', { x:rect.x + 12, y:rect.y + 52, class:'card-detail' }, queued ? 'waiting for room' : item.detail));
+      group.append(svgElement('circle', { cx:rect.x + rect.width / 2, cy:rect.y + rect.height / 2, r:3, fill:failed ? '#945025' : '#275e4d', 'aria-hidden':'true' }));
+      return group;
+    }
+    function narration() {
+      const good = mode === 'bounds';
+      return [
+        ['Starting scene', 'Already here.', 'These two objects belong to the initial scene. The arrival check applies to new background objects, not to a scene deliberately shown at the start.'],
+        good
+          ? ['An object arrives', 'Its center is out. Its edge is not.', 'The new object overlaps the protected margin, so the whole-object rule queues it. The dashed outline shows where it would appear; its content has not entered the scene.']
+          : ['An object arrives', 'The center-only rule lets it pop in.', 'The center is outside the protected area, but the object’s rectangle overlaps it. This intentional failure records one new overlap. Compare it with the whole-object rule.'],
+        ['The camera moves left', good ? 'Now there is room to arrive.' : 'The earlier overlap still counts.', good ? 'The queued rectangle is now completely outside the protected area. It joins the scene at its original world position, without being moved to an artificial hiding place.' : 'Moving the camera does not undo a visible arrival. The object is now outside the view, but the recorded first-admission failure remains.'],
+        ['Back to the first view', 'An existing object may enter the view.', 'The edge object is already part of the scene, so moving it into view is ordinary continuity. A second object has been requested farther away; its response is still pending.'],
+        ['A delayed response', 'The camera got there first.', 'The response arrives after the camera has moved. Its rectangle is now inside the view. The current view is checked again, and the late object waits in the queue.'],
+        ['The camera moves beyond it', 'The late note joins from outside.', 'The queued note is now entirely beyond the protected area, so it is admitted at the same world position. Four objects are retained, which is this finite example’s scene limit.'],
+        ['Return visit', 'It was already there.', 'Returning to the note shows an existing object. No new admission occurs. Reset to replay the same seven states, or switch rules to compare the first arrival.']
+      ][state.step];
+    }
+    function render() {
+      el('objects').replaceChildren(...state.active.map(item => draw(item, false)));
+      el('waiting').replaceChildren(...state.queued.map(item => draw(item, true)));
+      const [phase, title, story] = narration();
+      el('phase').textContent = phase;
+      el('story-title').textContent = title;
+      el('story').textContent = story;
+      el('step-count').textContent = `${state.step + 1} / ${CAMERAS.length}`;
+      el('queued').textContent = String(state.queued.length);
+      el('overlaps').textContent = String(state.overlaps);
+      el('active').textContent = String(state.active.length);
+      el('camera-label').textContent = `CAMERA ${state.camera}`;
+      el('scene-description').textContent = `${title} ${story}`;
+      el('dots').setAttribute('x', String(-state.camera % 28));
+      el('rule-bounds').setAttribute('aria-pressed', String(mode === 'bounds'));
+      el('rule-center').setAttribute('aria-pressed', String(mode === 'center'));
+      el('scene').dataset.step = String(state.step);
+      el('scene').dataset.mode = mode;
+      el('scene').dataset.camera = String(state.camera);
+      el('scene').dataset.activeCount = String(state.active.length);
+      el('scene').dataset.queuedCount = String(state.queued.length);
+      el('scene').dataset.overlaps = String(state.overlaps);
+      document.querySelector('.lab').dataset.hasFailure = String(state.overlaps > 0);
+      const end = state.step === CAMERAS.length - 1;
+      el('next').disabled = end;
+      el('play').disabled = end;
+    }
+    el('next').addEventListener('click', () => { stop(); step(); });
+    el('reset').addEventListener('click', () => reset());
+    el('play').addEventListener('click', togglePlay);
+    el('rule-bounds').addEventListener('click', () => reset('bounds'));
+    el('rule-center').addEventListener('click', () => reset('center'));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    el('open-note').addEventListener('click', event => { stop(); opener = event.currentTarget; el('note').showModal(); });
+    el('close-note').addEventListener('click', () => el('note').close());
+    el('note').addEventListener('close', () => { if (opener && opener.isConnected) opener.focus(); });
+    Object.defineProperty(window, 'nudiscoRenderingDemo', { value:Object.freeze({
+      snapshot:() => ({ mode, step:state.step, camera:state.camera, playing:state.playing,
+        awaitingResponse:state.awaitingResponse, activeLimit:MAX_ACTIVE, queueLimit:MAX_QUEUED,
+        overlaps:state.overlaps,
+        active:state.active.map(item => ({ id:item.id, admittedStep:item.admittedStep, rect:rectangle(item) })),
+        queued:state.queued.map(item => ({ id:item.id, rect:rectangle(item) })),
+        admissions:state.admissions.map(record => ({ ...record, rect:{ ...record.rect } })) })
+    }) });
+    reset();
+  })();
+  </script>
+</body>
+</html>

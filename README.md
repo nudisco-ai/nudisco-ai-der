@@ -1,19 +1,26 @@
 # nudisco ai der
 
-Privacy-first agent skills and optional n8n workflows from **nudisco ai**. Practical material for independent publishing, public reading APIs, immersive interfaces and passive discovery.
+Privacy-first agent skills, optional n8n workflows and offline examples from **nudisco ai**. Practical material for independent publishing, public reading APIs, immersive interfaces and passive discovery.
 
-**Version 0.2.0 · review candidate.** Choose the pieces that help your project. The plugin contains six text-only Agent Skills. Repository instructions, Cursor rules, the design reference and n8n templates have their own uses; installing the plugin does not automatically install or run them.
+**Version 0.3.0.** Choose the pieces that help your project. The plugin contains seven text-only Agent Skills. Repository instructions, Cursor rules, the design reference, n8n templates and examples have their own uses; installing the plugin does not automatically install or run them.
+
+## Something to open
+
+Download and extract the source package, then open **[examples/immersive-rendering/index.html](examples/immersive-rendering/index.html)** in your browser. The small, synthetic demonstration shows how objects enter a moving view, including a deliberate failing case and a delayed arrival. It uses local code and needs no installation or hosted service. See its [walkthrough](examples/immersive-rendering/README.md).
+
+For a written example, start with the [workflow publication review](examples/workflow-publication/README.md): compare fictional exports with the expected findings. The JSON files there are inspection fixtures, separate from supported n8n templates. [All examples](examples/README.md).
 
 ## What's here
 
 | Material | Purpose |
 | --- | --- |
-| [Six Agent Skills](#agent-skills) | Review privacy, retire counters, test immersive rendering, verify releases, review APIs and assess passive discovery. |
+| [Seven Agent Skills](#agent-skills) | Review privacy, retire counters, test rendering, verify releases, review APIs, assess discovery and prepare workflow exports for public sharing. |
 | [Two Cursor rules](.cursor/rules/) | Selectively applied privacy and immersive-interface checks. |
 | [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) | Instructions for agents maintaining this repository; one policy with a compatibility import. |
 | [DESIGN.md](DESIGN.md) | A sourced reference for the existing nudisco ai Original reading surface. |
 | [Three n8n workflows](workflows/README.md) | Manually read RSS, search the public API or inspect a public page's response headers. |
 | [openapi.json](openapi.json) | Four historically documented read operations, explicitly a non-authoritative subset. |
+| [Offline examples](examples/README.md) | Inspect a rendering demonstration, review synthetic workflow exports and walk through a public release. |
 
 ## Agent Skills
 
@@ -25,8 +32,9 @@ Privacy-first agent skills and optional n8n workflows from **nudisco ai**. Pract
 | [nudisco ai static release](skills/nudisco-ai-static-release/SKILL.md) | Review guarded changes, generated output, mirrors and rollback. |
 | [nudisco ai read-only API](skills/nudisco-ai-readonly-api/SKILL.md) | Review API schemas, tool metadata and retrieval boundaries. |
 | [nudisco ai passive discovery](skills/nudisco-ai-passive-discovery/SKILL.md) | Assess independent indexing and prepare accurate public metadata. |
+| [nudisco ai workflow publication](skills/nudisco-ai-workflow-publication/SKILL.md) | Review an n8n JSON export for private material, triggers, destinations and reuse limitations before public sharing. |
 
-These six skill files are unchanged from 0.1.0 and retain their individual 0.1.0 metadata. The enclosing collection is 0.2.0. Read a skill before enabling it. An agent using it must respect the user's instructions and its permission boundaries.
+The original six skill files remain unchanged at their individual 0.1.0 versions. The new workflow-publication skill also starts at 0.1.0; the enclosing collection is 0.3.0. Read a skill before enabling it. An agent using it must respect the user's instructions and its permission boundaries. Each skill is understandable without the optional repository examples.
 
 ## Use
 
@@ -34,7 +42,7 @@ These six skill files are unchanged from 0.1.0 and retain their individual 0.1.0
 
 Load an individual `skills/<name>/` directory with a compatible Agent Skills client. Root `plugin.json` uses Agent Plugins 1.0; `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` describe the same plugin for compatible clients. The three manifests are one identity. No hooks, MCP connections or automatic network requests are registered.
 
-For a local Claude Code checkout, the documented checks are `claude plugin validate .` and `claude --plugin-dir .`. Client loading has not been executed for this candidate. Root `CLAUDE.md` is for repository maintenance: current Claude documentation says plugin-root CLAUDE.md is not loaded as plugin context and can produce a validation warning. See [compatibility and validation](docs/validation.md).
+For a local Claude Code checkout, the documented checks are `claude plugin validate .` and `claude --plugin-dir .`. Native client loading remains untested in this release. Root `CLAUDE.md` is for repository maintenance: current Claude documentation says plugin-root CLAUDE.md is not loaded as plugin context and can produce a validation warning. See [compatibility and validation](docs/validation.md).
 
 ### Cursor and repository instructions
 
@@ -48,26 +56,26 @@ The workflow settings disable saving execution payloads. Instance diagnostics, h
 
 ## API material
 
-The bundled [OpenAPI subset](openapi.json) leaves response schemas unspecified and points to the [service-owned document](https://nudisco-api.whoismister-e.workers.dev/api/openapi.json) as authoritative. This candidate's API and RSS fetch attempts could not be completed by the review environment; no downtime or live-contract conclusion follows. The API workflow remains a source-informed example awaiting native import and live validation.
+The bundled [OpenAPI subset](openapi.json) leaves response schemas unspecified and points to the [service-owned document](https://nudisco-api.whoismister-e.workers.dev/api/openapi.json) as authoritative. Review-environment API and RSS retrieval attempts could not be completed; no downtime or live-contract conclusion follows. The API workflow remains a source-informed example awaiting native import and live validation. A proposed single-record lookup is deferred until its authoritative contract can be checked.
 
 ## Validate and package
 
 Python 3.10 or newer, standard library only:
 
-Unzip the candidate and enter its `nudisco-ai-der/` directory. The archive's release inventory and checksum ledger sit alongside that directory, outside the repository source.
+Unzip the source package and enter its `nudisco-ai-der/` directory. The archive's release inventory and checksum ledger sit alongside that directory, outside the repository source.
 
 ```bash
 python3 tools/validate.py
 python3 -m unittest discover -s tests -v
-python3 tools/package_release.py pack ../nudisco-ai-der-v0.2.0.zip
-python3 tools/package_release.py verify ../nudisco-ai-der-v0.2.0.zip
+python3 tools/package_release.py pack ../nudisco-ai-der-v0.3.0.zip
+python3 tools/package_release.py verify ../nudisco-ai-der-v0.3.0.zip
 ```
 
-Validation is offline. It checks the reviewed file boundary, identity, text skills, API subset and manual workflow constraints. The packer uses an explicit file list, refuses extra files and existing output archives, and writes an inventory and checksums. It does not publish or install. GitHub Actions runs validation on real repository events. [Actual test scope](docs/validation.md).
+Validation is offline. It checks the reviewed file boundary, identity, text skills, API subset and manual workflow constraints. The packer uses an explicit file list, refuses extra files and existing output archives, and writes an inventory and checksums. It does not publish or install. GitHub Actions runs validation on real repository events. The [release walkthrough](examples/public-release/README.md) demonstrates a rejected extra file and a valid package. [Actual test scope](docs/validation.md).
 
 ## Discovery
 
-Recognition of a file format, discovery of this repository and creation of an independent public listing are separate outcomes. This candidate claims no external listing. [Research and limits](docs/discovery.md) cover plugin/API catalogues, Markdown harvesting and n8n discovery, including thresholds and search limits.
+Recognition of a file format, discovery of this repository and creation of an independent public listing are separate outcomes. No independent der listing has been verified in this release's review. [Research and limits](docs/discovery.md) cover plugin/API catalogues, Markdown harvesting and n8n discovery, including thresholds and search limits. The new skill is additional material within existing formats; the examples do not establish a new acquisition channel.
 
 No directory submissions, outreach, tracking, artificial activity or recurring discovery jobs are included. Existing nudisco ai projects keep their own roles.
 
@@ -77,6 +85,6 @@ Project: **nudisco ai der** · Author: **nudisco ai**
 
 - [nudisco ai](https://nudisco-ai.whoismister-e.workers.dev/)
 - [Public reading API](https://nudisco-api.whoismister-e.workers.dev/)
-- [Intended repository](https://github.com/nudisco-ai/nudisco-ai-der) — no publication or existence claim is made by this local candidate.
+- [Public repository](https://github.com/nudisco-ai/nudisco-ai-der)
 
-The proposed MIT license is retained for new der material, subject to the owner's approval before public release. It does not license external writings, artwork or other nudisco ai projects. See [LICENSE](LICENSE), [security](SECURITY.md) and [changelog](CHANGELOG.md).
+The MIT license covers new der material. It does not license external writings, artwork or other nudisco ai projects. Synthetic examples contain no owner production records or private creative source. See [LICENSE](LICENSE), [security](SECURITY.md) and [changelog](CHANGELOG.md).

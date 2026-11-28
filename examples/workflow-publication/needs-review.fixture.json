@@ -1,0 +1,71 @@
+{
+  "name": "nudisco ai — synthetic disclosure review fixture; do not run",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "fixture-manual",
+      "name": "Manual fixture entry",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "notes": "Synthetic inspection data only. Do not import or execute this fixture.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://workflow-example.invalid/public/items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {"name": "Authorization", "value": "FICTIONAL PLACEHOLDER - NOT A CREDENTIAL"}
+          ]
+        },
+        "sendBody": false,
+        "options": {
+          "redirect": {"redirect": {"followRedirects": true}},
+          "timeout": 10000,
+          "response": {"response": {"responseFormat": "json", "fullResponse": false, "neverError": false}}
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {"id": "fixture-credential-id", "name": "FICTIONAL PROJECT ACCESS"}
+      },
+      "id": "fixture-request",
+      "name": "Inspect fictional service",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [320, 0],
+      "notes": "Every value in this fixture is invented. Practice reporting field locations while omitting authentication and record values.",
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    }
+  ],
+  "connections": {
+    "Manual fixture entry": {
+      "main": [[{"node": "Inspect fictional service", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 30,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "saveExecutionProgress": true
+  },
+  "pinData": {
+    "Inspect fictional service": [
+      {"json": {"recordId": "fictional-record", "text": "Synthetic example text; never a production record."}}
+    ]
+  },
+  "meta": {"instanceId": "fictional-instance-id"},
+  "versionId": "fictional-version-id"
+}

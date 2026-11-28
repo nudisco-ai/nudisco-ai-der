@@ -88,7 +88,7 @@ def validate(root=ROOT):
     require(bool(VERSION.fullmatch(portable['version'])), 'Expected a stable semantic version')
     require(portable['author']['name'] == 'nudisco ai', 'Publisher identity must be preserved')
     require(portable['description'].startswith('nudisco ai der:'), 'Missing concise branded description')
-    require(portable['license'] == 'MIT' and (root/'LICENSE').is_file(), 'Expected a matching proposed MIT license')
+    require(portable['license'] == 'MIT' and (root/'LICENSE').is_file(), 'Expected a matching MIT license')
     require(codex['skills'] == './skills/', 'Skills path must remain local')
     require(portable['extensions'] == {'com.openai':{'interface':codex['interface']}}, 'Unexpected portable extensions')
     require(codex['interface']['displayName'] == claude['displayName'] == 'nudisco ai der', 'Inconsistent display name')

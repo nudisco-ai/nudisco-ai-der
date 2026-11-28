@@ -1,4 +1,4 @@
-"""Explicit publication boundary for the reviewed nudisco ai der candidate.
+"""Explicit publication boundary for reviewed nudisco ai der source.
 
 Adding a file requires a deliberate allowlist change. Git metadata and Python
 bytecode may exist locally but are never release inputs. No glob selects public
@@ -27,6 +27,15 @@ PUBLIC_FILES = (
     'docs/markdown-discovery.md',
     'docs/n8n-discovery.md',
     'docs/validation.md',
+    'examples/README.md',
+    'examples/immersive-rendering/README.md',
+    'examples/immersive-rendering/index.html',
+    'examples/public-release/README.md',
+    'examples/workflow-publication/README.md',
+    'examples/workflow-publication/clean.fixture.json',
+    'examples/workflow-publication/expected-findings.md',
+    'examples/workflow-publication/needs-review.fixture.json',
+    'examples/workflow-publication/unknown-node.fixture.json',
     'openapi.json',
     'plugin.json',
     'skills/nudisco-ai-immersive-rendering/SKILL.md',
@@ -35,6 +44,7 @@ PUBLIC_FILES = (
     'skills/nudisco-ai-readonly-api/SKILL.md',
     'skills/nudisco-ai-retire-counters/SKILL.md',
     'skills/nudisco-ai-static-release/SKILL.md',
+    'skills/nudisco-ai-workflow-publication/SKILL.md',
     'tests/test_package_release.py',
     'tests/test_validate.py',
     'tests/test_workflows.py',

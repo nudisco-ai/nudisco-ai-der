@@ -1,0 +1,46 @@
+{
+  "name": "nudisco ai — synthetic unknown-node review fixture; do not run",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "fixture-manual",
+      "name": "Manual fixture entry",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "notes": "Synthetic inspection data only. Do not import or execute this fixture.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.destination }}",
+        "declaredMethod": "GET",
+        "exampleDestination": "https://workflow-example.invalid/public/items"
+      },
+      "id": "fixture-unknown",
+      "name": "Unassessed fictional node",
+      "type": "fictional-nodes.reviewExample",
+      "typeVersion": 1,
+      "position": [320, 0],
+      "notes": "This node type is intentionally nonexistent. Its labels do not establish implementation behavior. Do not install a package or evaluate its selector.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Manual fixture entry": {
+      "main": [[{"node": "Unassessed fictional node", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 30,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}

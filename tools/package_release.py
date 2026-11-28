@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build or verify a deterministic, public-only nudisco ai der candidate ZIP.
+"""Build or verify a deterministic, public-only nudisco ai der source ZIP.
 
 pack validates local material and writes a new ZIP outside the source tree.
 Reviewed source stays in nudisco-ai-der/; the generated manifest and hash ledger
@@ -36,7 +36,7 @@ MAX_ARCHIVE_BYTES = MAX_TOTAL_BYTES + 1024 * 1024
 STABLE_VERSION = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')
 LICENSE_STATE = {
     'identifier': 'MIT',
-    'status': 'pending-owner-approval',
+    'status': 'included',
     'scope': 'new der material only',
 }
 
@@ -70,8 +70,8 @@ def manifest_bytes(payloads):
         'name': ARCHIVE_ROOT,
         'version': version,
         'release_date': RELEASE_DATE,
-        'status': 'release-candidate',
-        'publication': 'not-published-by-this-package',
+        'status': 'source-package',
+        'publication': 'packaging-does-not-publish',
         'license': LICENSE_STATE,
         'files': [
             {'path': f'{ARCHIVE_ROOT}/{name}', 'bytes': len(payloads[name]),
@@ -210,9 +210,9 @@ def verify(archive_path):
     require(manifest['format'] == 'nudisco-ai-der-release-v1' and
             manifest['name'] == ARCHIVE_ROOT, 'Unexpected release identity')
     require(manifest['release_date'] == RELEASE_DATE, 'Unexpected release date')
-    require(manifest['status'] == 'release-candidate' and
-            manifest['publication'] == 'not-published-by-this-package' and
-            manifest['license'] == LICENSE_STATE, 'Unexpected candidate or license status')
+    require(manifest['status'] == 'source-package' and
+            manifest['publication'] == 'packaging-does-not-publish' and
+            manifest['license'] == LICENSE_STATE, 'Unexpected package or license status')
     version = manifest['version']
     require(isinstance(version, str) and STABLE_VERSION.fullmatch(version),
             'Invalid release version')
@@ -239,16 +239,16 @@ def verify(archive_path):
         'generated_files': 2,
         'bytes': archive_path.stat().st_size,
         'sha256': sha256(archive_path.read_bytes()),
-        'status': 'release-candidate',
+        'status': 'source-package',
     }
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest='command', required=True)
-    pack_parser = subparsers.add_parser('pack', help='Create a new validated public candidate ZIP')
+    pack_parser = subparsers.add_parser('pack', help='Create a new validated public source ZIP')
     pack_parser.add_argument('output')
-    verify_parser = subparsers.add_parser('verify', help='Read and verify a candidate ZIP')
+    verify_parser = subparsers.add_parser('verify', help='Read and verify a public source ZIP')
     verify_parser.add_argument('archive')
     args = parser.parse_args(argv)
     try:

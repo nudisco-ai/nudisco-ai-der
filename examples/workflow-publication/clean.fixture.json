@@ -1,0 +1,60 @@
+{
+  "name": "nudisco ai — synthetic clean review fixture; do not run",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "fixture-manual",
+      "name": "Manual fixture entry",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "notes": "Synthetic inspection data only. Do not import or execute this fixture.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://workflow-example.invalid/public/items",
+        "authentication": "none",
+        "sendQuery": true,
+        "specifyQuery": "keypair",
+        "queryParameters": {
+          "parameters": [
+            {"name": "limit", "value": "10"}
+          ]
+        },
+        "sendHeaders": false,
+        "sendBody": false,
+        "options": {
+          "redirect": {"redirect": {"followRedirects": false}},
+          "timeout": 10000,
+          "response": {"response": {"responseFormat": "json", "fullResponse": false, "neverError": false}}
+        }
+      },
+      "id": "fixture-request",
+      "name": "Inspect fictional service",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [320, 0],
+      "notes": "Fictional destination. The declared query parameter is not evidence of a service-side or download-size limit.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Manual fixture entry": {
+      "main": [[{"node": "Inspect fictional service", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 30,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}

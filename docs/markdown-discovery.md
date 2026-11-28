@@ -1,6 +1,6 @@
 # nudisco ai der — Markdown discovery and compatibility
 
-Reviewed November 27, 2026, Pacific. This v0.2.0 material is a local review candidate. No public der release, repository ingestion, client installation, or independent der listing is claimed by this document.
+Reviewed November 27, 2026, Pacific. These discovery and compatibility notes describe material introduced in v0.2.0 and retained in v0.3.0. The repository is public; native client loading, repository ingestion and an independent der listing remain separate, unverified outcomes in this review.
 
 The added files have useful jobs even if a crawler never finds them. They describe contributor behavior, focused editing rules, and a sourced visual system. Several are recognized by the same registry; they do not constitute separate guaranteed discovery channels.
 
