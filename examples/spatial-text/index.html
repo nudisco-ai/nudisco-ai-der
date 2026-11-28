@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="nudisco ai">
+<meta name="description" content="A finite, offline spatial-text playground from nudisco ai: move a note, leave, and find it where you put it.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>room to roam · nudisco ai</title>
+<style>
+:root{color-scheme:dark;--bg:#151122;--surface:#211a33;--ink:#f4efff;--soft:#cfb6ff;--muted:#b7a8c8;--mint:#91e2ca;--amber:#ffc38a;--line:#59466f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,sans-serif}a{color:var(--mint);text-underline-offset:.22em}button,select{font:inherit}button{border:1px solid var(--line);border-radius:8px;background:#2e2343;color:var(--ink);padding:.55rem .8rem;cursor:pointer}button:hover{background:#403052}button:disabled{opacity:.6;cursor:default}button[aria-pressed=true]{background:var(--mint);color:#14211e;border-color:var(--mint)}:focus-visible{outline:3px solid var(--amber);outline-offset:4px}.skip{position:absolute;left:1rem;top:-6rem;z-index:10}.skip:focus{top:1rem;padding:.5rem;background:var(--surface)}main{max-width:1180px;margin:auto;padding:36px 24px 48px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}.eyebrow{font:12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:650;letter-spacing:-.045em;line-height:1.05;margin:0 0 16px}h1 span{color:var(--mint)}.lede{max-width:680px;color:var(--muted);margin:0 0 24px}.badge{white-space:nowrap;font:12px/1.5 ui-monospace,monospace;color:var(--soft);border:1px solid var(--line);padding:8px 12px;border-radius:999px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.group{display:inline-flex;gap:5px;align-items:center;margin-right:8px}.group-label{font-size:13px;color:var(--muted);margin-right:4px}.zoom{min-width:54px;text-align:center;font:13px ui-monospace,monospace}.stage{position:relative;height:540px;width:100%;overflow:hidden;isolation:isolate;background:#191429;border:1px solid var(--line);border-radius:16px;touch-action:none;cursor:grab}.stage.dragging{cursor:grabbing}.stage canvas,.plane{position:absolute;inset:0;width:100%;height:100%}.stage canvas{pointer-events:none}.plane{transform-origin:0 0;pointer-events:none}.card{position:absolute;width:230px;height:220px;padding:16px 17px;border:1px solid #76618f;border-radius:12px;background:#2a203d;color:var(--ink);pointer-events:auto;user-select:text;touch-action:pan-y;box-shadow:0 7px 22px #0003;overflow:hidden;cursor:auto}.card:focus-within{border-color:var(--amber)}.card .number{font:11px ui-monospace,monospace;color:var(--mint);letter-spacing:.06em}.card h2{font-size:17px;line-height:1.2;margin:7px 0}.card p{font-size:13px;line-height:1.45;margin:0 0 10px;color:#d5c7e3}.card button{padding:2px 0;border:0;border-radius:0;background:transparent;color:var(--mint);font-size:12px;text-decoration:underline;text-underline-offset:3px}.card a{font-size:12px;margin-left:12px}.grabbing .card{cursor:grab;user-select:none;touch-action:none}.grabbing .card.held{cursor:grabbing;border-color:var(--mint)}.corner{position:absolute;left:15px;bottom:12px;font:11px/1.5 ui-monospace,monospace;color:var(--muted);pointer-events:none;padding:5px 8px;background:#151122dd;border-radius:6px}.map-label{position:absolute;right:15px;top:12px;color:var(--mint);font:11px ui-monospace,monospace;pointer-events:none}.below{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:18px}.hint{margin:0;color:var(--muted);font-size:14px}.status{font:12px/1.7 ui-monospace,monospace;color:var(--soft);margin:10px 0 0;min-height:1.7em}.facts{display:flex;justify-content:flex-end;gap:22px;margin:0}.facts div{text-align:right}.facts dt{font-size:12px;color:var(--muted)}.facts dd{font:23px/1.4 ui-monospace,monospace;margin:0;color:var(--mint)}details{margin-top:25px;border-top:1px solid var(--line);padding-top:17px;color:var(--muted);font-size:14px}summary{cursor:pointer;color:var(--soft)}details p{max-width:900px}code{font:12px ui-monospace,monospace;color:var(--soft)}footer{margin-top:22px;color:var(--muted);font-size:12px}dialog{max-width:600px;width:calc(100% - 36px);max-height:calc(100vh - 36px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:25px}dialog::backdrop{background:#0d0914cc}dialog h2{color:var(--soft);margin-top:0}dialog p{line-height:1.75}dialog button{margin-top:10px}.noscript{padding:15px;border:1px solid var(--amber);color:var(--amber)}
+@media(max-width:680px){main{padding:24px 14px}header{display:block}.badge{display:inline-block;margin-bottom:20px}.stage{height:430px}.below{grid-template-columns:1fr;gap:15px}.facts{justify-content:flex-start}.facts div{text-align:left}.toolbar{gap:7px}.group{margin-right:0}.group-label{display:none}.toolbar button{padding:.5rem .65rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(forced-colors:active){.stage,.card,button,dialog{border:1px solid CanvasText}.card,dialog{background:Canvas;color:CanvasText}.card p,.number,.card h2,.card button{color:CanvasText}.stage canvas{display:none}}
+@media print{body{background:white;color:#211a33}main{padding:0}header,.below,details,footer{color:#211a33}.toolbar,.stage,.skip{display:none}.lede,.hint,summary,.eyebrow,.badge,.status,code,footer{color:#352345}.facts dd{color:#352345}details{display:block}a{color:#352345}}
+</style>
+</head>
+<body>
+<a class="skip" href="#controls">skip to controls</a>
+<main>
+<header><div><p class="eyebrow">nudisco ai · an offline experiment</p><h1>room to <span>roam</span></h1><p class="lede">Move a note. Leave it behind. Find it where you put it. A small playground for readable text, nearby physics and memory that lasts only for this visit.</p></div><div class="badge">finite scene · synthetic notes</div></header>
+<noscript><p class="noscript">This playground needs local JavaScript. The explanations below remain readable. No server or network connection is needed.</p></noscript>
+<section aria-label="spatial text playground">
+<div class="toolbar" id="controls">
+<button id="grab" type="button" aria-pressed="false">grab: off</button>
+<div class="group" aria-label="camera controls"><span class="group-label">pan</span><button type="button" id="left" aria-label="pan left">←</button><button type="button" id="up" aria-label="pan up">↑</button><button type="button" id="down" aria-label="pan down">↓</button><button type="button" id="right" aria-label="pan right">→</button></div>
+<div class="group"><button type="button" id="zoom-out" aria-label="zoom out">−</button><output class="zoom" id="zoom">100%</output><button type="button" id="zoom-in" aria-label="zoom in">+</button></div>
+<button id="overview" type="button" aria-pressed="false">overview</button><button id="home" type="button">home</button><button id="find" type="button" disabled>find moved note</button><button id="late" type="button">queue a late note</button><button id="reset" type="button">reset</button>
+</div>
+<div class="stage" id="stage" tabindex="0" role="region" aria-label="spatial notes. Drag empty space to pan; use arrow keys while this region is focused." aria-describedby="instructions"><canvas id="map" aria-hidden="true"></canvas><div class="plane" id="plane"></div><span class="map-label" id="mode">detail view</span><span class="corner" id="coordinates">x 0 · y 0</span></div>
+<div class="below"><div><p class="hint" id="instructions">Drag empty space to explore. Read and select text normally. Turn Grab on to drag a note; focus a note and use arrow keys to move it with the keyboard. Use the mouse wheel or pinch empty space to zoom.</p><p class="status" id="status" role="status" aria-live="polite">The scene is resting. No motion runs until you move a note.</p></div><dl class="facts"><div><dt>remembered notes</dt><dd id="remembered">9</dd></div><div><dt>mounted cards</dt><dd id="mounted">0</dd></div><div><dt>waiting to enter</dt><dd id="waiting">0</dd></div></dl></div>
+</section>
+<details id="reading-notes"><summary>what this little scene demonstrates</summary><p>Current world positions belong to the notes, independently of their mounted cards. Offscreen cards are removed; their positions remain in the finite in-memory scene. Nearby bodies use simple rectangle separation and damped motion with no spring back to their starting point. The overview draws those same current positions on one canvas.</p><p><strong>Queue a late note</strong> simulates content arriving inside the current view. It stays invisible until its entire rectangle is outside a 24-pixel protected margin. Pan away, then return to see it. Overview pauses admission; detail return checks the current view again. The nine starting notes are an intentional initial scene. <strong>Find moved note</strong> is an explicit reveal at its current position.</p><p>At most ten logical notes and ten mounted cards are retained. This is a finite demonstration, not an infinite-world renderer. Only mounted bodies move, for at most 2.4 seconds of physics time after a throw; hidden tabs, overview and reading pause physics. Reduced motion disables throws. A global coordinate bound is separate from a tether to an origin. Refresh or Reset discards the visit.</p><p>Approximate rectangle collisions can overlap while held or pinned and may miss large jumps. Text-size changes, native touch selection, focus, layouts and device behavior require browser testing. Model tests are not performance or accessibility certification.</p></details>
+<footer>Created by nudisco ai for nudisco ai der. Original synthetic example · MIT. <a href="../immersive-rendering/index.html">whole-object admission example</a></footer>
+</main>
+<dialog id="reader" aria-labelledby="reader-title"><h2 id="reader-title"></h2><p id="reader-body"></p><p class="hint">The scene is paused while you read.</p><button type="button" id="close-reader">return to the scene</button></dialog>
+<script>
+(() => {
+  'use strict';
+  const W=230,H=220,LIMIT=10,BOUND=50000,MARGIN=24;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  const source=[
+    ['start','a place to start','A note can travel without losing its name. Its position belongs to the scene, even when its card is not on the page.',-270,-100],
+    ['margin','room between things','Empty space gives a sentence somewhere to rest. More visible objects do not always make a better reading place.',70,-65],
+    ['return','a way back','Return to the coordinates you remember. The camera can leave; this visit still remembers where each note came to rest.',-120,230],
+    ['horizon','beyond the edge','A nearby card can wait outside the view before it enters. A delayed arrival deserves the same rule as an immediate one.',530,-180],
+    ['quiet','a quiet interval','The scene rests when nothing moves. A hidden tab, an overview and a reading window have no reason to keep solving collisions.',-750,100],
+    ['north','looking north','An overview uses the same positions as the detailed scene. It can be inexpensive without inventing a second geography.',30,-580],
+    ['west','the western shelf','Words stay ordinary words. You can select them, follow a native link or open a passage without asking physics for permission.',-670,-460],
+    ['south','south of here','A gesture has one job at a time. A second finger ends a throw and gives the camera a stable point around which to zoom.',510,420],
+    ['far','farther along','A small example should say where it ends. These nine notes and one optional arrival are enough to inspect the moving parts.',1000,80]
+  ];
+  function createScene(width=1000,height=540){
+    let camera={x:0,y:0,z:1},size={w:width,h:height},notes=[],mounted=[],admissions=[],reduced=false,hidden=false,reading=false,overview=false,lastMoved=null,pinned=null,heldId=null;
+    const view=(pad=0)=>({x:camera.x-(size.w/2+pad)/camera.z,y:camera.y-(size.h/2+pad)/camera.z,w:(size.w+pad*2)/camera.z,h:(size.h+pad*2)/camera.z});
+    const rect=n=>({x:n.x,y:n.y,w:W,h:H});
+    const get=id=>notes.find(n=>n.id===id);
+    const idle=()=>{for(const n of notes){n.vx=n.vy=n.life=0;}};
+    function reconcile(){
+      if(reading)return;
+      if(overview){mounted=[];return;}
+      const near=view(350),protectedView=view(MARGIN);
+      for(const n of notes){
+        if(!n.admitted&&overlap(rect(n),near)&&!overlap(rect(n),protectedView)){
+          n.admitted=true;admissions.push({id:n.id,rect:rect(n),protectedView:{...protectedView}});
+        }
+      }
+      mounted=notes.filter(n=>n.admitted&&(overlap(rect(n),near)||n.id===pinned||n.id===heldId)).map(n=>n.id);
+      for(const n of notes)if(!mounted.includes(n.id))n.vx=n.vy=n.life=0;
+    }
+    function reset(){
+      notes=source.map(([id,title,text,x,y])=>({id,title,text,x,y,vx:0,vy:0,life:0,admitted:true}));
+      camera={x:0,y:0,z:1};mounted=[];admissions=[];overview=false;reading=false;pinned=heldId=null;lastMoved=null;reconcile();
+    }
+    function setCamera(x,y,z=camera.z){
+      if(reading)return;
+      if(![x,y,z].every(Number.isFinite))throw new TypeError('finite camera coordinates required');
+      camera={x:clamp(x,-BOUND,BOUND),y:clamp(y,-BOUND,BOUND),z:clamp(z,.25,1.8)};
+      const next=overview?camera.z<.65:camera.z<.55;
+      if(next!==overview){overview=next;idle();}
+      reconcile();
+    }
+    function zoomAt(z,sx,sy){
+      if(reading)return;
+      const wx=camera.x+(sx-size.w/2)/camera.z,wy=camera.y+(sy-size.h/2)/camera.z,nz=clamp(z,.25,1.8);
+      setCamera(wx-(sx-size.w/2)/nz,wy-(sy-size.h/2)/nz,nz);
+    }
+    function move(id,x,y){
+      if(reading||overview||hidden)return false;
+      const n=get(id);if(!n||!n.admitted||![x,y].every(Number.isFinite))return false;
+      n.x=clamp(x,-BOUND,BOUND);n.y=clamp(y,-BOUND,BOUND);n.vx=n.vy=n.life=0;lastMoved=id;reconcile();return true;
+    }
+    function release(id,vx=0,vy=0){
+      const n=get(id);if(!n)return;
+      n.vx=n.vy=n.life=0;
+      if(reduced||hidden||reading||overview||!mounted.includes(id)||![vx,vy].every(Number.isFinite))return;
+      const speed=Math.hypot(vx,vy),factor=speed>460?460/speed:1;
+      n.vx=vx*factor;n.vy=vy*factor;n.life=speed>3?2.4:0;
+    }
+    function step(seconds,held=heldId){
+      if(hidden||reading||overview)return false;
+      let remaining=clamp(Number.isFinite(seconds)?seconds:0,0,8/120),changed=false;
+      const active=notes.filter(n=>mounted.includes(n.id));
+      while(remaining>1e-9){
+        const dt=Math.min(1/120,remaining);remaining-=dt;
+        for(const n of active){
+          if(n.id===held||n.id===pinned||reduced){n.vx=n.vy=n.life=0;continue;}
+          if(n.life<=0)continue;
+          n.x=clamp(n.x+n.vx*dt,-BOUND,BOUND);n.y=clamp(n.y+n.vy*dt,-BOUND,BOUND);
+          const damping=Math.exp(-3.2*dt);n.vx*=damping;n.vy*=damping;n.life-=dt;changed=true;
+          if(n.life<=0||Math.hypot(n.vx,n.vy)<3)n.vx=n.vy=n.life=0;
+        }
+        for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
+          const a=active[i],b=active[j],dx=b.x-a.x,dy=b.y-a.y,ox=W+3-Math.abs(dx),oy=H+3-Math.abs(dy);
+          if(ox<=.5||oy<=.5)continue;
+          const wa=(a.id===held||a.id===pinned)?0:1,wb=(b.id===held||b.id===pinned)?0:1,total=wa+wb;
+          if(!total)continue;
+          const axis=ox<oy?'x':'y',v=axis==='x'?'vx':'vy',sign=(axis==='x'?dx:dy)>=0?1:-1,amount=Math.min(10,(axis==='x'?ox:oy)*.6);
+          const oldA=a[axis],oldB=b[axis];
+          a[axis]=clamp(a[axis]-sign*amount*wa/total,-BOUND,BOUND);b[axis]=clamp(b[axis]+sign*amount*wb/total,-BOUND,BOUND);
+          changed ||= Math.abs(a[axis]-oldA)>1e-7||Math.abs(b[axis]-oldB)>1e-7;
+          const relative=(b[v]-a[v])*sign;
+          if(relative<0&&!reduced){const impulse=-relative*1.2/total,remainingLife=Math.max(a.life,b.life);a[v]-=sign*impulse*wa;b[v]+=sign*impulse*wb;if(wa)a.life=Math.max(a.life,Math.min(.3,remainingLife));if(wb)b.life=Math.max(b.life,Math.min(.3,remainingLife));for(const n of [a,b]){const speed=Math.hypot(n.vx,n.vy);if(speed>460){n.vx*=460/speed;n.vy*=460/speed;}}}
+        }
+      }
+      reconcile();return changed;
+    }
+    function queue(){
+      if(notes.length>=LIMIT||reading)return false;
+      notes.push({id:'late',title:'an arrival in waiting',text:'This note arrived while its region was already in view. It waited until the whole rectangle was offscreen before joining the scene.',x:clamp(camera.x-W/2,-BOUND,BOUND),y:clamp(camera.y-H/2,-BOUND,BOUND),vx:0,vy:0,life:0,admitted:false});reconcile();return true;
+    }
+    function snapshot(){return {camera:{...camera},size:{...size},notes:notes.map(n=>({...n})),mounted:[...mounted],admissions:admissions.map(a=>({id:a.id,rect:{...a.rect},protectedView:{...a.protectedView}})),overview,reading,reduced,hidden,lastMoved,pinned,heldId,limit:LIMIT};}
+    reset();
+    return {snapshot,setCamera,zoomAt,move,release,step,queue,reset,
+      resize(w,h){if(w>0&&h>0&&Number.isFinite(w+h)){size={w,h};reconcile();}},
+      pin(id){pinned=get(id)?id:null;reconcile();},
+      hold(id){heldId=get(id)?id:null;reconcile();},
+      setReading(value){reading=!!value;idle();if(!reading)reconcile();},
+      setReduced(value){reduced=!!value;if(reduced)idle();},
+      setHidden(value){hidden=!!value;if(hidden)idle();},
+      stop:idle,
+      find(){if(lastMoved&&!reading){const n=get(lastMoved);setCamera(n.x+W/2,n.y+H/2,1);}},
+      world(sx,sy){return {x:camera.x+(sx-size.w/2)/camera.z,y:camera.y+(sy-size.h/2)/camera.z};}
+    };
+  }
+  // The same finite model is available to the offline Node regression harness.
+  if(typeof module==='object'&&module.exports){module.exports={createScene,overlap};return;}
+  const $=id=>document.getElementById(id),stage=$('stage'),plane=$('plane'),canvas=$('map'),ctx=canvas.getContext('2d'),dialog=$('reader');
+  const model=createScene(stage.clientWidth,stage.clientHeight),cards=new Map(),motion=matchMedia('(prefers-reduced-motion: reduce)'),forced=matchMedia('(forced-colors: active)');
+  let grab=false,held=null,pan=null,pinch=null,frame=0,lastFrame=0,opener=null,readerCamera=null,suppressClick=false;
+  const pointers=new Map();
+  const message=text=>{$('status').textContent=text;};
+  function cancelGesture(){const ids=[...pointers.keys()];held=pan=pinch=null;pointers.clear();model.hold(null);model.stop();for(const id of ids){try{if(stage.hasPointerCapture(id))stage.releasePointerCapture(id);}catch{}}stage.classList.remove('dragging');for(const card of cards.values())card.classList.remove('held');}
+  function pause(){cancelAnimationFrame(frame);frame=0;lastFrame=0;model.stop();}
+  function wake(){const s=model.snapshot();if(frame||s.hidden||s.reading||s.overview||s.reduced)return;frame=requestAnimationFrame(tick);}
+  function tick(t){frame=0;const s=model.snapshot();if(s.hidden||s.reading||s.overview){lastFrame=0;return;}const changed=model.step(lastFrame?(t-lastFrame)/1000:1/60,held?.id);lastFrame=t;paint();if(changed||model.snapshot().notes.some(n=>n.life>0))frame=requestAnimationFrame(tick);else lastFrame=0;}
+  function openNote(id,button){const n=model.snapshot().notes.find(n=>n.id===id);if(!n)return;cancelGesture();pause();opener=button;readerCamera=model.snapshot().camera;model.setReading(true);$('reader-title').textContent=n.title;$('reader-body').textContent=n.text;dialog.showModal();$('close-reader').focus();}
+  function makeCard(n){
+    const card=document.createElement('article');card.className='card';card.tabIndex=0;card.dataset.id=n.id;card.setAttribute('aria-label',n.title+'; use arrow keys to move when Grab is on');
+    const small=document.createElement('span');small.className='number';small.textContent='note '+n.id;
+    const title=document.createElement('h2');title.textContent=n.title;
+    const text=document.createElement('p');text.textContent=n.text.length>106?n.text.slice(0,103)+'…':n.text;
+    const read=document.createElement('button');read.type='button';read.textContent='read passage';read.addEventListener('click',e=>{if(e.detail&&grab)return;openNote(n.id,read);});
+    const link=document.createElement('a');link.href='#reading-notes';link.textContent='how it works';link.addEventListener('click',()=>{$('reading-notes').open=true;});
+    card.append(small,title,text,read,link);return card;
+  }
+  function drawMap(s){
+    if(!ctx)return;
+    const dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1500000/(s.size.w*s.size.h)));
+    const width=Math.min(1500000,Math.max(1,Math.floor(s.size.w*dpr))),height=Math.min(Math.floor(1500000/width),Math.max(1,Math.floor(s.size.h*dpr)));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,s.size.w,s.size.h);
+    const px=x=>s.size.w/2+(x-s.camera.x)*s.camera.z,py=y=>s.size.h/2+(y-s.camera.y)*s.camera.z;
+    ctx.fillStyle='#49395d';const gap=120*s.camera.z,ox=((s.size.w/2-s.camera.x*s.camera.z)%gap+gap)%gap,oy=((s.size.h/2-s.camera.y*s.camera.z)%gap+gap)%gap;
+    for(let x=ox;x<s.size.w;x+=gap)for(let y=oy;y<s.size.h;y+=gap)ctx.fillRect(x,y,1.5,1.5);
+    if(!s.overview)return;
+    for(const n of s.notes){if(!n.admitted)continue;const x=px(n.x),y=py(n.y),w=W*s.camera.z,h=H*s.camera.z;if(x+w<0||x>s.size.w||y+h<0||y>s.size.h)continue;ctx.fillStyle='#302443';ctx.strokeStyle=n.id===s.lastMoved?'#91e2ca':'#8b74a6';ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h);ctx.fillStyle='#f4efff';ctx.font='11px ui-sans-serif, system-ui, sans-serif';ctx.fillText(n.title,x+7,y+18,Math.max(1,w-14));ctx.fillStyle='#b7a8c8';for(let line=0;line<3;line++)ctx.fillRect(x+8,y+29+line*7,Math.max(1,w-16-line*7),1);}
+  }
+  function paint(){
+    const s=model.snapshot(),wanted=new Set(s.mounted);
+    for(const [id,node] of cards)if(!wanted.has(id)){node.remove();cards.delete(id);}
+    for(const id of s.mounted){const n=s.notes.find(item=>item.id===id);let card=cards.get(id);if(!card){card=makeCard(n);cards.set(id,card);plane.append(card);}card.style.transform=`translate(${n.x}px,${n.y}px)`;}
+    plane.style.transform=`translate(${s.size.w/2-s.camera.x*s.camera.z}px,${s.size.h/2-s.camera.y*s.camera.z}px) scale(${s.camera.z})`;
+    stage.classList.toggle('grabbing',grab&&!s.overview);$('grab').textContent=grab?'grab: on':'grab: off';$('grab').setAttribute('aria-pressed',String(grab));$('grab').disabled=s.overview;
+    $('overview').setAttribute('aria-pressed',String(s.overview));$('mode').textContent=s.overview?'overview · zoom in to read':'detail view';$('zoom').textContent=Math.round(s.camera.z*100)+'%';$('coordinates').textContent=`x ${Math.round(s.camera.x)} · y ${Math.round(s.camera.y)}`;
+    $('remembered').textContent=s.notes.length;$('mounted').textContent=cards.size;$('waiting').textContent=s.notes.filter(n=>!n.admitted).length;$('find').disabled=!s.lastMoved;$('late').disabled=s.notes.length>=s.limit;
+    $('overview').disabled=!ctx||forced.matches;stage.dataset.mode=s.overview?'overview':'detail';stage.dataset.mounted=String(cards.size);stage.dataset.waiting=String(s.notes.filter(n=>!n.admitted).length);drawMap(s);
+  }
+  function cameraAction(action){cancelGesture();action();paint();}
+  for(const [id,dx,dy] of [['left',-160,0],['right',160,0],['up',0,-140],['down',0,140]])$(id).addEventListener('click',()=>cameraAction(()=>{const c=model.snapshot().camera;model.setCamera(c.x+dx/c.z,c.y+dy/c.z);}));
+  function zoom(factor,x,y){const s=model.snapshot(),min=(!ctx||forced.matches)? .65 : .25;model.zoomAt(clamp(s.camera.z*factor,min,1.8),x??s.size.w/2,y??s.size.h/2);paint();}
+  $('zoom-in').addEventListener('click',()=>cameraAction(()=>zoom(1.25)));$('zoom-out').addEventListener('click',()=>cameraAction(()=>zoom(.8)));
+  $('overview').addEventListener('click',()=>cameraAction(()=>{const c=model.snapshot().camera;model.setCamera(c.x,c.y,model.snapshot().overview?1:.4);}));
+  $('home').addEventListener('click',()=>cameraAction(()=>model.setCamera(0,0,1)));
+  $('find').addEventListener('click',()=>cameraAction(()=>{model.find();message('The camera found the last moved note at its current coordinates.');}));
+  $('reset').addEventListener('click',()=>{cancelGesture();pause();model.reset();grab=false;paint();message('The finite scene is back at its starting positions.');});
+  $('grab').addEventListener('click',()=>{cancelGesture();grab=!grab;paint();message(grab?'Grab is on. Drag a note, or focus one and use the arrow keys.':'Grab is off. Text selection and native links are available.');});
+  $('late').addEventListener('click',()=>{if(model.queue())message('A new note is waiting inside this view. Pan away until its whole rectangle is offscreen, then return.');paint();});
+  const local=e=>{const r=stage.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+  function rebasePinch(){const pts=[...pointers.values()].slice(0,2);if(pts.length<2){pinch=null;return;}const x=(pts[0].x+pts[1].x)/2,y=(pts[0].y+pts[1].y)/2;pinch={distance:Math.max(8,Math.hypot(pts[1].x-pts[0].x,pts[1].y-pts[0].y)),zoom:model.snapshot().camera.z,world:model.world(x,y)};}
+  stage.addEventListener('pointerdown',e=>{
+    if(e.button!==0||dialog.open)return;
+    const pos=local(e),card=e.target.closest('.card');
+    if((card&&!grab&&pointers.size===0)||pointers.size>=2)return;
+    pointers.set(e.pointerId,pos);
+    if(pointers.size===2){held=pan=null;model.hold(null);model.stop();for(const node of cards.values())node.classList.remove('held');stage.classList.remove('dragging');stage.setPointerCapture(e.pointerId);suppressClick=true;rebasePinch();e.preventDefault();return;}
+    if(card&&grab){const n=model.snapshot().notes.find(item=>item.id===card.dataset.id);held={pointer:e.pointerId,id:n.id,offsetX:pos.x,offsetY:pos.y,x:n.x,y:n.y,lastX:n.x,lastY:n.y,t:performance.now(),vx:0,vy:0,moved:false};model.hold(n.id);card.classList.add('held');model.release(n.id);}
+    else {const c=model.snapshot().camera;pan={pointer:e.pointerId,x:pos.x,y:pos.y,cx:c.x,cy:c.y};stage.classList.add('dragging');stage.focus({preventScroll:true});}
+    stage.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!pointers.has(e.pointerId)||dialog.open)return;const pos=local(e);pointers.set(e.pointerId,pos);
+    if(pinch&&pointers.size>=2){e.preventDefault();const pts=[...pointers.values()].slice(0,2),x=(pts[0].x+pts[1].x)/2,y=(pts[0].y+pts[1].y)/2,s=model.snapshot(),min=(!ctx||forced.matches)? .65 : .25,z=clamp(pinch.zoom*Math.hypot(pts[1].x-pts[0].x,pts[1].y-pts[0].y)/pinch.distance,min,1.8);model.setCamera(pinch.world.x-(x-s.size.w/2)/z,pinch.world.y-(y-s.size.h/2)/z,z);paint();return;}
+    const z=model.snapshot().camera.z;
+    if(held?.pointer===e.pointerId){const h=held,x=h.x+(pos.x-h.offsetX)/z,y=h.y+(pos.y-h.offsetY)/z,now=performance.now(),dt=clamp((now-h.t)/1000,.008,.12);h.moved ||= Math.hypot(pos.x-h.offsetX,pos.y-h.offsetY)>5;h.vx=.4*h.vx+.6*(x-h.lastX)/dt;h.vy=.4*h.vy+.6*(y-h.lastY)/dt;h.lastX=x;h.lastY=y;h.t=now;model.move(h.id,x,y);model.step(1/60,h.id);paint();e.preventDefault();}
+    else if(pan?.pointer===e.pointerId){model.setCamera(pan.cx-(pos.x-pan.x)/z,pan.cy-(pos.y-pan.y)/z);paint();e.preventDefault();}
+  });
+  function endPointer(e,cancel){
+    if(held?.pointer===e.pointerId){const h=held,fresh=performance.now()-h.t<120;held=null;model.hold(null);suppressClick=h.moved;model.release(h.id,!cancel&&h.moved&&fresh?h.vx:0,!cancel&&h.moved&&fresh?h.vy:0);cards.get(h.id)?.classList.remove('held');wake();}
+    if(pan?.pointer===e.pointerId)pan=null;pointers.delete(e.pointerId);stage.classList.remove('dragging');
+    if(pinch){if(pointers.size>=2)rebasePinch();else{pinch=null;pan=held=null;model.stop();}}paint();
+  }
+  stage.addEventListener('pointerup',e=>endPointer(e,false));stage.addEventListener('pointercancel',e=>endPointer(e,true));stage.addEventListener('lostpointercapture',e=>{if(pointers.has(e.pointerId))endPointer(e,true);});
+  stage.addEventListener('click',e=>{if(e.detail&&(suppressClick||(grab&&e.target.closest('.card')))){e.preventDefault();e.stopImmediatePropagation();}suppressClick=false;},true);
+  stage.addEventListener('wheel',e=>{if(dialog.open)return;e.preventDefault();const p=local(e);cancelGesture();zoom(e.deltaY<0?1.1:1/1.1,p.x,p.y);},{passive:false});
+  stage.addEventListener('keydown',e=>{
+    if(dialog.open||e.shiftKey||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('button,a,input,select,textarea'))return;
+    const d={ArrowLeft:[-30,0],ArrowRight:[30,0],ArrowUp:[0,-30],ArrowDown:[0,30]}[e.key];if(!d)return;
+    const s=model.snapshot(),card=e.target.closest('.card');if(card&&!grab)return;e.preventDefault();
+    if(card&&grab){const n=s.notes.find(item=>item.id===card.dataset.id);model.move(n.id,n.x+d[0]/s.camera.z,n.y+d[1]/s.camera.z);model.step(1/60,n.id);}
+    else model.setCamera(s.camera.x+d[0]/s.camera.z,s.camera.y+d[1]/s.camera.z);paint();
+  });
+  stage.addEventListener('focusin',e=>{model.pin(e.target.closest('.card')?.dataset.id||null);});
+  stage.addEventListener('focusout',()=>{queueMicrotask(()=>{if(!dialog.open){model.pin(document.activeElement?.closest?.('.card')?.dataset.id||null);paint();}});});
+  document.addEventListener('selectionchange',()=>{const selection=getSelection();if(selection&&!selection.isCollapsed){model.stop();pause();}});
+  $('close-reader').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{model.setReading(false);if(readerCamera)model.setCamera(readerCamera.x,readerCamera.y,readerCamera.z);$('reader-title').textContent='';$('reader-body').textContent='';paint();const target=opener?.isConnected?opener:stage;target.focus({preventScroll:true});opener=readerCamera=null;});
+  document.addEventListener('visibilitychange',()=>{model.setHidden(document.hidden);cancelGesture();pause();paint();});
+  window.addEventListener('blur',()=>{cancelGesture();pause();paint();});
+  window.addEventListener('pagehide',()=>{model.setHidden(true);cancelGesture();pause();});
+  window.addEventListener('pageshow',()=>{model.setHidden(document.hidden);paint();});
+  const resize=()=>{cancelGesture();model.resize(stage.clientWidth,stage.clientHeight);paint();};
+  window.addEventListener('resize',resize);if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(stage);
+  function updatePreferences(){model.setReduced(motion.matches);if(forced.matches||!ctx){const c=model.snapshot().camera;model.setCamera(c.x,c.y,Math.max(.65,c.z));}cancelGesture();pause();paint();}
+  motion.addEventListener?.('change',updatePreferences);forced.addEventListener?.('change',updatePreferences);
+  window.nudiscoSpatialDemo=Object.freeze({snapshot:()=>model.snapshot()});updatePreferences();model.setHidden(document.hidden);paint();
+})();
+</script>
+</body>
+</html>

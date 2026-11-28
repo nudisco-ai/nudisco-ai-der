@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="nudisco ai">
+  <meta name="description" content="A silent offline nudisco ai der simulation of played-range accounting, independent story progress and patient audio scheduling.">
+  <title>Time in the telling — nudisco ai der</title>
+  <style>
+    :root { color-scheme:dark; --paper:#151122; --surface:#211a33; --raised:#2c2340; --ink:#f4efff; --muted:#c1b7d5; --line:#675778; --lavender:#cfb6ff; --mint:#91e2ca; --amber:#ffc38a; --focus:#e5d4ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse at 70% 0,#302044,transparent 55%),var(--paper); color:var(--ink); font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button,input,select { font:inherit; }
+    button,select { min-height:44px; border:1px solid #9883b1; border-radius:8px; color:var(--ink); background:var(--surface); }
+    button { padding:10px 15px; cursor:pointer; font-size:.84rem; font-weight:650; }
+    button:hover:not(:disabled) { background:#3a2d51; }
+    button:disabled { opacity:.5; cursor:default; }
+    button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+    select { padding:9px 12px; width:100%; }
+    input[type="range"] { accent-color:var(--lavender); width:100%; min-height:36px; cursor:pointer; }
+    .shell { width:min(1120px,calc(100% - 48px)); margin:auto; }
+    .masthead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 25px; padding:26px 0; border-bottom:1px solid var(--line); }
+    .brand { font-weight:750; letter-spacing:-.025em; }
+    .brand::before { content:""; display:inline-block; width:.7em; height:.7em; margin-right:.5em; background:var(--lavender); clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); }
+    .quiet { color:var(--muted); font:600 .69rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .intro { display:grid; grid-template-columns:1.2fr 1fr; align-items:end; gap:50px; padding:47px 0 34px; }
+    .eyebrow { color:var(--muted); font:600 .69rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:10px 0 0; color:var(--lavender); font:normal clamp(2.6rem,5.5vw,4.2rem)/1.06 Georgia,"Times New Roman",serif; letter-spacing:-.045em; }
+    .intro p { margin:0; color:var(--muted); max-width:44ch; font-size:.97rem; }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; margin:0 0 22px; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--line); }
+    .metrics div { background:var(--surface); padding:19px 23px; }
+    dt { color:var(--muted); font-size:.72rem; }
+    dd { margin:6px 0 0; font:normal 2.1rem/1.2 Georgia,"Times New Roman",serif; font-variant-numeric:tabular-nums; }
+    .metrics small { color:var(--muted); font-size:.68rem; }
+    .desk { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(285px,1fr); gap:22px; align-items:start; }
+    .panel { border:1px solid var(--line); border-radius:14px; background:var(--surface); overflow:hidden; box-shadow:0 12px 40px #09061335; }
+    .pad { padding:25px; }
+    .record-head { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .pill { font:600 .66rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--mint); border:1px solid #608b81; border-radius:20px; padding:5px 9px; }
+    h2 { margin:12px 0 5px; font:normal 1.8rem/1.2 Georgia,"Times New Roman",serif; letter-spacing:-.025em; }
+    h3 { margin:0 0 9px; font-size:.95rem; }
+    .subtle { margin:0; color:var(--muted); font-size:.78rem; }
+    .time-line { display:flex; justify-content:space-between; gap:12px; margin-top:24px; color:var(--muted); font:500 .75rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    svg { display:block; width:100%; height:auto; margin:7px 0 3px; }
+    .range-key { margin:0 0 20px; color:var(--muted); font-size:.68rem; }
+    .range-key span { color:var(--amber); margin-left:13px; }
+    .transport { display:flex; flex-wrap:wrap; gap:8px; }
+    #play { color:#171122; background:var(--mint); border-color:var(--mint); min-width:88px; }
+    #play:hover:not(:disabled) { background:#b3efdf; }
+    .step-help { margin:13px 0 0; font-size:.73rem; color:var(--muted); }
+    .seek { margin-top:24px; padding-top:21px; border-top:1px solid var(--line); }
+    .seek label { display:flex; justify-content:space-between; gap:15px; font-size:.77rem; color:var(--muted); }
+    .seek-line { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; margin-top:8px; }
+    .manual { margin-top:22px; padding-top:21px; border-top:1px solid var(--line); }
+    .manual label { display:block; margin-bottom:8px; font-size:.76rem; color:var(--muted); }
+    .manual-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+    .schedule { padding:22px 24px; }
+    .schedule h2 { font-size:1.4rem; margin:0 0 18px; }
+    .schedule dl { margin:0; }
+    .schedule dl div { border-top:1px solid var(--line); padding:14px 0; }
+    .schedule dt { margin-bottom:6px; }
+    .schedule dd { margin:0; font:650 .88rem/1.5 system-ui,sans-serif; }
+    #special-status { color:var(--amber); }
+    .series { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+    .series div { border:1px solid var(--line); border-radius:8px; background:#191426; padding:12px; }
+    .series strong { display:block; font-size:.78rem; color:var(--lavender); }
+    .series span { display:block; margin-top:6px; font-size:.72rem; color:var(--muted); }
+    .events { margin:22px 0 0; }
+    .events ol { margin:12px 0 0; padding-left:20px; color:var(--muted); font-size:.74rem; }
+    .events li { margin:0 0 7px; padding-left:3px; }
+    #status { margin:0; padding:17px 25px; border-top:1px solid var(--line); background:#191426; color:var(--mint); font-size:.79rem; min-height:3.6em; }
+    .below { display:grid; grid-template-columns:1.1fr 1fr; gap:46px; padding:26px 2px 34px; }
+    .below p { font-size:.8rem; margin:0 0 13px; color:var(--muted); }
+    .below strong { color:var(--ink); }
+    details { margin-bottom:13px; font-size:.8rem; color:var(--muted); }
+    summary { cursor:pointer; font-weight:650; color:var(--ink); padding:4px 0; }
+    details p { margin-top:9px!important; }
+    pre { max-height:330px; overflow:auto; padding:15px; border:1px solid var(--line); border-radius:8px; background:#191426; font:500 .7rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+    footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding:18px 0 27px; border-top:1px solid var(--line); color:var(--muted); font-size:.69rem; }
+    noscript { display:block; padding:20px; border:1px solid var(--amber); margin-bottom:20px; }
+    .skip { position:absolute; top:-70px; left:15px; color:var(--ink); background:var(--surface); padding:10px; z-index:2; }
+    .skip:focus { top:12px; }
+    @media (max-width:800px) { .desk { grid-template-columns:1fr; } .intro { grid-template-columns:1fr; gap:20px; } .intro p { max-width:55ch; } .below { gap:24px; } }
+    @media (max-width:520px) { .shell { width:calc(100% - 28px); } .masthead { padding:18px 0; } .intro { padding:30px 0 25px; } .metrics div { padding:14px 10px; } dd { font-size:1.7rem; } dt { font-size:.65rem; } .pad,.schedule { padding:20px; } #status { padding:15px 20px; } .manual-row { grid-template-columns:1fr; } .below { grid-template-columns:1fr; } .transport button { flex-grow:1; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; } }
+    @media (forced-colors:active) { svg rect { stroke:CanvasText; } .played-range { fill:Highlight; } #playhead { stroke:CanvasText; } .metrics,.panel,.series div { border:1px solid CanvasText; } }
+    @media print { :root { color-scheme:light; --paper:#fff; --surface:#fff; --raised:#eee; --ink:#211a33; --muted:#554860; --line:#8b7f95; --lavender:#644587; --mint:#235d4e; --amber:#7f421b; } body { background:#fff; } .shell { width:100%; } .transport,.seek,.manual,#reset { display:none; } .panel { box-shadow:none; } #status,.series div,pre { background:#fff; } .desk { grid-template-columns:1.2fr 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#controls">Skip to simulation controls</a>
+  <div class="shell">
+    <header class="masthead"><span class="brand">nudisco ai der</span><span class="quiet">silent · offline · manual</span></header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div><div class="eyebrow">Listening clock / 03</div><h1 id="page-title">Time in the telling.</h1></div>
+        <p>A patient audio schedule, without the audio. Play, pause, or skip ahead. See which parts of a recording earn time—and which stories are still waiting.</p>
+      </section>
+      <noscript>This silent simulation needs JavaScript. The accompanying README explains its accounting and scheduling rules.</noscript>
+      <dl class="metrics" aria-label="Session clocks">
+        <div><dt>Credited media time</dt><dd id="media-time">0:00</dd><small>unique ranges per load</small></div>
+        <div><dt>Simulated elapsed</dt><dd id="elapsed-time">0:00</dd><small>includes pauses and replay</small></div>
+        <div><dt>Current load coverage</dt><dd id="coverage">0%</dd><small id="coverage-detail">0 of 90 seconds</small></div>
+      </dl>
+      <div class="desk">
+        <section class="panel" aria-labelledby="record-title">
+          <div class="pad">
+            <div class="record-head"><span class="eyebrow" id="record-kind">Reading · load 1</span><span class="pill" id="play-state">paused</span></div>
+            <h2 id="record-title">Notes from the window</h2><p class="subtle" id="record-detail">A synthetic 90-second reading.</p>
+            <div class="time-line"><span id="position">0:00</span><span id="duration">1:30</span></div>
+            <svg viewBox="0 0 800 44" role="img" aria-labelledby="range-title range-description">
+              <title id="range-title">Played coverage in this load</title><desc id="range-description">No part of this recording has been played.</desc>
+              <rect x="0" y="9" width="800" height="26" rx="5" fill="#443752"/>
+              <g id="played-spans"></g><line id="playhead" x1="1" y1="2" x2="1" y2="42" stroke="#ffc38a" stroke-width="3"/>
+            </svg>
+            <p class="range-key">Lavender: credited intervals <span>Amber: playhead</span></p>
+            <div class="transport" id="controls" aria-label="Simulation controls" tabindex="-1">
+              <button type="button" id="play" aria-pressed="false">Play</button>
+              <button type="button" id="advance">Advance 15 s</button>
+              <button type="button" id="finish">Play to boundary</button>
+              <button type="button" id="next">Next</button>
+            </div>
+            <p class="step-help">Each advance stops at the current track boundary. While paused, only simulated elapsed time advances. No sound or automatic clock runs.</p>
+            <div class="seek">
+              <label for="seek-position">Move the playhead <output id="seek-preview" for="seek-position">0:00</output></label>
+              <div class="seek-line"><input type="range" id="seek-position" min="0" max="90" step="1" value="0" aria-describedby="seek-help"><button type="button" id="seek">Seek</button></div>
+              <p class="step-help" id="seek-help">Seeking earns no credit. Replaying an already colored interval earns no additional credit in this load.</p>
+            </div>
+            <div class="manual">
+              <label for="source-choice">Try a recording directly · starts a fresh load</label>
+              <div class="manual-row"><select id="source-choice">
+                <option value="reading-1">Notes from the window · 1:30</option><option value="reading-2">A longer letter · 8:00</option>
+                <option value="harbor-1">Harbor / 1 · 2:00</option><option value="harbor-2">Harbor / 2 · 1:30</option><option value="harbor-3">Harbor / 3 · 2:30</option>
+                <option value="orbit-1">Orbit / 1 · 1:40</option><option value="orbit-2">Orbit / 2 · 2:20</option><option value="orbit-3">Orbit / 3 · 1:50</option>
+              </select><button type="button" id="load">Load selection</button></div>
+            </div>
+          </div>
+          <p id="status" role="status" aria-live="polite">Press Play, then advance the silent simulation.</p>
+        </section>
+        <aside class="panel schedule" aria-labelledby="schedule-title">
+          <h2 id="schedule-title">A schedule with room.</h2>
+          <dl>
+            <div><dt>Next station interlude</dt><dd id="special-status">Due at 2:00 media time</dd></div>
+            <div><dt>Reading target · programme time only</dt><dd id="target">50% for the first two minutes</dd></div>
+            <div><dt>Reading debt · bounded to ±120 s</dt><dd id="debt">0 s · balanced</dd></div>
+          </dl>
+          <p class="subtle">Specials wait for a natural or Next boundary. Story and reading balance guides the following choice.</p>
+          <div class="series" aria-label="Independent story progress">
+            <div><strong>Harbor</strong><span id="harbor-progress">Next: episode 1 of 3</span></div>
+            <div><strong>Orbit</strong><span id="orbit-progress">Next: episode 1 of 3</span></div>
+          </div>
+          <div class="events"><h3>Recent events</h3><ol id="events"></ol></div>
+        </aside>
+      </div>
+      <section class="below" aria-label="Accounting notes">
+        <div><p><strong>A playhead is a position, not a receipt.</strong> Jumping from 15 to 60 seconds leaves a gap. Full episode coverage plus a natural end advances only that series' expected episode.</p><p><strong>A deadline is a request, not an interruption.</strong> A long reading can make an interlude overdue. One waits; missed intervals do not turn into a queue.</p><button type="button" id="reset">Reset session</button></div>
+        <div>
+          <details><summary>What this example counts</summary><p>Distinct media intervals count once per load. Loading the same recording again starts a fresh accounting epoch. Programme balance excludes interludes; the reading target drops from 50% to 25% after 120 programme seconds.</p><p>This simulator uses fixed 1× playback and whole seconds. Real played ranges describe media time, not proof of audibility. Browser media events and device behavior need separate testing.</p></details>
+          <details><summary>Inspect state</summary><pre id="state"></pre></details>
+        </div>
+      </section>
+    </main>
+    <footer><span>nudisco ai · a small, inspectable example</span><span>Everything here begins again when you reload.</span></footer>
+  </div>
+  <script>
+  (() => {
+    'use strict';
+    const catalogue = Object.freeze([
+      {id:'reading-1',title:'Notes from the window',kind:'reading',duration:90},
+      {id:'reading-2',title:'A longer letter',kind:'reading',duration:480},
+      {id:'harbor-1',title:'Harbor / 1',kind:'story',series:'harbor',duration:120},
+      {id:'harbor-2',title:'Harbor / 2',kind:'story',series:'harbor',duration:90},
+      {id:'harbor-3',title:'Harbor / 3',kind:'story',series:'harbor',duration:150},
+      {id:'orbit-1',title:'Orbit / 1',kind:'story',series:'orbit',duration:100},
+      {id:'orbit-2',title:'Orbit / 2',kind:'story',series:'orbit',duration:140},
+      {id:'orbit-3',title:'Orbit / 3',kind:'story',series:'orbit',duration:110},
+      {id:'interlude',title:'Station interlude',kind:'special',duration:12}
+    ].map(record=>Object.freeze(record)));
+    const byId = new Map(catalogue.map(record=>[record.id,record]));
+    const series = Object.freeze({harbor:['harbor-1','harbor-2','harbor-3'],orbit:['orbit-1','orbit-2','orbit-3']});
+    const limits = Object.freeze({events:10,loads:10000,elapsed:86400,debt:120});
+    const get = id => document.getElementById(id);
+    const format = seconds => `${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
+    let state;
+
+    function initialState() {
+      return {current:'reading-1',load:1,position:0,ranges:[],accounted:0,playing:false,
+        media:0,elapsed:0,programme:0,reading:0,story:0,readingDebt:0,
+        next:{harbor:0,orbit:0},lastSeries:null,readingCursor:0,
+        specialAt:120,specials:0,events:['Loaded a synthetic reading. The session starts paused.'],
+        message:'Press Play, then advance the silent simulation.',limited:false};
+    }
+    function note(message) {
+      state.message=message;
+      state.events.unshift(message);
+      state.events.length=Math.min(state.events.length,limits.events);
+    }
+    function covered() { return state.ranges.reduce((sum,[a,b])=>sum+b-a,0); }
+    function desiredReading(start,delta) {
+      const end=start+delta;
+      return Math.max(0,Math.min(end,120)-start)*.5 + Math.max(0,end-Math.max(start,120))*.25;
+    }
+    function addRange(start,end) {
+      const merged=[];
+      for (const range of [...state.ranges,[start,end]].sort((a,b)=>a[0]-b[0])) {
+        const previous=merged[merged.length-1];
+        if (previous && range[0]<=previous[1]) previous[1]=Math.max(previous[1],range[1]);
+        else merged.push(range.slice());
+      }
+      state.ranges=merged;
+      const total=covered(), delta=Math.max(0,total-state.accounted), track=byId.get(state.current);
+      state.accounted=Math.max(state.accounted,total);
+      state.media+=delta;
+      if (track.kind!=='special') {
+        state.readingDebt=Math.max(-limits.debt,Math.min(limits.debt,state.readingDebt+
+          (track.kind==='reading'?delta:0)-desiredReading(state.programme,delta)));
+        state.programme+=delta;
+        state[track.kind==='reading'?'reading':'story']+=delta;
+      }
+      return delta;
+    }
+    function load(id,reason) {
+      if (!byId.has(id)) { note('That recording is not in this synthetic catalogue.'); return false; }
+      if (state.load>=limits.loads) { state.limited=true;state.playing=false;note('The load limit is reached. Reset to start a new session.');return false; }
+      state.current=id;state.load+=1;state.position=0;state.ranges=[];state.accounted=0;
+      note(`${reason} Loaded ${byId.get(id).title}.`);
+      return true;
+    }
+    function chooseProgramme() {
+      if (state.readingDebt>0) {
+        const order=state.lastSeries==='harbor'?['orbit','harbor']:['harbor','orbit'];
+        for (const name of order) {
+          const id=series[name][state.next[name]];
+          if (id) { state.lastSeries=name;return id; }
+        }
+      }
+      state.readingCursor=(state.readingCursor+1)%2;
+      return ['reading-1','reading-2'][state.readingCursor];
+    }
+    function boundary(natural) {
+      const track=byId.get(state.current);
+      if (natural && track.series) {
+        const expected=series[track.series][state.next[track.series]];
+        if (track.id===expected && covered()===track.duration) {
+          state.next[track.series]+=1;
+          note(`${track.title} completed. Only ${track.series} advances.`);
+        } else note(`${track.title} ended; its series did not advance because coverage or episode order was incomplete.`);
+      }
+      if (state.load>=limits.loads) {
+        state.limited=true;state.playing=false;
+        note('The load limit is reached. Reset to start a new session.');
+        return;
+      }
+      if (track.kind!=='special' && state.media>=state.specialAt) {
+        state.specialAt=state.media+180;state.specials+=1;
+        load('interlude','One due interlude takes this boundary.');
+      } else load(chooseProgramme(),natural?'Natural boundary.':'Next boundary; no episode was completed.');
+    }
+    function advance(seconds) {
+      if (state.limited || !Number.isFinite(seconds) || seconds<=0) return;
+      const track=byId.get(state.current);
+      const allowed=Math.min(Math.floor(seconds),limits.elapsed-state.elapsed);
+      if (allowed<=0) return;
+      if (!state.playing) {
+        state.elapsed+=allowed;
+        note('Paused: elapsed time moved; no media time was credited.');
+      } else if (state.position>=track.duration) {
+        note('The playhead is at the end. Seek back, load afresh, or press Next; a seek cannot complete an episode.');
+      } else {
+        const end=Math.min(track.duration,state.position+allowed), traversed=end-state.position;
+        const delta=addRange(state.position,end);
+        state.position=end;state.elapsed+=traversed;
+        note(`Traversed ${traversed} s; credited ${delta} new media seconds in this load.`);
+        if (state.position===track.duration) boundary(true);
+      }
+      if (state.elapsed>=limits.elapsed) {
+        state.limited=true;state.playing=false;
+        note('The 24-hour simulation limit is reached. Reset to begin again.');
+      }
+    }
+    function seek() {
+      const value=Number(get('seek-position').value);
+      if (!Number.isFinite(value)) { note('Choose a finite position in the current recording.');return; }
+      state.position=Math.max(0,Math.min(byId.get(state.current).duration,Math.floor(value)));
+      note(`Seeked to ${format(state.position)}. No played interval was added.`);
+    }
+    function snapshot() {
+      return JSON.parse(JSON.stringify({...state,currentTrack:byId.get(state.current),coverage:covered(),
+        specialDue:state.current!=='interlude' && state.media>=state.specialAt,limits}));
+    }
+    function render() {
+      const track=byId.get(state.current), coverage=covered();
+      get('media-time').textContent=format(state.media);get('elapsed-time').textContent=format(state.elapsed);
+      get('coverage').textContent=`${Math.round(100*coverage/track.duration)}%`;
+      get('coverage-detail').textContent=`${coverage} of ${track.duration} seconds`;
+      get('record-kind').textContent=`${track.kind==='special'?'Interlude':track.kind==='story'?'Story':'Reading'} · load ${state.load}`;
+      get('play-state').textContent=state.limited?'limit reached':state.playing?'playing':'paused';
+      get('record-title').textContent=track.title;get('record-detail').textContent=`A synthetic ${track.duration}-second ${track.kind==='special'?'station interlude':track.kind}.`;
+      get('position').textContent=format(state.position);get('duration').textContent=format(track.duration);
+      const spans=[];
+      for (const [a,b] of state.ranges) {
+        const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+        rect.setAttribute('x',String(a/track.duration*800));rect.setAttribute('y','9');
+        rect.setAttribute('width',String((b-a)/track.duration*800));rect.setAttribute('height','26');
+        rect.setAttribute('rx','3');rect.setAttribute('fill','#cfb6ff');rect.setAttribute('class','played-range');spans.push(rect);
+      }
+      get('played-spans').replaceChildren(...spans);
+      const x=Math.max(1,Math.min(799,state.position/track.duration*800));
+      get('playhead').setAttribute('x1',String(x));get('playhead').setAttribute('x2',String(x));
+      get('range-description').textContent=state.ranges.length?`Credited intervals in seconds: ${state.ranges.map(([a,b])=>`${a} to ${b}`).join('; ')}. Playhead: ${state.position}.`:'No part of this recording has been played.';
+      get('play').textContent=state.playing?'Pause':'Play';get('play').setAttribute('aria-pressed',String(state.playing));
+      for (const id of ['play','advance','next','seek','load']) get(id).disabled=state.limited;
+      get('finish').disabled=state.limited || !state.playing || state.position===track.duration;
+      get('seek-position').max=String(track.duration);get('seek-position').value=String(state.position);
+      get('seek-preview').textContent=format(state.position);
+      get('special-status').textContent=track.kind==='special'?`Interlude ${state.specials} · next due at ${format(state.specialAt)}`:
+        state.media>=state.specialAt?'One due · waiting for a boundary':`Due at ${format(state.specialAt)} media time`;
+      get('target').textContent=state.programme<120?'50% for the first two minutes':'25% after two programme minutes';
+      const debt=Math.round(state.readingDebt*100)/100;
+      get('debt').textContent=`${debt>0?'+':''}${debt} s · ${debt>0?'stories favored':debt<0?'readings favored':'balanced'}`;
+      for (const name of ['harbor','orbit']) get(`${name}-progress`).textContent=state.next[name]===series[name].length?'All 3 episodes complete':`Next: episode ${state.next[name]+1} of 3`;
+      const events=state.events.map(message=>{const item=document.createElement('li');item.textContent=message;return item;});
+      get('events').replaceChildren(...events);get('status').textContent=state.message;
+      get('state').textContent=JSON.stringify(snapshot(),null,2);
+    }
+    function action(id,callback) {
+      get(id).addEventListener('click',()=>{if (!get(id).disabled) {callback();render();}});
+    }
+    action('play',()=>{state.playing=!state.playing;note(state.playing?'Playing is armed. Use an advance button; no sound or timer starts.':'Paused. No time was added.');});
+    action('advance',()=>advance(15));
+    action('finish',()=>advance(byId.get(state.current).duration-state.position));
+    action('next',()=>boundary(false));
+    action('seek',seek);
+    action('load',()=>load(get('source-choice').value,'Direct selection starts fresh coverage.'));
+    action('reset',()=>{state=initialState();get('source-choice').value='reading-1';});
+    get('seek-position').addEventListener('input',()=>{const value=Number(get('seek-position').value);get('seek-preview').textContent=Number.isFinite(value)?format(value):'—';});
+    state=initialState();
+    window.nudiscoListeningClock=Object.freeze({snapshot});
+    render();
+  })();
+  </script>
+</body>
+</html>

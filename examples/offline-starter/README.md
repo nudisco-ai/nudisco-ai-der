@@ -1,6 +1,6 @@
 # nudisco ai — small hours
 
-A one-file publishing starter with original sample words and a quiet reading layout. It is optional repository material, separate from the seven text skills and the immersive-rendering demonstration.
+A one-file publishing starter with original sample words and a quiet reading layout. It is optional repository material, separate from the text skills and interactive demonstrations.
 
 ## Open and make it yours
 

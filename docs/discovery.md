@@ -1,6 +1,6 @@
 # nudisco ai der — source, compatibility and discovery
 
-Use this guide when finding a copy of der, comparing a catalogue entry with its source, or choosing material to reuse. Version 0.4.0 adds a local source inspector and an offline publishing starter inside the existing collection.
+Use this guide when finding a copy of der, comparing a catalogue entry with its source, or choosing material to reuse. Version 0.5.0 adds interactive-history and listening-clock skills, extends immersive rendering and includes three corresponding offline examples inside the existing collection.
 
 ## Identify the source
 
@@ -17,7 +17,7 @@ A catalogue can retain an older snapshot or describe only part of a repository. 
 
 | Need | Start here | Evidence boundary |
 | --- | --- | --- |
-| An agent workflow | [Seven skills](../README.md#agent-skills) and [client notes](validation.md) | Text structure is checked locally; native client loading remains separate. |
+| An agent workflow | [Nine skills](../README.md#agent-skills) and [client notes](validation.md) | Text structure is checked locally; native client loading remains separate. |
 | A manual n8n read | [Workflow instructions](../workflows/README.md) | Supported templates are inactive public-read examples; native import and live execution remain unverified here. |
 | Local site review | [Site inspector](site-inspector.md) | Static patterns and inspection limits, not a deployed privacy assessment. |
 | A reusable page or demonstration | [Offline examples](../examples/README.md) | Original local examples with stated scope and no automatic plugin execution. |
@@ -35,7 +35,7 @@ No independent listing is claimed for this update. Publishing source, loading a 
 
 ## Retained catalogue research
 
-The following notes retain the November 27, 2026 (Pacific) source review. Catalogue production behavior and inclusion were not rechecked for 0.4.0. They explain what a reader may encounter, not a guarantee that any catalogue contains this repository.
+The following notes retain the November 27, 2026 (Pacific) source review. Catalogue production behavior and inclusion were not rechecked for 0.5.0. They explain what a reader may encounter, not a guarantee that any catalogue contains this repository.
 
 | Catalogue or route | What the earlier review established | Limits |
 | --- | --- | --- |

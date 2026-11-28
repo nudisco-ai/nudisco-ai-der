@@ -21,7 +21,7 @@ class NudiscoAiMaterialTests(unittest.TestCase):
         p.write_text(json.dumps(data))
 
     def test_baseline(self):
-        self.assertEqual(validate(self.root), {'skills':7,'manifests':3,'documented_read_routes':4,'cursor_rules':2,'n8n_workflows':3})
+        self.assertEqual(validate(self.root), {'skills':9,'manifests':3,'documented_read_routes':4,'cursor_rules':2,'n8n_workflows':3})
 
     def test_bad_skill_slug(self):
         p=next((self.root/'skills').glob('*/SKILL.md'))

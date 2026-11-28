@@ -1,114 +1,112 @@
 # nudisco ai der — compatibility and validation
 
-Version 0.4.0 with a decorative example revision · November 27, 2026 (Pacific).
+Version 0.5.0 · November 28, 2026 (Pacific).
 
-## Observed results
+## Current results
 
-- Repository structural validation passed: seven skills, three manifest variants, four documented API reads, two Cursor rules and three supported n8n workflows.
-- All **73 regression tests passed**, with no skips in this review environment: 11 material checks, 24 workflow checks, 14 packaging checks, 17 site-inspector checks and seven rendering model checks. Packaging cases include unpacking a generated release and validating its source directory.
-- The release boundary explicitly includes **53 public files**. Generated inventories and checksums remain outside the source directory.
-- All seven skills, the historical OpenAPI subset, three supported workflows, two Cursor rules, scoped DESIGN.md, manifests, tools and tests remain byte-for-byte unchanged from public commit `b9c3133`. The two HTML examples have presentation changes detailed below.
-- Relative documentation links resolve. Skill frontmatter parses using the repository's deliberately limited parser. The updated portable manifest passes the retained upstream Agent Plugins 1.0.0 schema.
-- The workflow-publication fixtures retain the 0.3.0 checks: duplicate-key rejection, unique node identities, resolved graph references, inactive status and fictional `.invalid` destinations. They were not imported or executed.
-- The 0.3.0 qualitative exercise using only the workflow-publication skill and raw fixtures is retained as prior evidence. It identified disclosure/retention cases and unknown-node behavior without evaluating expressions or contacting destinations; it was not repeated for this update and is not a guarantee about future exports.
-- The working baseline matches the complete Git tree of public commit `b9c3133`. Its [GitHub Actions run](https://github.com/nudisco-ai/nudisco-ai-der/actions/runs/46115600979) completed successfully. The decorative revision was validated locally; no remote run for that revision is recorded here.
+The local release checks pass with **nine text skills, three manifest variants, four documented API reads, two Cursor rules and three supported n8n workflows**. The explicit public inventory contains **67 files**. The enclosing collection is 0.5.0; immersive rendering is 0.2.0, and the other eight skills are 0.1.0.
 
-## Decorative revision checks
+The complete regression suite passes **98 tests with no skips** in this review environment:
 
-Both examples use local CSS for their new palettes, quiet gradients and shared four-point star. The rendering example also changes SVG fill/stroke paint and its browser color-scheme hint. The publishing starter's complete source outside its style block is byte-for-byte unchanged, including its writing, navigation and source comment. A parsed comparison of the rendering page found unchanged structure, IDs, labels, coordinates, dimensions, stroke widths and non-paint attributes apart from the color-scheme hint. Its JavaScript is byte-for-byte unchanged.
+| Test group | Passing cases | Scope |
+| --- | ---: | --- |
+| Material validation | 11 | Public structure, metadata and rejected mutations |
+| Supported workflows | 24 | Exact supported graphs and publication constraints |
+| Packaging | 14 | Deterministic archives, byte verification and rejected inputs |
+| Site inspector | 17 | Source-pattern reporting, limits and filesystem boundaries |
+| Existing rendering example | 7 | Actual inline script with DOM/timer doubles |
+| Interactive history | 7 | Actual inline script with DOM/observer doubles |
+| Listening clock | 8 | Actual inline script with DOM doubles |
+| Spatial text | 10 | Eight inline-model cases and two page-adapter cases with DOM/event doubles |
 
-The existing 73 tests passed again with no skips. Both examples completed the local inspector with no recognized patterns. The collection versions, three plugin manifests, supported workflows and explicit 53-file inventory remain unchanged. No external resources, dependencies, controls, storage or motion were added.
+The baseline source was compared with the complete public Git tree of commit [`2419e8e`](https://github.com/nudisco-ai/nudisco-ai-der/commit/2419e8e15dbd39eeb493f2311d28bde618820f08); all 53 baseline files matched. This update adds 14 public files and changes the reviewed integration files. The original two HTML examples, six unchanged skills, API subset, supported workflows, Cursor rules and design reference retain their baseline bytes.
 
-Color calculations used the declared source values, including queued-object alpha fills, viewport overlays, grid dots and sampled gradient mixtures. Representative conservative minima were:
+Relative documentation links resolve. Skill frontmatter passes the repository's deliberately limited parser. The updated portable manifest passes the retained upstream Agent Plugins 1.0.0 JSON Schema. The current Agent Skills specification was consulted for the new skills' names, descriptions and optional metadata. These checks establish format and source consistency; native client loading remains separate.
 
-| Reviewed color pairs | Lowest checked ratio |
-| --- | ---: |
-| Starter normal text | 5.47:1 |
-| Starter focus indicators | 5.41:1 |
-| Rendering normal text | 5.84:1 |
-| Rendering meaningful strokes and control boundaries | 3.35:1 |
-| Rendering print text palette | 5.52:1 |
-| Rendering print meaningful strokes | 3.56:1 |
+A separate reader used only the three new or expanded skill texts to work through synthetic history, playback and spatial-interface scenarios. The playback trace correctly distinguished 16 credited media seconds from 19 seconds of active playback at 1×. This qualitative exercise prompted clearer visibility/exhaustion rules, selection-range pinning, immutable asynchronous epochs, final-geometry admission and population bounds. It was a text-guidance check, not a native client test or a guarantee of future agent behavior.
 
-These selected pairs exceed the W3C guidance of 4.5:1 for ordinary text and 3:1 for meaningful non-text boundaries. See [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Decorative separators and inactive controls are not represented as text or active-control checks.
+## What the new examples demonstrate
 
-Print CSS explicitly restores light surfaces and dark text. These are source, color and model checks; native browser appearance, mobile layout, keyboard interaction, assistive technology and printed output remain unverified. The source comparison does not establish identical rendered pixels after a decorative change.
+Each example is a self-contained HTML file with original synthetic content, inline code and no required build step. Opening a file deliberately runs its script. Installing the text-skill plugin does not open an example or execute its tests.
 
-## What the standard checks establish
+### Interactive history
 
-The standard-library validator checks the reviewed public-file boundary, consistent plugin identity, text-skill frontmatter, the four-route historical API subset, two selective Cursor rules and three exact supported n8n graphs. Regression cases exercise rejected mutations as well as the valid baseline.
+The seven cases exercise cumulative removal without changing older renditions, Continue from an old stage extending the latest stage, independent search/filter/order state, exclusion of removed records, expansion restoration, measured-height placeholders, focus and selection pinning and later release. They also exercise the unsupported-observer fallback, hidden-document scheduling, printing the first rendition, reset, detached snapshots and absence of append-triggered focus, hash or scroll requests.
 
-The packer produces a deterministic source archive with sizes and SHA-256 digests, then verifies those exact bytes without extracting or executing them. Its explicit inventory now includes the separately used examples. It does not interpret example HTML or treat synthetic workflow fixtures as supported templates.
+The exhaustion case appends 90 further blank continuations without adding feed state or observers. Historical section shells and their Continue controls still grow with clicks. Finite browser memory and document-height limits remain real; this example does not claim an infinite resource budget. Responsive remounting can change natural height.
 
-The rendering regression module additionally runs the checked-in demo JavaScript using Node and small DOM/timer doubles. It explicitly skips its seven cases when Node is absent. Python validation, inspection and packaging require no Node or third-party Python packages. This review used Python 3.12.14 and Node v24.22.3.
+See [continue.](../examples/interactive-history/README.md) for the sequence rule, stage-state contract and user walkthrough.
 
-These checks do not execute an agent client, native browser or n8n. They do not certify an API deployment or a third-party catalogue. Packaging does not publish or install anything.
+### Listening clock
 
-## Local inspector and publishing starter
+The eight cases exercise pause, seek gaps, overlapping played intervals, replay within one load, fresh-load accounting, independent story progress, expected-episode completion, seek-to-end failure, target integration across a change, excluded interlude airtime, overdue-special dispatch, input bounds, reset, detached snapshots and finite session/load limits.
 
-The 17 inspector regression cases exercise potential resource/storage/code findings, value omission, duplicate HTML attributes, unchanged source bytes, status codes, deterministic ordering, read/report limits, invalid encodings, empty scope, and symlink/FIFO boundaries. Operating-system-dependent cases may skip elsewhere; none skipped in this run. Independent review reproduced the duplicate-attribute and symlink-component edge cases after their fixes.
+The policy counts each distinct media interval once per load. A fresh load starts a new epoch and may earn credit again. A story advances only after complete unique coverage and natural completion of its expected episode. One due interlude waits for a natural or Next boundary; its next deadline is anchored to actual dispatch. Logs, loads, session duration and airtime debt have explicit limits.
 
-The inspector returned `no-patterns-found` and `complete: true` for both supplied HTML examples after the decorative revision: one 9,459-byte starter file and one 25,752-byte rendering file. The directories' Markdown files are outside its declared inspection scope. These results establish only the selected-source checks documented in [the inspector guide](site-inspector.md).
+This is a synchronous, silent, fixed-1× simulator. It does not instantiate a media element, play recordings, reproduce asynchronous browser events or measure audible attention. The broader text skill describes epoch guards and real-player integration, which require separate browser and device tests. See [Time in the telling](../examples/listening-clock/README.md).
 
-The new starter's source was checked for unique IDs, resolving local fragment links, semantic landmarks, visible focus and print rules, and absence of scripts, forms or external resource references. Its words and layout are original synthetic material. Native rendering, print preview, keyboard interaction and assistive-technology behavior remain unverified. Source structure and color choices do not establish accessibility conformance.
+### Spatial text
 
-## Rendering example: model checks and remaining browser work
+Eight cases execute the actual finite scene model through its explicit CommonJS test adapter. They exercise displaced-coordinate rediscovery, whole-object late admission, overview return against the current camera, anchored zoom, culling and held-card retention, collision/motion bounds, convergence to rest, pinned and global-bound contacts, reading pause, reduced motion, hidden state, finite retention and detached snapshots.
 
-The unchanged inline JavaScript retains the 0.3.0 syntax and source-structure checks. Seven repeatable tests now execute that actual script in Node using in-memory DOM/timer doubles. The harness reads the script directly from the example and checks these deterministic transitions:
+Two additional cases execute the page adapter with DOM/event doubles. They exercise native-card versus grab pointer ownership, second-pointer cancellation, held styling, capture cleanup, stale throw velocity, camera restoration and the reader's focus request. The finite scene has nine initial notes, at most one late note and explicit geometry, substep, velocity, inertial-time and canvas budgets. A moved note retains its identity and current position when its element is unmounted.
 
-| Case | Observed model result |
-| --- | --- |
-| Initial state | Paused, with two intentional initial-scene objects |
-| Whole-object rule | Zero recorded overlapping new admissions across seven states |
-| Deliberately inadequate center-only rule | One overlapping first admission |
-| Edge candidate | Queued at step 1; admitted at step 2 with the whole-object rule |
-| Simulated late response | Queued against the current camera at step 4; admitted at step 5 |
-| Return visit | Existing identity retained; no duplicate admission |
-| Finite scene | At most four retained objects and two queued objects |
-| Hidden-document handler | Stops playback and clears its timer in the stub |
-| Dialog-close handler | Calls focus restoration in the stub |
-| Snapshot copies | Mutating returned arrays or rectangles leaves the live model unchanged |
+The original admission demonstration remains unchanged. The new [Room to roam](../examples/spatial-text/README.md) extends its subject to selectable spatial text and deliberate movement. Approximate rectangle separation and finite retention do not establish continuous collision detection, every-frame visual continuity or unbounded-world performance.
 
-**Native browser rendering remains unverified.** During 0.3.0 review, the local Chromium wrapper's executable was unavailable and the separate browser environment rejected local-file navigation under its URL policy. No native browser check was added for 0.4.0 or this decorative revision. Model checks are not screenshots, native focus observations, browser network captures or responsive-layout checks. Actual browser focus, keyboard interaction, reduced-motion presentation, network/storage observations and mobile layout remain unverified here.
+## Source inspection
 
-The page's local source and restrictive content policy were reviewed. It contains no external assets, network calls, storage APIs, service worker or telemetry. This is a source-level observation. The finite example does not establish performance, zoom, multitouch, every animation frame or general accessibility conformance.
+The local inspector returned `no-patterns-found` and `complete: true` for each new HTML example: one selected HTML file per directory, no skipped entries and no coverage issues. Markdown guides are outside that tool's declared source scope. Inspection was repeated after implementation review.
 
-To inspect it yourself, open [the local demonstration](../examples/immersive-rendering/index.html), try both rules, step through the delayed arrival, reset, and open/close the sample note with both its button and Escape. Check that focus returns, playback starts only when requested, and hiding the tab stops it. The [walkthrough](../examples/immersive-rendering/README.md) explains the expected states and limitations.
+Manual source review also checked that the examples use synthetic content, local resources and in-memory state. This does not establish browser network behavior or constitute a privacy or accessibility certificate. The inspector recognizes selected patterns without executing source, resolving dependencies or requesting URLs; computed or obfuscated behavior can be missed. See [the inspector guide](site-inspector.md).
 
-## Format and native compatibility
+The 17 inspector regression cases retain checks for value omission, duplicate HTML attributes, unchanged source bytes, status codes, deterministic ordering, read/report limits, invalid encodings, empty scope and symlink/FIFO boundaries. Operating-system-dependent cases may skip elsewhere; none skipped in this run.
+
+## Native checks still required
+
+**Native browser rendering and device interaction remain unverified for this release.** The local Chromium wrapper did not have its required browser executable, and launching the native application produced no browser window. No screenshots, live media observations or browser network captures are claimed.
+
+Model and DOM-double checks cannot establish actual layout, touch behavior, native text selection, focus retention, scroll anchoring, responsive remount heights, canvas output, printed output, screen-reader behavior or general accessibility conformance. The guides provide manual walkthroughs for these checks. Real playback integration additionally needs media-event ordering, source replacement, playback-rate and device-interruption testing.
+
+The test harnesses read the checked-in example scripts rather than maintaining separate copies of their algorithms. All 32 JavaScript cases use an available Node executable; missing Node is reported as explicit skips. The Python tools require only the standard library. This review used Python 3.12.14 and Node v24.22.3, without installing npm packages.
+
+## Formats and retained compatibility evidence
 
 | Material | Evidence and scope |
 | --- | --- |
-| Agent Plugins root manifest | The updated 0.4.0 manifest passed the retained upstream Agent Plugins 1.0.0 JSON Schema, blob `8fed0e1fe45d0464aee880d3fbab228b71ecfc1e`. Runtime semantics remain separate. |
-| OpenAI compatibility | Packaging was compared with official documentation during baseline preparation. The CLI help inspected during 0.3.0 preparation was `codex-cli 0.172.0-alpha.2`; it exposed marketplace-based operations, not a local plugin-validation command. Help inspection did not install or load der. This check was not repeated for 0.4.0. |
-| Claude compatibility | Baseline manifest fields and standard skills layout were compared with official documentation. Claude Code is unavailable in this review runtime; its native validator and plugin loading were not run. |
-| Repository instructions | CLAUDE.md imports AGENTS.md for repository sessions. The Claude documentation reviewed during baseline preparation said plugin-root CLAUDE.md is ignored as plugin context and can produce a validation warning. It is not another installed skill. |
-| Cursor rules | The unchanged rules have descriptions and `alwaysApply: false`, without globs. Native Cursor execution was not tested. |
-| DESIGN.md | Baseline YAML parsing and token/source comparisons were retained. The official alpha-format CLI was not run. |
-| n8n templates | Baseline node definitions and settings were compared with official source. Current local checks pass. n8n is unavailable here; native import and execution remain untested. |
-| Workflow-publication skill | Self-contained text and a separate source-review exercise against three fictional fixtures. It is not a general executable workflow validator. |
-| OpenAPI subset | Original bytes retained: four historical read routes, unspecified response schemas and explicit non-authoritative provenance. A complete live contract remains unverified. |
+| Agent Plugins root manifest | The 0.5.0 manifest passed the retained upstream Agent Plugins 1.0.0 schema. Runtime semantics remain separate. |
+| Agent Skills | Nine standalone text workflows pass local metadata checks. Optional examples are not prerequisites for their use. |
+| OpenAI compatibility | Official packaging comparisons and CLI-help inspection belong to the earlier baseline. No native plugin install or load was performed for 0.5.0. |
+| Claude compatibility | Baseline manifest/layout comparisons are retained. Claude Code's native validator and plugin loading were not run here. |
+| Repository instructions | CLAUDE.md imports AGENTS.md for repository sessions. Earlier Claude documentation distinguished this from installed plugin context. |
+| Cursor rules | The unchanged rules have descriptions and `alwaysApply: false`, without globs. Native Cursor execution remains untested. |
+| DESIGN.md | Baseline parsing and token/source comparisons are retained. The alpha-format CLI was not run. |
+| n8n templates | Exact local graph checks pass. Native import and execution remain untested. The separate fictional review fixtures were inspected as data, not imported. |
+| OpenAPI subset | Original bytes retain four historical read routes, unspecified response schemas and explicit non-authoritative provenance. A complete live contract remains unverified. |
 
-Primary references: [Agent Plugins schema](https://github.com/agentplugins/agent-plugins-spec/blob/main/schemas/1.0.0/plugin.schema.json), [Agent Skills specification](https://agentskills.io/specification), [OpenAI packaging](https://developers.openai.com/plugins/build/plugins), [Claude manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), [Cursor rules](https://cursor.com/docs/rules), [DESIGN.md alpha](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md), and [n8n source evidence](n8n-discovery.md).
+The earlier [validation record at the published baseline](https://github.com/nudisco-ai/nudisco-ai-der/blob/2419e8e15dbd39eeb493f2311d28bde618820f08/docs/validation.md) retains the decorative revision's source/color checks, prior compatibility research and historical workflow-publication exercise. Those observations are not new native checks for 0.5.0.
 
-## Live retrieval boundary
+Primary format references: [Agent Plugins schema](https://github.com/agentplugins/agent-plugins-spec/blob/main/schemas/1.0.0/plugin.schema.json), [Agent Skills specification](https://agentskills.io/specification), [OpenAI packaging](https://developers.openai.com/plugins/build/plugins), [Claude manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), [Cursor rules](https://cursor.com/docs/rules), [DESIGN.md alpha](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md), and the retained [n8n source evidence](n8n-discovery.md).
 
-During 0.3.0 preparation, retrieval of the public service-owned API specification could not be completed by the review environment. Earlier RSS and stylesheet retrieval attempts had the same evidence limitation. Those requests were not repeated for 0.4.0. This does not establish downtime. No workflow was executed against the services. The proposed extra record-lookup workflow remains deferred until its authoritative contract can be verified.
+## Live retrieval and discovery boundary
 
-## Reproduce the local checks
+Earlier API-specification, RSS and stylesheet retrieval attempts could not be completed in the review environment. They were not repeated for 0.5.0 and do not establish service downtime. No workflow was executed against the services. The proposed extra record-lookup workflow remains deferred until its authoritative contract can be verified.
 
-Use Python 3.10 or newer; the Python tools need only the standard library. Install no npm packages. An available Node executable enables the seven script-model tests; absent Node is reported as explicit skips:
+Catalogue research was not repeated for this release. No directory submission, outreach, artificial activity or scheduled discovery job was added. A checked source tree, a GitHub commit and an independent catalogue listing are separate events. This record makes no independent-listing claim.
+
+## Reproduce the checks
+
+Use Python 3.10 or newer and run from the repository root. An available Node executable enables the 32 script-model and adapter cases; no npm installation is needed:
 
 ```bash
 python3 tools/validate.py
 python3 -m unittest discover -s tests -v
-python3 tools/inspect_site.py examples/offline-starter
-python3 tools/package_release.py pack ../nudisco-ai-der-v0.4.0.zip
-python3 tools/package_release.py verify ../nudisco-ai-der-v0.4.0.zip
+python3 tools/inspect_site.py examples/interactive-history
+python3 tools/inspect_site.py examples/listening-clock
+python3 tools/inspect_site.py examples/spatial-text
+python3 tools/package_release.py pack ../nudisco-ai-der-v0.5.0.zip
+python3 tools/package_release.py verify ../nudisco-ai-der-v0.5.0.zip
 ```
 
-The packer refuses an existing output. The [release walkthrough](../examples/public-release/README.md) also demonstrates a fictional extra file being rejected in a disposable copy. Checksums establish retained bytes, not authorship, remote behavior or independent adoption.
+The packer uses an explicit 67-file source inventory, refuses extra files and existing output archives, and writes sizes and SHA-256 digests outside the source directory. Verification checks those bytes without extracting or executing them. Regression cases also unpack a generated archive into a disposable directory and validate its source tree. The [release walkthrough](../examples/public-release/README.md) includes a rejected extra file.
 
-## Publication and rights
-
-The repository is public and includes the MIT license for new der material. A generated source package records that packaging itself does not publish; a GitHub commit and an independent catalogue record remain separate events. No catalogue contact or listing request was made, and no independent der listing is claimed by this validation record.
+Packaging does not publish or install anything. Checksums establish retained bytes, not authorship, remote behavior or independent adoption. The MIT license covers new der material; other nudisco ai writing, recordings, artwork and private production material remain outside this package.

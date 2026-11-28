@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="An offline nudisco ai der example of cumulative erasure and independently usable, virtualized web histories.">
+  <title>Continue. — nudisco ai der</title>
+  <style>
+    :root{color-scheme:dark;--paper:#151122;--panel:#211a33;--ink:#f4efff;--muted:#c1b7d5;--line:#655579;--lavender:#cfb6ff;--mint:#91e2ca;--focus:#e3d0ff;--control:#a08abf;--light:#f8f3ff;--dark:#2b1f3e;--plum:#63526f}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#312044,transparent 45%),var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select{font:inherit}button{min-height:44px;padding:9px 15px;border:1px solid var(--control);border-radius:8px;color:inherit;background:var(--panel);font-size:.86rem;font-weight:650;cursor:pointer}button:hover{background:#342b49}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--focus);outline-offset:4px}button:disabled{cursor:default;opacity:.55}a{color:var(--mint)}
+    .shell{width:min(1040px,calc(100% - 48px));margin:auto}.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:-.03em}.brand::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.5em;background:var(--lavender);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}.offline{font-size:.75rem;color:var(--muted)}.offline::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--mint)}
+    .intro{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end;padding:48px 0 28px}.eyebrow{color:var(--muted);font:600 .68rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.13em;text-transform:uppercase}h1{margin:12px 0 0;font:normal clamp(3.4rem,8vw,6rem)/.95 Georgia,"Times New Roman",serif;letter-spacing:-.06em;color:var(--lavender)}.intro p{margin:0;color:var(--muted);font-size:.95rem;max-width:45ch}
+    .console{padding:22px 24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 35px #09061335}.console-top{display:flex;align-items:center;justify-content:space-between;gap:24px}.actions{display:flex;flex-wrap:wrap;gap:9px}.continue{color:#171122;background:var(--mint);border-color:var(--mint)}.continue:hover{background:#b1f1df}.metrics{display:flex;gap:25px;margin:0}.metrics div{min-width:72px}.metrics dt{color:var(--muted);font-size:.66rem}.metrics dd{margin:3px 0 0;font:normal 1.55rem/1.1 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}.console-status{height:3.6em;margin:19px 0 0;overflow:auto;color:var(--muted);font-size:.8rem;line-height:1.5}.console details{border-top:1px solid var(--line);padding-top:12px;font-size:.79rem;color:var(--muted)}.console summary{cursor:pointer;color:var(--ink);font-weight:650}.console details p{max-width:90ch;margin:9px 0 0}
+    .guide{display:flex;justify-content:space-between;gap:22px;margin:26px 4px 14px;color:var(--muted);font-size:.72rem}.history{overflow-anchor:auto}.stage{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--light);color:var(--dark);overflow:hidden;position:relative;box-shadow:0 14px 45px #09061330}.stage-body{padding:28px 34px 34px}.stage-label{margin:0 0 22px;color:var(--plum);font:600 .68rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.13em;text-transform:uppercase}.journal-title{font:normal clamp(2.1rem,6vw,3.4rem)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:0 0 15px;color:#593f77}.journal-intro{max-width:62ch;color:var(--plum);margin:0 0 25px;font-size:.92rem}.stage button{color:var(--dark);border-color:#8a739f;background:transparent}.stage button:hover{background:#e8def3}.stage button:focus-visible,.stage input:focus-visible,.stage select:focus-visible,.stage summary:focus-visible,.stage [tabindex="-1"]:focus-visible{outline-color:#355b9f}
+    .query-tools{display:flex;align-items:end;gap:16px;margin:0 0 16px}.field{display:grid;gap:6px;font-size:.72rem;font-weight:650;color:var(--plum)}.field.search{flex:1}.field input,.field select{width:100%;min-height:44px;border:1px solid #9f8aac;border-radius:6px;background:white;color:var(--dark);padding:9px 11px;font-size:.85rem}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}.filters button{min-height:37px;padding:5px 13px;font-size:.75rem}.filters button[aria-pressed="true"]{background:#593f77;color:white;border-color:#593f77}.feed-count{color:var(--plum);font-size:.73rem;margin:15px 0}.cards{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{padding:20px;border:1px solid #cbbcd9;border-radius:8px;background:#fffafb;min-width:0}.card:first-child:last-child{max-width:100%}.card-category{font:600 .61rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}.card h3{margin:10px 0 9px;font:normal 1.32rem/1.2 Georgia,"Times New Roman",serif;color:#52356c}.card p{margin:0;color:var(--plum);font-size:.82rem}.card details{margin-top:13px;font-size:.8rem}.card summary{cursor:pointer;color:#593f77;font-weight:650}.card details p{padding-top:12px}.load-row{margin:19px 0 0}.load-row[hidden]{display:none}.about{margin:23px 0 0;padding:18px 0 0;border-top:1px solid #cbbcd9;font-size:.81rem;color:var(--plum)}.about summary{cursor:pointer;color:#593f77;font-weight:650}.about p{margin:10px 0 0;max-width:70ch}.stage-end{margin:27px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--plum);font-size:.76rem}.stage-end button{font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;font-weight:normal;border-color:#8a739f}.empty-result{color:var(--plum);font-size:.85rem;padding:12px 0;margin:0}
+    .stage.resting{background:#211a33;color:var(--muted)}.placeholder{padding:28px 34px;font-size:.8rem}.placeholder p{margin:0 0 15px}.placeholder button{color:var(--ink);border-color:var(--control)}.placeholder button:hover{background:#342b49}.stage.blank{min-height:70vh;min-height:70svh;display:grid;place-items:center;background:var(--paper);border-style:dashed;box-shadow:none}.stage.blank button{color:var(--lavender);border-color:var(--control);font:normal 1.3rem Georgia,"Times New Roman",serif}.stage.blank button:hover{background:var(--panel)}.stage.resting button:focus-visible,.stage.blank button:focus-visible{outline-color:var(--focus)}
+    .footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 22px;color:var(--muted);font-size:.71rem;padding:7px 0 35px}.skip{position:fixed;top:10px;left:10px;transform:translateY(-180%);z-index:3;background:var(--panel);padding:8px 14px}.skip:focus{transform:none}noscript{display:block;border:1px solid var(--line);padding:18px;margin:20px 0}
+    @media(max-width:700px){.shell{width:calc(100% - 28px)}.masthead{padding:20px 0}.offline{font-size:.66rem}.intro{grid-template-columns:1fr;gap:24px;padding:32px 0 26px}.intro p{max-width:55ch}.console{padding:18px}.console-top{align-items:flex-start;flex-direction:column;gap:20px}.metrics{width:100%;gap:10px}.metrics div{flex:1}.guide{font-size:.67rem}.stage-body{padding:23px 20px 26px}.query-tools{gap:12px}.field.sort{max-width:115px}.cards{grid-template-columns:1fr}.card{padding:18px}.placeholder{padding:24px 20px}.console-status{height:4.5em}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+    @media(forced-colors:active){.stage,.card,.console{border:1px solid CanvasText}.continue,.stage button,.filters button[aria-pressed="true"]{border:1px solid ButtonText}.stage.resting{color:CanvasText}.brand::before,.offline::before{background:CanvasText}}
+    @media print{:root{color-scheme:light}body{background:white;color:#17232a}.shell{width:100%}.masthead,.console,.guide,.footer,.skip,.stage-end,.stage:not([data-stage="0"]){display:none!important}.intro{padding:15px 0 25px}.intro p,.eyebrow{color:#414b50}h1{color:#593f77}.stage{box-shadow:none;border-color:#aaa}.stage.resting{height:auto!important;background:white;color:#17232a}.cards{grid-template-columns:1fr 1fr}.card{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#history">Skip to the renditions</a>
+  <div class="shell">
+    <header class="masthead"><span class="brand">nudisco ai der</span><span class="offline">an offline example</span></header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div><div class="eyebrow">Interactive history / 01</div><h1 id="page-title">continue.</h1></div>
+        <p>One page becomes another. Something leaves; everything before it remains. Explore a history whose earlier pages still work.</p>
+      </section>
+      <section class="console" aria-label="History controls">
+        <div class="console-top">
+          <div class="actions"><button type="button" class="continue" id="continue">continue.</button><button type="button" id="reset">Start again</button></div>
+          <dl class="metrics" aria-label="Local demonstration state"><div><dt>Renditions</dt><dd id="total">1</dd></div><div><dt>Mounted bodies</dt><dd id="mounted">1</dd></div><div><dt>Shared records</dt><dd>6</dd></div></dl>
+        </div>
+        <p id="status" class="console-status" role="status">The first rendition is below. Continue appends another at the bottom; scroll when you are ready.</p>
+        <details><summary>How to explore this history</summary><p>Each Continue removes one visible piece from the latest rendition. Earlier controls keep their own state. Distant content rests in a placeholder until you return; focused or selected content stays mounted. After the content is gone, only Continue remains.</p><p>These are fictional notes. The removal order is seeded, and everything lives in this page's memory. Content mounting is reduced, but historical shells still accumulate. Browser memory and document height are finite. Resizing or fast scrolling can reveal a placeholder or a height change.</p></details>
+      </section>
+      <div class="guide"><span>Read, search, unfold. Every rendition is its own.</span><span>Scroll to discover what remains ↓</span></div>
+      <noscript>This example needs JavaScript to create its local history. The accompanying README explains the mechanism. There are no network requests.</noscript>
+      <div id="history" class="history" tabindex="-1" aria-label="Successive journal renditions"></div>
+    </main>
+    <footer class="footer"><span>Example material by nudisco ai</span><span>Synthetic content · local execution · no network or persistence</span></footer>
+  </div>
+  <script>
+  (() => {
+    'use strict';
+    const records = Object.freeze([
+      {id:'river',kind:'note',title:'A river keeps its place',excerpt:'The water changes. The bend in the path gives it a familiar name.',body:'A return visit needs only a few familiar details: the leaning willow, the worn step, the place where the path turns toward the water.'},
+      {id:'window',kind:'sketch',title:'A window left open',excerpt:'A square of afternoon crosses the floor, slowly losing its edges.',body:'The room can hold still while the light moves through it. In this imaginary sketch, the empty wall is as much a subject as the window.'},
+      {id:'night',kind:'note',title:'Notes from the night train',excerpt:'Small stations pass like sentences with their lights still on.',body:'Nothing here is a travel record. These fictional fragments give each rendition something to search, reorder and unfold without borrowing a private journal.'},
+      {id:'garden',kind:'sketch',title:'The garden after rain',excerpt:'Three chairs wait beside a table. One has a leaf on its seat.',body:'The chairs need no explanation. A few ordinary details can leave room for a reader to imagine the rest of a place.'},
+      {id:'paper',kind:'note',title:'A fold in the paper',excerpt:'An old crease survives every attempt to smooth the sheet.',body:'The fold is part of the sheet now. This history keeps its earlier renditions in a similar way: changed later pages do not replace what came before.'},
+      {id:'moon',kind:'sketch',title:'Moon on the stair',excerpt:'The last step catches enough light to seem like a small landing.',body:'A scene can end in open space. Once the removable pieces are gone, this example keeps the invitation to continue.'}
+    ].map(Object.freeze));
+    const byId = new Map(records.map(record => [record.id,record]));
+    const parts = Object.freeze(['title','intro','search','sort','filters','count','more','about']);
+    const names = Object.freeze({title:'journal title',intro:'opening paragraph',search:'search',sort:'order control',filters:'category filters',count:'result count',more:'load-more control',about:'about note'});
+    const root = document.getElementById('history');
+    const status = document.getElementById('status');
+    const total = document.getElementById('total');
+    const mounted = document.getElementById('mounted');
+    let stages = new Map(), losses = new Map(), last = null, count = 0, blankCount = 0;
+    let seed = 0x5eed1234, observer = null, frame = null;
+
+    function element(tag,className,text) {
+      const node = document.createElement(tag);
+      if(className) node.className = className;
+      if(text !== undefined) node.textContent = text;
+      return node;
+    }
+    function button(text,action) {
+      const node = element('button','',text);
+      node.type = 'button'; node.dataset.action = action;
+      return node;
+    }
+    function has(stage,key) { return !losses.has(key) || losses.get(key) > stage.index; }
+    function matches(stage) {
+      const query = stage.state.query.trim().toLowerCase();
+      const rows = records.filter(record => has(stage,'post:'+record.id) &&
+        (stage.state.kind === 'all' || record.kind === stage.state.kind) &&
+        (!query || (record.title+' '+record.excerpt+' '+record.body).toLowerCase().includes(query)));
+      return stage.state.order === 'reverse' ? rows.reverse() : rows;
+    }
+    function shown(stage) { return stage.state.ids.filter(id => has(stage,'post:'+id)); }
+    function hasMore(stage) { return shown(stage).length < matches(stage).length; }
+    function candidates(stage) {
+      // Visibility here belongs to saved stage state, not DOM mounting or the
+      // camera. A resting rendition must produce the same next removal.
+      return [...parts.filter(key => has(stage,key) && (key !== 'more' || hasMore(stage))),
+        ...shown(stage).map(id => 'post:'+id)];
+    }
+    function randomIndex(length) {
+      seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+      return Math.floor(seed / 4294967296 * length);
+    }
+    function stageFor(node) {
+      const section = node.closest?.('[data-stage]');
+      const stage = section && stages.get(Number(section.dataset.stage));
+      return stage && stage.node === section ? stage : null;
+    }
+    function pinned(stage) {
+      if(stage.node.contains(document.activeElement)) return true;
+      try {
+        // Retain content if selection inspection is unavailable. Endpoint-only
+        // checks miss intermediate stages inside a selection spanning pages.
+        if(typeof window.getSelection !== 'function') return true;
+        const selection = window.getSelection();
+        if(!selection || selection.isCollapsed) return false;
+        if(!Number.isInteger(selection.rangeCount) || selection.rangeCount < 1 ||
+          typeof selection.getRangeAt !== 'function') return true;
+        for(let i = 0; i < selection.rangeCount; i += 1) {
+          const range = selection.getRangeAt(i);
+          if(!range || typeof range.intersectsNode !== 'function') return true;
+          if(range.intersectsNode(stage.node)) return true;
+        }
+        return false;
+      } catch (_) { return true; }
+    }
+    function near(stage) {
+      const rect = stage.node.getBoundingClientRect(), pad = window.innerHeight;
+      return rect.bottom >= -pad && rect.top <= window.innerHeight + pad;
+    }
+    function metrics() {
+      total.textContent = String(count + 1);
+      mounted.textContent = String([...stages.values()].filter(stage => stage.mounted).length);
+    }
+    function renderFeed(stage) {
+      const cards = stage.node.querySelector('[data-role="cards"]');
+      if(!cards) return;
+      const contents = [];
+      for(const id of shown(stage)) {
+        const record = byId.get(id), card = element('article','card');
+        card.dataset.record = id;
+        card.append(element('div','card-category',record.kind),element('h3','',record.title),element('p','',record.excerpt));
+        const details = element('details'); details.dataset.expand = id;
+        details.open = stage.state.openIds.includes(id);
+        details.append(element('summary','','Read the note'),element('p','',record.body));
+        card.append(details); contents.push(card);
+      }
+      if(!contents.length && candidates(stage).length) contents.push(element('p','empty-result','No surviving notes match this view.'));
+      cards.replaceChildren(...contents);
+      const result = stage.node.querySelector('[data-role="count"]');
+      if(result) result.textContent = `${shown(stage).length} of ${matches(stage).length} surviving notes`;
+      const more = stage.node.querySelector('[data-role="more"]');
+      if(more) more.hidden = !hasMore(stage);
+      for(const filter of stage.node.querySelectorAll('[data-kind]')) filter.setAttribute('aria-pressed',String(filter.dataset.kind === stage.state.kind));
+    }
+    function mount(stage,explicit=false) {
+      if(stage.mounted) return;
+      const body = element('div','stage-body');
+      const label = element('h2','stage-label','rendition '+String(stage.index).padStart(2,'0'));
+      label.tabIndex = -1; label.dataset.role = 'heading'; body.append(label);
+      if(has(stage,'title')) body.append(element('div','journal-title','field notes'));
+      if(has(stage,'intro')) body.append(element('p','journal-intro','A fictional journal of places, passing light and the details that make a return feel familiar.'));
+      if(has(stage,'search') || has(stage,'sort')) {
+        const controls = element('div','query-tools');
+        if(has(stage,'search')) {
+          const label = element('label','field search','Search these notes');
+          const input = element('input'); input.type = 'search'; input.dataset.action = 'search'; input.value = stage.state.query;
+          input.placeholder = 'a river, a window…'; input.maxLength = 120;
+          label.append(input); controls.append(label);
+        }
+        if(has(stage,'sort')) {
+          const label = element('label','field sort','Order');
+          const select = element('select'); select.dataset.action = 'sort';
+          for(const [value,text] of [['original','As written'],['reverse','Reverse']]) { const option = element('option','',text); option.value = value; select.append(option); }
+          select.value = stage.state.order; label.append(select); controls.append(label);
+        }
+        body.append(controls);
+      }
+      if(has(stage,'filters')) {
+        const filters = element('div','filters'); filters.setAttribute('role','group'); filters.setAttribute('aria-label','Note category');
+        for(const [kind,text] of [['all','All notes'],['note','Notes'],['sketch','Sketches']]) { const node = button(text,'filter'); node.dataset.kind = kind; filters.append(node); }
+        body.append(filters);
+      }
+      if(has(stage,'count')) { const result = element('p','feed-count'); result.dataset.role = 'count'; body.append(result); }
+      const cards = element('div','cards'); cards.dataset.role = 'cards'; body.append(cards);
+      if(has(stage,'more')) { const more = element('div','load-row'); more.dataset.role = 'more'; more.append(button('Load more','more')); body.append(more); }
+      if(has(stage,'about')) {
+        const about = element('details','about'); about.dataset.expand = 'about'; about.open = stage.state.aboutOpen;
+        about.append(element('summary','','About this journal'),element('p','','These six fictional notes are shared by every rendition. Each page keeps its own reading choices; later losses never erase the earlier pages.')); body.append(about);
+      }
+      const end = element('div','stage-end'); end.append(element('span','','end of this page.'),button('continue.','continue')); body.append(end);
+      stage.node.replaceChildren(body); stage.node.style.height = ''; stage.node.classList.remove('resting');
+      stage.mounted = true; renderFeed(stage); metrics();
+      if(explicit) label.focus({preventScroll:true});
+    }
+    function rest(stage) {
+      if(!stage.mounted || pinned(stage)) return;
+      const height = stage.node.getBoundingClientRect().height;
+      if(!(height > 0)) return;
+      const placeholder = element('div','placeholder');
+      placeholder.append(element('p','','Rendition '+stage.index+' is resting. Its reading choices are kept.'),button('Open rendition '+stage.index,'open'));
+      stage.node.style.height = height+'px'; stage.node.replaceChildren(placeholder); stage.node.classList.add('resting'); stage.mounted = false; metrics();
+    }
+    function reconsider() {
+      frame = null;
+      if(document.hidden) return;
+      for(const stage of stages.values()) {
+        if(near(stage) || pinned(stage)) mount(stage);
+        else rest(stage);
+      }
+    }
+    function schedule() {
+      if(frame === null && !document.hidden) frame = window.requestAnimationFrame(reconsider);
+    }
+    function createStage(index,state) {
+      const node = element('section','stage'); node.dataset.stage = String(index); node.setAttribute('aria-label','Journal rendition '+index);
+      const stage = {index,node,state,mounted:false}; stages.set(index,stage); root.append(node);
+      mount(stage); observer?.observe(node);
+      // Measure a new body once, then release it immediately when it is distant.
+      // No scroll, focus or fragment operation belongs to ordinary append.
+      if(!near(stage)) rest(stage);
+      return stage;
+    }
+    function appendBlank(index) {
+      const node = element('section','stage blank'); node.dataset.stage = String(index);
+      node.setAttribute('aria-label','Rendition '+index+', blank continuation'); node.append(button('continue.','continue')); root.append(node); blankCount += 1;
+    }
+    function advance() {
+      count += 1;
+      if(last) {
+        const options = candidates(last);
+        const missing = options.length ? options[randomIndex(options.length)] : null;
+        if(missing) losses.set(missing,count);
+        const next = {index:count,state:{...last.state}};
+        if(candidates(next).length) last = createStage(count,next.state);
+        else { last = null; appendBlank(count); }
+        const label = missing?.startsWith('post:') ? '“'+byId.get(missing.slice(5)).title+'”' : names[missing];
+        status.textContent = 'Rendition '+count+' appended below.'+(label ? ' Removed: '+label+'.' : '');
+      } else {
+        appendBlank(count); status.textContent = 'Blank continuation '+count+' appended below. Earlier renditions remain above.';
+      }
+      metrics();
+    }
+    function update(stage,change,more=false) {
+      Object.assign(stage.state,change);
+      const rows = matches(stage), prior = shown(stage);
+      stage.state.ids = Object.freeze(more ? [...prior,...rows.filter(row => !prior.includes(row.id)).slice(0,3).map(row => row.id)] : rows.slice(0,3).map(row => row.id));
+      renderFeed(stage);
+    }
+    root.addEventListener('click',event => {
+      const target = event.target.closest?.('[data-action]'); if(!target || !root.contains(target)) return;
+      const action = target.dataset.action;
+      if(action === 'continue') { advance(); return; }
+      const stage = stageFor(target); if(!stage) return;
+      if(action === 'open') mount(stage,true);
+      else if(action === 'filter') update(stage,{kind:target.dataset.kind});
+      else if(action === 'more') update(stage,{},true);
+    });
+    root.addEventListener('input',event => {
+      const stage = stageFor(event.target);
+      if(stage && event.target.dataset.action === 'search') update(stage,{query:event.target.value.slice(0,120)});
+    });
+    root.addEventListener('change',event => {
+      const stage = stageFor(event.target);
+      if(stage && event.target.dataset.action === 'sort') update(stage,{order:event.target.value === 'reverse' ? 'reverse' : 'original'});
+    });
+    root.addEventListener('toggle',event => {
+      const stage = stageFor(event.target), key = event.target.dataset.expand;
+      if(!stage || !key) return;
+      if(key === 'about') stage.state.aboutOpen = event.target.open;
+      else stage.state.openIds = Object.freeze(event.target.open ? [...new Set([...stage.state.openIds,key])] : stage.state.openIds.filter(id => id !== key));
+    },true);
+    function start() {
+      observer?.disconnect(); observer = null;
+      if(frame !== null) window.cancelAnimationFrame(frame); frame = null;
+      stages = new Map(); losses = new Map(); count = 0; blankCount = 0; seed = 0x5eed1234; root.replaceChildren();
+      if(typeof window.IntersectionObserver === 'function') observer = new window.IntersectionObserver(entries => {
+        if(document.hidden) return;
+        for(const entry of entries) {
+          const stage = stages.get(Number(entry.target.dataset.stage));
+          if(!stage || stage.node !== entry.target) continue;
+          if(entry.isIntersecting || near(stage) || pinned(stage)) mount(stage);
+          else rest(stage);
+        }
+      },{rootMargin:'100% 0px 100% 0px'});
+      last = createStage(0,{query:'',kind:'all',order:'original',ids:Object.freeze(records.slice(0,3).map(record => record.id)),openIds:Object.freeze([]),aboutOpen:false});
+      status.textContent = 'The first rendition is below. Continue appends another at the bottom; scroll when you are ready.'; metrics();
+    }
+    document.getElementById('continue').addEventListener('click',advance);
+    document.getElementById('reset').addEventListener('click',start);
+    root.addEventListener('focusout',schedule);
+    document.addEventListener('selectionchange',schedule);
+    document.addEventListener('visibilitychange',schedule);
+    window.addEventListener('resize',schedule);
+    // Fallback visits the finite set of content stages; blank continuations need no observer.
+    window.addEventListener('scroll',() => { if(!observer) schedule(); },{passive:true});
+    window.addEventListener('beforeprint',() => { const first = stages.get(0); if(first) mount(first); });
+    window.addEventListener('afterprint',schedule);
+    window.nudiscoInteractiveHistoryDemo = Object.freeze({snapshot:() => ({
+      count:count+1,blankCount,sourceRecords:records.length,losses:[...losses.entries()],latest:last?.index ?? null,
+      stages:[...stages.values()].map(stage => ({index:stage.index,mounted:stage.mounted,query:stage.state.query,kind:stage.state.kind,order:stage.state.order,ids:[...stage.state.ids],shown:shown(stage),openIds:[...stage.state.openIds],aboutOpen:stage.state.aboutOpen,parts:parts.filter(key=>has(stage,key)),candidates:candidates(stage)}))
+    })});
+    start();
+  })();
+  </script>
+</body>
+</html>

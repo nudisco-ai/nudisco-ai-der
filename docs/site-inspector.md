@@ -6,7 +6,7 @@ does not execute JavaScript, open a browser, fetch URLs, resolve dependencies,
 change source files, install anything or send a report anywhere.
 
 Use Python 3.10 or later. The tool uses only the standard library and is separate
-from the seven text skills; installing the plugin does not run it.
+from the text skills; installing the plugin does not run it.
 
 ## Try it
 

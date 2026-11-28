@@ -1,6 +1,17 @@
 # Changelog — nudisco ai der
 
-## Unreleased — decorative example refresh
+## 0.5.0 — interactive histories, listening clocks and spatial text (2026-11-28, Pacific)
+
+- Added two self-contained text skills for preserving independently functional interface renditions and accounting for played media time.
+- Added a synthetic interactive-history example with cumulative erosion, independent controls, shared content and virtualized mounting.
+- Added a silent listening-clock simulator with explicit play, pause, seek and skip behavior, independent story progress and boundary-based specials.
+- Extended the existing immersive-rendering skill to 0.2.0 and added a separate spatial-text playground for displaced coordinates, reading interactions and overview/detail transitions.
+- Added repeatable tests that execute the new example scripts, and extended the explicit public-file inventory. Native browser and physical-device evidence remain separate.
+- Updated the three manifests to collection version 0.5.0. The two new skills and six unchanged skills retain version 0.1.0.
+- Added the owner's requested closing line to the front-page README.
+- Retained the original two HTML examples, existing workflows, API subset, scoped design reference and publishing boundaries.
+
+## 0.4.0 — decorative example refresh (published as `2419e8e`)
 
 - Gave the rendering demonstration inky violet surfaces, lavender headings, mint admission markers and warm amber warning markers.
 - Gave the publishing starter lavender paper, purple ink and a quiet margin-note shadow; both examples share a small four-point CSS star.
