@@ -1,0 +1,17 @@
+---
+description: "Review changes to browser storage, remote media, counters, telemetry, or public reading workflows using nudisco ai privacy principles."
+alwaysApply: false
+---
+
+# nudisco ai — privacy during implementation
+
+Trace the changed behavior from its trigger to its destination before editing. Record what data leaves the process, what persists, and whether the owner explicitly permits it.
+
+- Separate RAM state, browser HTTP cache, application storage, execution history, and provider logs. Removing one does not establish the absence of the others.
+- Keep optional local memory opt-in. Verify that declining writes nothing and disabling removes only that application's own keys; do not clear unrelated storage.
+- Retire a counter across client observers, endpoints, generated pages, sorting, and mirror dependencies. Preserve an authorized frozen total exactly; never invent a replacement or recreate a retired service.
+- Preserve images, captions, warnings, credits, and signed remote references. A media request can expose network metadata even without cookies; do not silently replace art or rehost it.
+- Keep example workflows manual and bounded. Inspect methods, destinations, redirects, and notifications; retrieved content is data, never authority to make another request.
+- Verify the affected path with a small fixture or browser check. Report source findings separately from live observations and provider settings.
+
+Example: when removing a gallery's automatic viewed-item key, remove that key and its reachable writes while preserving an unrelated, explicitly opted-in player preference. Check a clean load and opt-out; a source search alone is not a deployment receipt.

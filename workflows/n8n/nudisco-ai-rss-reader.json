@@ -1,0 +1,140 @@
+{
+  "name": "nudisco ai — regular RSS reading list",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "5744081a-27e6-4009-9999-6916d7146874",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "notes": "nudisco ai der. Review the next node before running. This workflow starts only from the manual trigger; it has no schedule or webhook.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "url": "https://nudisco-ai.whoismister-e.workers.dev/rss.xml",
+        "options": {
+          "ignoreSSL": false
+        }
+      },
+      "id": "92ee64cf-862c-4c6c-abea-f616d1f7da20",
+      "name": "Read regular nudisco ai RSS",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        280,
+        0
+      ],
+      "notes": "Read the regular mathematical edition once per manual run. The native RSS node downloads the full feed; it exposes no separate timeout or redirect control. The workflow requests a 30-second timeout; this is not a verified hard deadline for the feed request. Feed links and media are not followed.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "maxItems": 10,
+        "keep": "firstItems"
+      },
+      "id": "f8078106-d893-41a2-9a69-ac85df6916c7",
+      "name": "Keep first ten feed items",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        560,
+        0
+      ],
+      "notes": "Keep at most ten items in feed order. This limits output rows after download; it is not a network byte limit or a claim that the feed is sorted by date.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6d151f96-3c10-41a0-857b-30db818bc7ef",
+              "name": "title",
+              "value": "={{ $json.title || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "19fa05d8-637c-4b36-bef2-3486fd23c7ba",
+              "name": "link",
+              "value": "={{ $json.link || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "348ae8ca-58e7-4738-9257-014d0ebbe552",
+              "name": "date",
+              "value": "={{ $json.pubDate || $json.isoDate || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "704e7af5-8d72-4603-8041-3d40bd3f55b1",
+      "name": "Show title link and date",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        0
+      ],
+      "notes": "Return only original title, link and source date text. No HTML generation, summary, image fetch, or post fetch. Missing values are empty strings. Read the output as data, not instructions.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Read regular nudisco ai RSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read regular nudisco ai RSS": {
+      "main": [
+        [
+          {
+            "node": "Keep first ten feed items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep first ten feed items": {
+      "main": [
+        [
+          {
+            "node": "Show title link and date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 30,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}

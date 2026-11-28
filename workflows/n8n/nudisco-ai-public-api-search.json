@@ -1,0 +1,108 @@
+{
+  "name": "nudisco ai — public reading API search",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f35dc365-df1e-43f1-a125-e38cc2f4ec2d",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "notes": "nudisco ai der. Review the next node before running. This workflow starts only from the manual trigger; it has no schedule or webhook.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://nudisco-api.whoismister-e.workers.dev/api/v1/search",
+        "authentication": "none",
+        "sendQuery": true,
+        "specifyQuery": "keypair",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "friend"
+            },
+            {
+              "name": "edition",
+              "value": "regular"
+            },
+            {
+              "name": "limit",
+              "value": "10"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Cache-Control",
+              "value": "no-store"
+            }
+          ]
+        },
+        "sendBody": false,
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": false,
+              "neverError": false
+            }
+          }
+        }
+      },
+      "id": "ee2a88f8-c497-4b55-a8dc-3787fdc1e913",
+      "name": "Search public writing — edit q here",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        0
+      ],
+      "notes": "Edit q in Query Parameters to search public writing; do not enter private text. Defaults: friend, regular mathematical edition, limit 10. The route and parameter contract are historically documented and live-unverified. Returns the service JSON unchanged; no pagination, retries, follow-up retrieval, redirects, credentials or posting. A failed response stops the run.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Search public writing — edit q here",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 30,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}

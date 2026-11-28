@@ -1,0 +1,169 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "nudisco ai — public reading API (documented subset)",
+    "version": "0.1.0",
+    "description": "A non-authoritative, limited description of previously documented public read-only routes. This is not the live API specification; response schemas are intentionally unconstrained. See the service-owned OpenAPI document for current behavior.",
+    "contact": {
+      "name": "nudisco ai",
+      "url": "https://nudisco-ai.whoismister-e.workers.dev/"
+    }
+  },
+  "externalDocs": {
+    "description": "Authoritative live nudisco ai API specification (not retrieved for this release)",
+    "url": "https://nudisco-api.whoismister-e.workers.dev/api/openapi.json"
+  },
+  "servers": [
+    {
+      "url": "https://nudisco-api.whoismister-e.workers.dev"
+    }
+  ],
+  "paths": {
+    "/api/v1/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "Read public nudisco ai API capabilities",
+        "description": "Documented public read-only route; current live response schema was not verified for this snapshot.",
+        "responses": {
+          "200": {
+            "description": "Successful public JSON response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Other response; consult the authoritative service specification."
+          }
+        }
+      }
+    },
+    "/api/v1/resources": {
+      "get": {
+        "operationId": "getResources",
+        "summary": "Read public resource and discovery links",
+        "description": "Documented public read-only route; current live response schema was not verified for this snapshot.",
+        "responses": {
+          "200": {
+            "description": "Successful public JSON response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Other response; consult the authoritative service specification."
+          }
+        }
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "operationId": "searchPublicWriting",
+        "summary": "Search public writing",
+        "description": "Documented public read-only route; current live response schema was not verified for this snapshot.",
+        "responses": {
+          "200": {
+            "description": "Successful public JSON response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Other response; consult the authoritative service specification."
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Literal case-insensitive search term documented for public titles, identifiers and available RSS text.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "edition",
+            "in": "query",
+            "required": false,
+            "description": "Published edition. Consult the authoritative API for default behavior.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "regular",
+                "original"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Documented maximum number of results.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25,
+              "default": 10
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/records/{id}": {
+      "get": {
+        "operationId": "getPublicRecord",
+        "summary": "Retrieve one public record",
+        "description": "Documented public read-only route; current live response schema was not verified for this snapshot.",
+        "responses": {
+          "200": {
+            "description": "Successful public JSON response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Other response; consult the authoritative service specification."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Public record identifier returned by the service.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "edition",
+            "in": "query",
+            "required": false,
+            "description": "Published edition. Consult the authoritative API for default behavior.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "regular",
+                "original"
+              ],
+              "default": "regular"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "x-nudisco-ai-provenance": {
+    "status": "historical-documentation-subset",
+    "live-verified": false,
+    "note": "Prepared from owner-provided previously documented public routes, not a live contract."
+  }
+}

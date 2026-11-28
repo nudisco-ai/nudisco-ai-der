@@ -1,0 +1,17 @@
+---
+description: "Preserve offscreen object admission, reading continuity, bounded rendering, and pan or pinch gestures in immersive web interfaces; from nudisco ai."
+alwaysApply: false
+---
+
+# nudisco ai — continuity during rendering changes
+
+Write down the existing scene invariant before optimizing it. Distinguish the initial scene and deliberate reveals from ordinary objects entering during navigation.
+
+- Compute the protected viewport in the same coordinate system as object bounds. A new ordinary object's first measured rectangle must remain outside it; checking only its center misses visible edges.
+- Recheck admission when delayed content arrives. If the camera has moved into the destination, defer admission instead of moving content to an invented position.
+- Preserve displaced objects at their actual coordinates. Do not add a return-to-origin force, spawn density, decorative controls, or another animation loop as an incidental performance fix.
+- Measure the affected work: layout reads, mounted objects, retained regions, or scripting time. Batch geometry reads before writes where possible, and compare resulting positions.
+- Bound temporary caches and pause unnecessary hidden-page work. Retain the existing reading, keyboard, motion, and focus behavior.
+- Keep the world point under a two-finger midpoint stable while zooming. Cancel conflicting grab state without imparting velocity. Check second-finger entry, cancellation, and return to one finger.
+
+Example: replay a fixed camera path with delayed data, zoom thresholds, resize, and a displaced object. Compare first-seen rectangles and return positions before and after the change. Report sampling cadence and device coverage; sampled frames and a desktop fixture do not prove mobile endurance.
