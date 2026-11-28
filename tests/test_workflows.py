@@ -14,9 +14,9 @@ SEARCH = "nudisco-ai-public-api-search.json"
 HEADERS = "nudisco-ai-response-headers.json"
 
 
-class WorkflowTests(unittest.TestCase):
+class NudiscoAiWorkflowTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
+        self.temp = tempfile.TemporaryDirectory(prefix="nudisco-ai-der-workflow-tests-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         shutil.copytree(ROOT / "workflows", self.root / "workflows")

@@ -113,7 +113,7 @@ def pack(output, root=ROOT):
     # the material validator. A private immutable snapshot keeps the validated
     # bytes identical to the bytes written into the release.
     from tools.validate import validate
-    with tempfile.TemporaryDirectory(prefix='nudisco-der-validate-') as staging:
+    with tempfile.TemporaryDirectory(prefix='nudisco-ai-der-validate-') as staging:
         staged_root = Path(staging)
         for name, data in payloads.items():
             target = staged_root / name
@@ -131,7 +131,7 @@ def pack(output, root=ROOT):
             'Release exceeds size limit')
     temp_path = None
     try:
-        with tempfile.NamedTemporaryFile(prefix='.nudisco-der-release-', suffix='.zip',
+        with tempfile.NamedTemporaryFile(prefix='.nudisco-ai-der-release-', suffix='.zip',
                                          dir=output.parent, delete=False) as temp:
             temp_path = Path(temp.name)
         with zipfile.ZipFile(temp_path, 'w', compression=zipfile.ZIP_DEFLATED,

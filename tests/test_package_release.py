@@ -15,9 +15,9 @@ from tools.public_files import PUBLIC_FILES, validate_public_files
 from tools.validate import validate
 
 
-class PublicReleaseTests(unittest.TestCase):
+class NudiscoAiPublicReleaseTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
+        self.temp = tempfile.TemporaryDirectory(prefix='nudisco-ai-der-release-tests-')
         self.base = Path(self.temp.name)
         self.root = self.base / 'source'
         shutil.copytree(ROOT, self.root,

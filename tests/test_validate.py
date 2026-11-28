@@ -6,9 +6,9 @@ from pathlib import Path
 from tools.validate import ROOT, validate
 
 
-class MaterialTests(unittest.TestCase):
+class NudiscoAiMaterialTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
+        self.temp = tempfile.TemporaryDirectory(prefix='nudisco-ai-der-material-tests-')
         self.root = Path(self.temp.name) / 'der'
         shutil.copytree(ROOT,self.root,ignore=shutil.ignore_patterns('.git','__pycache__'))
 
