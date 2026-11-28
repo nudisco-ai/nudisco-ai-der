@@ -2,6 +2,12 @@
 
 A small, synthetic demonstration of the [immersive-rendering skill](../../skills/nudisco-ai-immersive-rendering/SKILL.md). Open `index.html` directly in a modern browser. No server, build step, account or network connection is required. This example is optional repository material; loading the plugin does not open or execute it.
 
+## Presentation
+
+The decorative treatment uses inky violet surfaces, lavender headings, mint admission markers and warm amber warning markers. A small four-point star links it visually to the offline publishing starter. The star, gradient and shadows are local CSS; the scene's paint uses CSS variables. Labels, dashed outlines and the existing narration continue to explain the states alongside color.
+
+This styling is scoped to the der examples. It changes no scene coordinates, timings, controls or JavaScript. Print rules switch to light surfaces and dark text. Source checks and remaining native browser limits are recorded in [validation](../../docs/validation.md).
+
 ## Try it
 
 1. Leave **Whole object** selected and press **Next step**. The first candidate's rectangle overlaps the protected margin, although its center is outside. It stays queued.

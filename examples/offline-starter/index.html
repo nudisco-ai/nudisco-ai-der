@@ -11,17 +11,19 @@
   <title>Small hours — an offline starter by nudisco ai</title>
   <style>
     :root {
-      --paper: #f6f2e9;
-      --ink: #203b42;
-      --muted: #4f6062;
-      --line: #b7bdb4;
-      --soft: #e5eadf;
-      --accent: #97471e;
-      --focus: #005f80;
+      --paper: #f8f3ff;
+      --ink: #2b1f3e;
+      --muted: #63526f;
+      --line: #c6b7d6;
+      --soft: #eee4f4;
+      --accent: #6f48a1;
+      --focus: #355b9f;
+      --glow: #fdf9f3;
+      --shadow: #e4d8ed;
     }
     * { box-sizing: border-box; }
     html { scroll-padding-top: 1.5rem; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; color: var(--ink); background: radial-gradient(ellipse at 88% 0%, var(--glow), transparent 58%), var(--paper); font: 1rem/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     a { color: inherit; text-decoration-thickness: .09em; text-underline-offset: .22em; }
     a:hover { color: var(--accent); }
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; border-radius: 2px; }
@@ -30,6 +32,7 @@
     .page { width: min(69rem, calc(100% - 3rem)); margin-inline: auto; }
     .masthead { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.6rem; border-bottom: 1px solid var(--line); }
     .wordmark { font: bold 1.35rem/1.2 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+    .wordmark::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-inline-end: .5em; background: var(--accent); clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); }
     nav ul { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; padding: 0; margin: 0; list-style: none; font-size: .88rem; }
     nav a { display: inline-block; padding-block: .35rem; }
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 4rem; align-items: end; padding-block: 4.5rem 4rem; }
@@ -37,7 +40,7 @@
     h1 { max-width: 12ch; margin: 0; font: normal clamp(3rem, 7vw, 5.6rem)/1.03 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
     .lead { max-width: 45ch; margin: 1.5rem 0 1.8rem; color: var(--muted); font-size: 1.05rem; }
     .read-link { display: inline-block; padding: .65rem 0; font-size: .92rem; font-weight: 650; }
-    .margin-note { padding: 1.6rem; background: var(--soft); border: 1px solid var(--line); border-radius: 1px 2.5rem 1px 1px; }
+    .margin-note { padding: 1.6rem; background: var(--soft); border: 1px solid var(--line); border-radius: 1px 2.5rem 1px 1px; box-shadow: 5px 5px 0 var(--shadow); }
     .margin-note p { margin: 0; font-size: .87rem; }
     .margin-note .edition { padding-bottom: 2.4rem; color: var(--muted); font: .72rem/1.5 ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace; letter-spacing: .07em; }
     .margin-note strong { display: block; margin-bottom: .7rem; font: normal 1.65rem/1.15 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
@@ -71,12 +74,13 @@
       nav ul { gap: 1rem; }
     }
     @media print {
+      :root { --paper: #fff; --ink: #111; --muted: #333; --line: #888; --soft: #fff; --accent: #111; --focus: #111; --glow: #fff; --shadow: #fff; }
       body { color: #111; background: white; font-size: 11pt; }
       .page { width: 100%; }
       .skip-link, nav, .read-link, footer a { display: none; }
       .hero { padding-block: 1.5rem; gap: 2rem; }
       h1 { font-size: 38pt; }
-      .margin-note { background: none; }
+      .margin-note { background: none; box-shadow: none; }
       article, .about, .margin-note { break-inside: avoid; }
       .notes, .about { gap: 2rem; padding-block: 1.5rem; }
       article + article { padding-left: 2rem; }

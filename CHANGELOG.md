@@ -1,5 +1,13 @@
 # Changelog — nudisco ai der
 
+## Unreleased — decorative example refresh
+
+- Gave the rendering demonstration inky violet surfaces, lavender headings, mint admission markers and warm amber warning markers.
+- Gave the publishing starter lavender paper, purple ink and a quiet margin-note shadow; both examples share a small four-point CSS star.
+- Added explicit print palettes with dark text on light surfaces and recorded source contrast checks.
+- Preserved the demo's JavaScript and scene geometry, the starter's markup and writing, the existing package identity and the explicit file inventory.
+- Updated the example guides and validation record. This is a presentation revision of 0.4.0; collection and skill versions are unchanged.
+
 ## 0.4.0 — local site review and publishing starter (2026-11-27, Pacific)
 
 - Added a manually run, standard-library Python inspector for recognizable network, storage and dynamic-code patterns in local HTML, CSS and JavaScript. Reports identify source locations without copying source excerpts or destination values and distinguish incomplete inspection from no recognized patterns.

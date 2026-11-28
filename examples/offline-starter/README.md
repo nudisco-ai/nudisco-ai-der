@@ -12,6 +12,10 @@ A one-file publishing starter with original sample words and a quiet reading lay
 
 The source uses system fonts and inline CSS. It contains no JavaScript, external assets, storage calls, forms or automatic refresh. Its links point to sections of the same document. The document's content policy restricts resource loading and disallows connections, base URLs and form submissions. New scripts, images, fonts or remote links need a fresh review and may require a deliberate policy change.
 
+## Visual styling
+
+Lavender paper, deep purple ink and a small four-point star give this example a quiet connection to der's rendering demonstration. The warm highlight, star and margin-note shadow use only local CSS. The original words, typography, navigation and layout are retained; print rules return the palette to dark text on white and remove the decorative background and shadow. Adjust the color variables and `.wordmark::before` rule to make a different version.
+
 ## Review it locally
 
 From the der repository root:
@@ -28,4 +32,4 @@ When hosted, the HTML document must be fetched. Hosting response headers, redire
 
 ## Scope and rights
 
-The sample name, prose, colors and layout were created for this starter. They do not reproduce an existing nudisco ai world or establish a shared design system. The new material is covered by der's [MIT license](../../LICENSE); preserve the applicable license notice with copies. Visible sample branding can be replaced. Other nudisco ai writings, characters, artwork and projects retain their own rights.
+The sample name, prose, colors and layout were created for this starter. They do not reproduce an existing nudisco ai world or set a theme for other nudisco ai projects. The new material is covered by der's [MIT license](../../LICENSE); preserve the applicable license notice with copies. Visible sample branding can be replaced. Other nudisco ai writings, characters, artwork and projects retain their own rights.

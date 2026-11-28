@@ -1,17 +1,38 @@
 # nudisco ai der — compatibility and validation
 
-Version 0.4.0 · November 27, 2026 (Pacific).
+Version 0.4.0 with a decorative example revision · November 27, 2026 (Pacific).
 
 ## Observed results
 
 - Repository structural validation passed: seven skills, three manifest variants, four documented API reads, two Cursor rules and three supported n8n workflows.
 - All **73 regression tests passed**, with no skips in this review environment: 11 material checks, 24 workflow checks, 14 packaging checks, 17 site-inspector checks and seven rendering model checks. Packaging cases include unpacking a generated release and validating its source directory.
 - The release boundary explicitly includes **53 public files**. Generated inventories and checksums remain outside the source directory.
-- All seven skills, the historical OpenAPI subset, three supported workflows, two Cursor rules, scoped DESIGN.md and existing rendering HTML remain byte-for-byte unchanged from public commit `2e7ba8d`.
+- All seven skills, the historical OpenAPI subset, three supported workflows, two Cursor rules, scoped DESIGN.md, manifests, tools and tests remain byte-for-byte unchanged from public commit `b9c3133`. The two HTML examples have presentation changes detailed below.
 - Relative documentation links resolve. Skill frontmatter parses using the repository's deliberately limited parser. The updated portable manifest passes the retained upstream Agent Plugins 1.0.0 schema.
 - The workflow-publication fixtures retain the 0.3.0 checks: duplicate-key rejection, unique node identities, resolved graph references, inactive status and fictional `.invalid` destinations. They were not imported or executed.
 - The 0.3.0 qualitative exercise using only the workflow-publication skill and raw fixtures is retained as prior evidence. It identified disclosure/retention cases and unknown-node behavior without evaluating expressions or contacting destinations; it was not repeated for this update and is not a guarantee about future exports.
-- The working baseline matches the complete Git tree of public commit `2e7ba8d`. Its [GitHub Actions run](https://github.com/nudisco-ai/nudisco-ai-der/actions/runs/46114366231) completed successfully. That is evidence for 0.3.0; this 0.4.0 source package was validated locally and makes no claim about a remote run before publication.
+- The working baseline matches the complete Git tree of public commit `b9c3133`. Its [GitHub Actions run](https://github.com/nudisco-ai/nudisco-ai-der/actions/runs/46115600979) completed successfully. The decorative revision was validated locally; no remote run for that revision is recorded here.
+
+## Decorative revision checks
+
+Both examples use local CSS for their new palettes, quiet gradients and shared four-point star. The rendering example also changes SVG fill/stroke paint and its browser color-scheme hint. The publishing starter's complete source outside its style block is byte-for-byte unchanged, including its writing, navigation and source comment. A parsed comparison of the rendering page found unchanged structure, IDs, labels, coordinates, dimensions, stroke widths and non-paint attributes apart from the color-scheme hint. Its JavaScript is byte-for-byte unchanged.
+
+The existing 73 tests passed again with no skips. Both examples completed the local inspector with no recognized patterns. The collection versions, three plugin manifests, supported workflows and explicit 53-file inventory remain unchanged. No external resources, dependencies, controls, storage or motion were added.
+
+Color calculations used the declared source values, including queued-object alpha fills, viewport overlays, grid dots and sampled gradient mixtures. Representative conservative minima were:
+
+| Reviewed color pairs | Lowest checked ratio |
+| --- | ---: |
+| Starter normal text | 5.47:1 |
+| Starter focus indicators | 5.41:1 |
+| Rendering normal text | 5.84:1 |
+| Rendering meaningful strokes and control boundaries | 3.35:1 |
+| Rendering print text palette | 5.52:1 |
+| Rendering print meaningful strokes | 3.56:1 |
+
+These selected pairs exceed the W3C guidance of 4.5:1 for ordinary text and 3:1 for meaningful non-text boundaries. See [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Decorative separators and inactive controls are not represented as text or active-control checks.
+
+Print CSS explicitly restores light surfaces and dark text. These are source, color and model checks; native browser appearance, mobile layout, keyboard interaction, assistive technology and printed output remain unverified. The source comparison does not establish identical rendered pixels after a decorative change.
 
 ## What the standard checks establish
 
@@ -27,7 +48,7 @@ These checks do not execute an agent client, native browser or n8n. They do not 
 
 The 17 inspector regression cases exercise potential resource/storage/code findings, value omission, duplicate HTML attributes, unchanged source bytes, status codes, deterministic ordering, read/report limits, invalid encodings, empty scope, and symlink/FIFO boundaries. Operating-system-dependent cases may skip elsewhere; none skipped in this run. Independent review reproduced the duplicate-attribute and symlink-component edge cases after their fixes.
 
-The inspector returned `no-patterns-found` and `complete: true` for both supplied HTML examples: one 8,918-byte starter file and one 24,078-byte rendering file. The directories' Markdown files are outside its declared inspection scope. These results establish only the selected-source checks documented in [the inspector guide](site-inspector.md).
+The inspector returned `no-patterns-found` and `complete: true` for both supplied HTML examples after the decorative revision: one 9,459-byte starter file and one 25,752-byte rendering file. The directories' Markdown files are outside its declared inspection scope. These results establish only the selected-source checks documented in [the inspector guide](site-inspector.md).
 
 The new starter's source was checked for unique IDs, resolving local fragment links, semantic landmarks, visible focus and print rules, and absence of scripts, forms or external resource references. Its words and layout are original synthetic material. Native rendering, print preview, keyboard interaction and assistive-technology behavior remain unverified. Source structure and color choices do not establish accessibility conformance.
 
@@ -48,7 +69,7 @@ The unchanged inline JavaScript retains the 0.3.0 syntax and source-structure ch
 | Dialog-close handler | Calls focus restoration in the stub |
 | Snapshot copies | Mutating returned arrays or rectangles leaves the live model unchanged |
 
-**Native browser rendering remains unverified.** During 0.3.0 review, the local Chromium wrapper's executable was unavailable and the separate browser environment rejected local-file navigation under its URL policy. No native browser check was added for 0.4.0. Model checks are not screenshots, native focus observations, browser network captures or responsive-layout checks. Actual browser focus, keyboard interaction, reduced-motion presentation, network/storage observations and mobile layout remain unverified here.
+**Native browser rendering remains unverified.** During 0.3.0 review, the local Chromium wrapper's executable was unavailable and the separate browser environment rejected local-file navigation under its URL policy. No native browser check was added for 0.4.0 or this decorative revision. Model checks are not screenshots, native focus observations, browser network captures or responsive-layout checks. Actual browser focus, keyboard interaction, reduced-motion presentation, network/storage observations and mobile layout remain unverified here.
 
 The page's local source and restrictive content policy were reviewed. It contains no external assets, network calls, storage APIs, service worker or telemetry. This is a source-level observation. The finite example does not establish performance, zoom, multitouch, every animation frame or general accessibility conformance.
 
