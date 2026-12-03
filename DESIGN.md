@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: nudisco ai — Original reading surface reference
-description: A scoped reference for the ordinary Original reading surface, derived from supplied source; not a theme for every nudisco ai world.
+description: A scoped reference for the ordinary Original reading surface, derived from supplied source; not a theme for every world in the nudiscoverse.
 omitted:
   - section: motion
     reason: Existing authored effects have separate timing; this reference defines no shared animation scale.

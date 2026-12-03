@@ -1,4 +1,4 @@
-"""Offline checks for der's three reviewed n8n examples.
+"""Offline checks for der's four reviewed n8n examples.
 
 This validates a deliberately small publication contract, not arbitrary n8n
 workflows. Unknown fields fail closed because they can enable credentials,
@@ -23,11 +23,13 @@ VERSIONS = {
 }
 FILES = {
     "nudisco-ai-rss-reader.json": ("manualTrigger", "rssFeedRead", "limit", "set"),
+    "nudisco-ai-public-api-record.json": ("manualTrigger", "httpRequest"),
     "nudisco-ai-public-api-search.json": ("manualTrigger", "httpRequest"),
     "nudisco-ai-response-headers.json": ("manualTrigger", "httpRequest"),
 }
 RSS_URL = "https://nudisco-ai.whoismister-e.workers.dev/rss.xml"
 SEARCH_URL = "https://nudisco-api.whoismister-e.workers.dev/api/v1/search"
+RECORD_URL = "https://nudisco-api.whoismister-e.workers.dev/api/v1/records/REPLACE-WITH-PUBLIC-ID"
 HEAD_URL = "https://nudisco-ai.whoismister-e.workers.dev/"
 SELECTORS = {
     "title": "={{ $json.title || '' }}",
@@ -180,19 +182,21 @@ def validate_graph(nodes, connections, expected_types, context):
 
 
 def validate_http(node, search, context):
+    record = context == "nudisco-ai-public-api-record.json"
+    public_json = search or record
     params = node["parameters"]
     fields = {"method", "url", "authentication", "sendQuery", "sendHeaders", "specifyHeaders",
               "headerParameters", "sendBody", "options"}
-    if search:
+    if public_json:
         fields |= {"specifyQuery", "queryParameters"}
     keys(params, fields, f"{context}.http")
-    require(params["method"] == ("GET" if search else "HEAD"),
+    require(params["method"] == ("GET" if public_json else "HEAD"),
             f"{context}: only the reviewed GET or HEAD method is allowed")
-    require(params["url"] == (SEARCH_URL if search else HEAD_URL),
+    require(params["url"] == (SEARCH_URL if search else RECORD_URL if record else HEAD_URL),
             f"{context}: request must use the fixed public URL")
     require(params["authentication"] == "none", f"{context}: authentication is not allowed")
     require(params["sendBody"] is False, f"{context}: request bodies are not allowed")
-    require(params["sendQuery"] is search, f"{context}: unexpected query mode")
+    require(params["sendQuery"] is public_json, f"{context}: unexpected query mode")
     if search:
         require(params["specifyQuery"] == "keypair", f"{context}: query must use literal key/value pairs")
         query = pairs_map(params["queryParameters"], f"{context}.query")
@@ -200,10 +204,14 @@ def validate_http(node, search, context):
         require(query["edition"] == "regular", f"{context}: preserve the regular edition")
         require(query["limit"].isascii() and query["limit"].isdigit()
                 and 1 <= int(query["limit"]) <= 10, f"{context}: search limit must be between 1 and 10")
+    if record:
+        require(params["specifyQuery"] == "keypair", f"{context}: query must use literal key/value pairs")
+        query = pairs_map(params["queryParameters"], f"{context}.query")
+        require(query == {"edition": "regular"}, f"{context}: record template must retain its reviewed edition placeholder")
     require(params["sendHeaders"] is True and params["specifyHeaders"] == "keypair",
             f"{context}: explicit reviewed headers are required")
     headers = pairs_map(params["headerParameters"], f"{context}.headers")
-    require(headers == {"Accept": "application/json" if search else "text/html", "Cache-Control": "no-store"},
+    require(headers == {"Accept": "application/json" if public_json else "text/html", "Cache-Control": "no-store"},
             f"{context}: unexpected request headers")
     options = params["options"]
     keys(options, {"redirect", "timeout", "response"}, f"{context}.http.options")
@@ -216,9 +224,9 @@ def validate_http(node, search, context):
     keys(options["response"], {"response"}, f"{context}.response")
     response = options["response"]["response"]
     keys(response, {"responseFormat", "fullResponse", "neverError"}, f"{context}.response.response")
-    require(response["responseFormat"] == ("json" if search else "text")
-            and response["fullResponse"] is (not search)
-            and response["neverError"] is (not search), f"{context}: unexpected response handling")
+    require(response["responseFormat"] == ("json" if public_json else "text")
+            and response["fullResponse"] is (not public_json)
+            and response["neverError"] is (not public_json), f"{context}: unexpected response handling")
 
 
 def validate_rss(nodes, context):

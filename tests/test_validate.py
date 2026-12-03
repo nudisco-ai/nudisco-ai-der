@@ -21,7 +21,35 @@ class NudiscoAiMaterialTests(unittest.TestCase):
         p.write_text(json.dumps(data))
 
     def test_baseline(self):
-        self.assertEqual(validate(self.root), {'skills':9,'manifests':3,'documented_read_routes':4,'cursor_rules':2,'n8n_workflows':3})
+        self.assertEqual(validate(self.root), {'skills':9,'manifests':3,'documented_read_routes':4,'cursor_rules':2,'n8n_workflows':4})
+
+    def test_codemeta_author_divergence(self):
+        self.edit('codemeta.json', lambda d:d['author'].update(name='unrelated'))
+        with self.assertRaisesRegex(ValueError,'CodeMeta metadata'):
+            validate(self.root)
+
+    def test_codemeta_version_divergence(self):
+        self.edit('codemeta.json', lambda d:d.update(version='9.0.0'))
+        with self.assertRaisesRegex(ValueError,'CodeMeta metadata'):
+            validate(self.root)
+
+    def test_citation_version_divergence(self):
+        path = self.root/'CITATION.cff'
+        path.write_text(path.read_text().replace('version: "0.6.0"', 'version: "9.0.0"'))
+        with self.assertRaisesRegex(ValueError,'CITATION.cff differs'):
+            validate(self.root)
+
+    def test_citation_rejects_invented_release_identifier(self):
+        path = self.root/'CITATION.cff'
+        path.write_text(path.read_text() + 'doi: "fictional"\n')
+        with self.assertRaisesRegex(ValueError,'CITATION.cff differs'):
+            validate(self.root)
+
+    def test_repository_identity(self):
+        for name in ('plugin.json','.codex-plugin/plugin.json','.claude-plugin/plugin.json'):
+            self.edit(name, lambda d:d.update(repository='https://example.invalid/unrelated'))
+        with self.assertRaisesRegex(ValueError,'Unexpected repository identity'):
+            validate(self.root)
 
     def test_bad_skill_slug(self):
         p=next((self.root/'skills').glob('*/SKILL.md'))
@@ -56,6 +84,17 @@ class NudiscoAiMaterialTests(unittest.TestCase):
         p=next((self.root/'skills').glob('*/SKILL.md'))
         (p.parent/'run.sh').write_text('#!/bin/sh\nexit 0\n')
         with self.assertRaisesRegex(ValueError,'only reviewed text'):
+            validate(self.root)
+
+    def test_toolkit_version_divergence(self):
+        path = self.root/'pyproject.toml'
+        path.write_text(path.read_text().replace('version = "0.6.0"', 'version = "9.0.0"'))
+        with self.assertRaisesRegex(ValueError, 'Toolkit metadata diverges'):
+            validate(self.root)
+
+    def test_no_missing_api_response_schema(self):
+        self.edit('openapi.json', lambda d:d['paths']['/api/v1/search']['get']['responses']['200']['content']['application/json'].update(schema={}))
+        with self.assertRaisesRegex(ValueError, 'missing reviewed response schema'):
             validate(self.root)
 
     def test_no_write_api(self):

@@ -48,6 +48,54 @@ def scalar(text):
     return text
 
 
+def validate_citation_metadata(root, manifest):
+    """Check the reviewed metadata profile, not arbitrary YAML or JSON-LD.
+
+    Der deliberately uses a small, deterministic CFF layout. A version or
+    identity change requires updating both metadata files with the manifests.
+    No external schema, context, URL or catalogue is fetched here.
+    """
+    author = {'@type': 'Organization', 'name': 'nudisco ai',
+              'url': manifest['author']['url']}
+    repository = manifest['repository']
+    expected = {
+        '@context': 'https://w3id.org/codemeta/3.0',
+        '@type': 'SoftwareSourceCode', 'name': 'nudisco ai der',
+        'description': manifest['description'], 'version': manifest['version'],
+        'author': author, 'publisher': author, 'codeRepository': repository,
+        'url': repository, 'license': 'https://spdx.org/licenses/MIT.html',
+        'keywords': manifest['keywords'],
+    }
+    require(read_json(root/'codemeta.json') == expected,
+            'CodeMeta metadata differs from reviewed project identity or version')
+    quote = lambda value: json.dumps(value, ensure_ascii=False)
+    cff = '\n'.join([
+        'cff-version: "1.2.0"',
+        'message: "If you use or adapt this collection, please cite it using this metadata."',
+        'title: "nudisco ai der"', 'type: software', 'authors:',
+        '  - name: "nudisco ai"', 'version: ' + quote(manifest['version']),
+        'repository-code: ' + quote(repository), 'url: ' + quote(repository),
+        'license: MIT', '',
+    ])
+    require((root/'CITATION.cff').read_text(encoding='utf-8') == cff,
+            'CITATION.cff differs from reviewed project identity or version')
+
+
+def validate_toolkit_metadata(root, manifest):
+    # This constrained profile uses simple strings and arrays; avoid a runtime
+    # TOML dependency on Python 3.10. A native build checks TOML separately.
+    text = (root/'pyproject.toml').read_text(encoding='utf-8')
+    section = text.split('[project]\n', 1)[1].split('\n[', 1)[0]
+    for line in ('name = "nudisco-ai-der"', 'version = "'+manifest['version']+'"',
+                 'authors = [{name = "nudisco ai"}]', 'license = "MIT"',
+                 'requires-python = ">=3.10"', 'dependencies = []'):
+        require(section.splitlines().count(line) == 1, 'Toolkit metadata diverges: '+line)
+    require('[project.scripts]\nnudisco-ai-inspect-site = "nudisco_ai_der.inspect_site:main"\nnudisco-ai-check-site = "nudisco_ai_der.integrity:main"\n' in text,
+            'Unexpected toolkit entry points')
+    require('[tool.setuptools]\npackages = ["nudisco_ai_der"]\ninclude-package-data = false\n' in text,
+            'Unexpected toolkit package boundary')
+
+
 def parse_skill(path):
     text = path.read_text(encoding='utf-8')
     require(text.startswith('---\n'), f'{path}: missing frontmatter')
@@ -87,6 +135,10 @@ def validate(root=ROOT):
     require(portable['name'] == 'nudisco-ai-der', 'Unexpected plugin identity')
     require(bool(VERSION.fullmatch(portable['version'])), 'Expected a stable semantic version')
     require(portable['author']['name'] == 'nudisco ai', 'Publisher identity must be preserved')
+    require(portable['repository'] == 'https://github.com/nudisco-ai/nudisco-ai-der', 'Unexpected repository identity')
+    require(portable['author']['url'] == portable['homepage'] == 'https://nudisco-ai.whoismister-e.workers.dev/', 'Unexpected publisher URL')
+    validate_citation_metadata(root, portable)
+    validate_toolkit_metadata(root, portable)
     require(portable['description'].startswith('nudisco ai der:'), 'Missing concise branded description')
     require(portable['license'] == 'MIT' and (root/'LICENSE').is_file(), 'Expected a matching MIT license')
     require(codex['skills'] == './skills/', 'Skills path must remain local')
@@ -115,8 +167,10 @@ def validate(root=ROOT):
         hashes.add(h); descriptions.add(m['description'])
     api = read_json(root/'openapi.json')
     require(api.get('openapi') == '3.1.0', 'Unexpected OpenAPI version')
-    require(api['info']['title'].startswith('nudisco ai') and 'subset' in api['info']['title'], 'API title must state the limited scope')
+    require(api['info']['title'].startswith('nudisco ai') and 'source-reviewed REST subset' in api['info']['title'], 'API title must state the limited scope')
     require(api['x-nudisco-ai-provenance']['live-verified'] is False, 'This snapshot is not live verified')
+    require(api['info']['version'] == portable['version'], 'API document version must match collection')
+    require(api['x-nudisco-ai-provenance']['status'] == 'source-reviewed-rest-subset', 'Unexpected API provenance')
     require(api['externalDocs']['url'] == 'https://nudisco-api.whoismister-e.workers.dev/api/openapi.json', 'Authoritative API document link changed')
     require(api['servers'] == [{'url':'https://nudisco-api.whoismister-e.workers.dev'}], 'Unexpected service host')
     require(set(api['paths']) == {'/api/v1/capabilities','/api/v1/resources','/api/v1/search','/api/v1/records/{id}'}, 'Unexpected API route inventory')
@@ -126,6 +180,9 @@ def validate(root=ROOT):
         op=item['get']; oid=op['operationId']
         require(oid not in ids, f'{path}: duplicate operationId');ids.add(oid)
         require('200' in op['responses'], f'{path}: missing success response')
+        schema_name = {'/api/v1/capabilities':'Capabilities','/api/v1/resources':'Resources','/api/v1/search':'SearchResponse','/api/v1/records/{id}':'PublicRecord'}[path]
+        require(op['responses']['200']['content']['application/json']['schema'] == {'$ref':'#/components/schemas/'+schema_name}, f'{path}: missing reviewed response schema')
+        require(api['components']['schemas'][schema_name].get('required'), f'{path}: missing required response fields')
         params=op.get('parameters',[])
         for key in re.findall(r'\{([^}]+)\}',path):
             require(any(p['name']==key and p['in']=='path' and p['required'] is True for p in params), f'{path}: missing required path parameter {key}')

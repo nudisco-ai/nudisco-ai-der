@@ -35,7 +35,7 @@ The interface shows the current range set, load number, two series cursors, spec
 
 The [listening-clock skill](../../skills/nudisco-ai-listening-clock/SKILL.md) explains how to adapt the policies to another player. In a real media element, [played](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/played) describes media ranges, not elapsed wall time or proof that a person heard them. The [HTML media specification](https://html.spec.whatwg.org/multipage/media.html#dom-media-played) defines that interface. Source replacement, asynchronous media events, buffering, playback rate and device interruptions require a real integration and browser tests; this synchronous simulator has none of those mechanisms.
 
-The source keeps the accounting, scheduler and DOM rendering separate. It uses native buttons, a range input, a select, a text event log and a labeled SVG. No framework or build step is required. Its palette belongs to this example and is not a prescription for other nudisco ai worlds.
+The source keeps the accounting, scheduler and DOM rendering separate. It uses native buttons, a range input, a select, a text event log and a labeled SVG. No framework or build step is required. Its palette belongs to this example and is not a prescription for other worlds in the nudiscoverse.
 
 ## Verification scope
 

@@ -32,4 +32,4 @@ When hosted, the HTML document must be fetched. Hosting response headers, redire
 
 ## Scope and rights
 
-The sample name, prose, colors and layout were created for this starter. They do not reproduce an existing nudisco ai world or set a theme for other nudisco ai projects. The new material is covered by der's [MIT license](../../LICENSE); preserve the applicable license notice with copies. Visible sample branding can be replaced. Other nudisco ai writings, characters, artwork and projects retain their own rights.
+The sample name, prose, colors and layout were created for this starter. They do not reproduce an existing world in the nudiscoverse or set a theme for other nudisco ai projects. The new material is covered by der's [MIT license](../../LICENSE); preserve the applicable license notice with copies. Visible sample branding can be replaced. Other nudisco ai writings, characters, artwork and projects retain their own rights.

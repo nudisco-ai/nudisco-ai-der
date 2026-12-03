@@ -1,0 +1,100 @@
+{
+  "name": "nudisco ai — public reading API record",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4cefd91d-1678-4ce6-a6ec-247cba691fc4",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "notes": "nudisco ai der. Review the next node before running. This workflow starts only from the manual trigger; it has no schedule or webhook.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://nudisco-api.whoismister-e.workers.dev/api/v1/records/REPLACE-WITH-PUBLIC-ID",
+        "authentication": "none",
+        "sendQuery": true,
+        "specifyQuery": "keypair",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "edition",
+              "value": "regular"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Cache-Control",
+              "value": "no-store"
+            }
+          ]
+        },
+        "sendBody": false,
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": false,
+              "neverError": false
+            }
+          }
+        }
+      },
+      "id": "556b9e75-4c8d-4a04-b956-6bb1d553b21d",
+      "name": "Read one public record — replace ID",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        0
+      ],
+      "notes": "Replace the literal final path segment with a percent-encoded ID from a public search result and choose its edition. Do not paste a full URL or private text. One GET only; no retries, redirects or follow-up. Source model reviewed; native import and live HTTP not verified.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Read one public record — replace ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 30,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}

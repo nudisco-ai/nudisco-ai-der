@@ -1,0 +1,10 @@
+cff-version: "1.2.0"
+message: "If you use or adapt this collection, please cite it using this metadata."
+title: "nudisco ai der"
+type: software
+authors:
+  - name: "nudisco ai"
+version: "0.6.0"
+repository-code: "https://github.com/nudisco-ai/nudisco-ai-der"
+url: "https://github.com/nudisco-ai/nudisco-ai-der"
+license: MIT

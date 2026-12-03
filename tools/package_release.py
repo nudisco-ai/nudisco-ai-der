@@ -28,8 +28,8 @@ from tools.public_files import PUBLIC_FILES, validate_public_files
 ARCHIVE_ROOT = 'nudisco-ai-der'
 MANIFEST_NAME = 'RELEASE-MANIFEST.json'
 SUMS_NAME = 'SHA256SUMS.txt'
-RELEASE_DATE = '2026-11-27'
-ZIP_TIMESTAMP = (2026, 11, 27, 0, 0, 0)
+RELEASE_DATE = '2026-12-03'  # local source preparation date; not publication
+ZIP_TIMESTAMP = (2026, 12, 3, 0, 0, 0)
 MAX_MEMBER_BYTES = 5 * 1024 * 1024
 MAX_TOTAL_BYTES = 20 * 1024 * 1024
 MAX_ARCHIVE_BYTES = MAX_TOTAL_BYTES + 1024 * 1024

@@ -14,6 +14,8 @@ The manually run [site inspector](docs/site-inspector.md) reads selected local s
 
 Interactive-example regression checks execute only the repository's reviewed scripts in Node with controlled DOM and timer doubles. These harnesses are test fixtures, not sandboxes for third-party JavaScript. They do not establish native layout, focus behavior, audio playback or accessibility conformance.
 
+The optional [developer toolkit](docs/developer-toolkit.md) includes a static HTML link/asset/fragment checker with bounded traversal, no URL fetching, no file modification and no source execution. Its installable package exposes only the two offline CLI tools. The [skill discovery staging tool](docs/skill-discovery.md) writes reviewed skill bytes to a new local directory outside the repository; it never hosts or uploads them.
+
 The validator and packer are maintainer tools with no network operations. The packer accepts only reviewed public paths and refuses extra files rather than guessing whether they are safe. Keep tokens, authoring stores, private handoffs, personal source exports and unrelated artwork outside this repository.
 
 Report a suspected problem through the repository's security reporting channel if available, or use an issue for a non-sensitive problem. Never publish secrets or private records in an issue. No independent security certification or universal privacy guarantee is claimed.

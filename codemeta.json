@@ -1,0 +1,30 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "nudisco ai der",
+  "description": "nudisco ai der: privacy-first agent skills, manual n8n workflows, and offline tools for independent web publishing.",
+  "version": "0.6.0",
+  "author": {
+    "@type": "Organization",
+    "name": "nudisco ai",
+    "url": "https://nudisco-ai.whoismister-e.workers.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "nudisco ai",
+    "url": "https://nudisco-ai.whoismister-e.workers.dev/"
+  },
+  "codeRepository": "https://github.com/nudisco-ai/nudisco-ai-der",
+  "url": "https://github.com/nudisco-ai/nudisco-ai-der",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "keywords": [
+    "nudisco-ai",
+    "agent-skills",
+    "agent-plugins",
+    "n8n-workflow",
+    "privacy",
+    "web-performance",
+    "static-sites",
+    "openapi"
+  ]
+}

@@ -7,8 +7,8 @@ Use this example with the [static-release skill](../../skills/nudisco-ai-static-
 ```bash
 python3 tools/validate.py
 python3 -m unittest discover -s tests -v
-python3 tools/package_release.py pack ../nudisco-ai-der-v0.5.0.zip
-python3 tools/package_release.py verify ../nudisco-ai-der-v0.5.0.zip
+python3 tools/package_release.py pack ../nudisco-ai-der-v0.6.0.zip
+python3 tools/package_release.py verify ../nudisco-ai-der-v0.6.0.zip
 ```
 
 Use a new output filename if that archive already exists. The packer deliberately refuses to overwrite it. The output must be outside the source directory.

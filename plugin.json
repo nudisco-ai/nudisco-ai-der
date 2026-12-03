@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nudisco-ai-der",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "nudisco ai der: privacy-first agent skills, manual n8n workflows, and offline tools for independent web publishing.",
   "author": {
     "name": "nudisco ai",

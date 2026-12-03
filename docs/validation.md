@@ -1,8 +1,18 @@
 # nudisco ai der — compatibility and validation
 
-Version 0.5.0 · November 28, 2026 (Pacific).
+Version 0.6.0 · December 3, 2026 (Pacific) · local candidate.
 
-## Current results
+## Current review
+
+The current source contains nine unchanged skill files, three plugin manifests, four REST read operations, two Cursor rules, four inactive n8n templates and an explicit 80-file public inventory. The enclosing collection is 0.6.0; immersive rendering remains 0.2.0 and the other eight skills remain 0.1.0. The old source inspector is byte-preserved at `nudisco_ai_der/inspect_site.py`; its original command remains a compatibility entry point. The optional Python package has no runtime dependencies. The skill index is staged locally from validated source, with exact raw-byte SHA-256 digests. The source packer records a deterministic local preparation date, not a publication date.
+
+Local review on Python 3.13.5 and Node 22.16.0: all 126 regression cases passed, with no skips. A disposable copy built a Python wheel with setuptools 82.0.1 using `--no-index --no-build-isolation --no-deps`; it installed into a separate virtual environment without dependencies, and both installed commands successfully inspected the offline starter. The wheel contained the two implementation modules, package initializer, distribution metadata and MIT license, not the private handoffs, skills or maintainer utilities. Six synthetic success objects produced by the supplied service model were checked against the Draft 2020-12 response schemas in this review environment. These external schema checks used the available jsonschema library; the repository's offline regression suite still needs only the standard library and Node for interactive examples. Nine staged skill artifacts verified byte-for-byte. The original 67 baseline blobs were compared against the supplied source archive; all skills, HTML examples, Cursor rules, design, license, exact signature and relocated inspector implementation were preserved.
+
+The service-model response shapes in `openapi.json` are derived from the supplied `service.mjs` and `live-corpus.mjs` files, whose hashes are recorded in provenance. The HTTP adapter and authoritative live OpenAPI document could not be retrieved or reviewed; error transport and actual deployed behavior remain unverified. No native n8n execution, agent-client loading, browser/device review, public skill endpoint, package-registry publication or archive deposit is claimed. On December 3, 2026, the independent [Agent Plugins Directory entry](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der) was verified for 0.5.0, not for 0.6.0.
+
+The following 0.5.0 results are retained historical evidence, not new claims about native behavior of 0.6.0.
+
+## 0.5.0 baseline results
 
 The local release checks pass with **nine text skills, three manifest variants, four documented API reads, two Cursor rules and three supported n8n workflows**. The explicit public inventory contains **67 files**. The enclosing collection is 0.5.0; immersive rendering is 0.2.0, and the other eight skills are 0.1.0.
 
@@ -93,7 +103,7 @@ Earlier API-specification, RSS and stylesheet retrieval attempts could not be co
 
 Catalogue research was not repeated for this release. No directory submission, outreach, artificial activity or scheduled discovery job was added. A checked source tree, a GitHub commit and an independent catalogue listing are separate events. This record makes no independent-listing claim.
 
-## Reproduce the checks
+## Reproduce the current checks
 
 Use Python 3.10 or newer and run from the repository root. An available Node executable enables the 32 script-model and adapter cases; no npm installation is needed:
 
@@ -103,10 +113,10 @@ python3 -m unittest discover -s tests -v
 python3 tools/inspect_site.py examples/interactive-history
 python3 tools/inspect_site.py examples/listening-clock
 python3 tools/inspect_site.py examples/spatial-text
-python3 tools/package_release.py pack ../nudisco-ai-der-v0.5.0.zip
-python3 tools/package_release.py verify ../nudisco-ai-der-v0.5.0.zip
+python3 tools/package_release.py pack ../nudisco-ai-der-v0.6.0.zip
+python3 tools/package_release.py verify ../nudisco-ai-der-v0.6.0.zip
 ```
 
-The packer uses an explicit 67-file source inventory, refuses extra files and existing output archives, and writes sizes and SHA-256 digests outside the source directory. Verification checks those bytes without extracting or executing them. Regression cases also unpack a generated archive into a disposable directory and validate its source tree. The [release walkthrough](../examples/public-release/README.md) includes a rejected extra file.
+The current packer uses an explicit 80-file source inventory, refuses extra files and existing output archives, and writes sizes and SHA-256 digests outside the source directory. Verification checks those bytes without extracting or executing them. Regression cases also unpack a generated archive into a disposable directory and validate its source tree. The [release walkthrough](../examples/public-release/README.md) includes a rejected extra file.
 
 Packaging does not publish or install anything. Checksums establish retained bytes, not authorship, remote behavior or independent adoption. The MIT license covers new der material; other nudisco ai writing, recordings, artwork and private production material remain outside this package.

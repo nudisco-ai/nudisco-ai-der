@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nudisco-ai-der"
+version = "0.6.0"
+description = "nudisco ai der: offline source and static website integrity inspection."
+readme = {file = "docs/developer-toolkit.md", content-type = "text/markdown"}
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "nudisco ai"}]
+keywords = ["nudisco-ai", "privacy", "static-sites", "offline", "html"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://nudisco-ai.whoismister-e.workers.dev/"
+Repository = "https://github.com/nudisco-ai/nudisco-ai-der"
+
+[project.scripts]
+nudisco-ai-inspect-site = "nudisco_ai_der.inspect_site:main"
+nudisco-ai-check-site = "nudisco_ai_der.integrity:main"
+
+[tool.setuptools]
+packages = ["nudisco_ai_der"]
+include-package-data = false

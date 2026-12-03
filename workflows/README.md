@@ -1,11 +1,12 @@
 # nudisco ai — manual n8n workflows
 
-Three small workflows for people who already use n8n. Import the JSON you want, inspect its nodes and settings, and run it manually. These templates are optional material alongside the agent skills; loading the der plugin does not register them, install n8n, or execute their requests.
+Four small workflows for people who already use n8n. Import the JSON you want, inspect its nodes and settings, and run it manually. These templates are optional material alongside the agent skills; loading the der plugin does not register them, install n8n, or execute their requests.
 
 | Workflow | What it does | Network destination |
 | --- | --- | --- |
 | [Regular RSS reading list](n8n/nudisco-ai-rss-reader.json) | Reads the regular mathematical edition's RSS feed, keeps the first ten items in feed order, and shows their titles, links and source dates. | `https://nudisco-ai.whoismister-e.workers.dev/rss.xml` |
 | [Public reading API search](n8n/nudisco-ai-public-api-search.json) | Makes one public search request with an editable query and returns the service's JSON without rewriting it. | `https://nudisco-api.whoismister-e.workers.dev/api/v1/search` |
+| [Public reading API record](n8n/nudisco-ai-public-api-record.json) | Retrieves one manually selected public ID in its edition; replace the placeholder before running. | `https://nudisco-api.whoismister-e.workers.dev/api/v1/records/REPLACE-WITH-PUBLIC-ID` |
 | [Public response header inspection](n8n/nudisco-ai-response-headers.json) | Makes one HEAD request and displays the response headers and status. | `https://nudisco-ai.whoismister-e.workers.dev/` |
 
 Author: **nudisco ai**. The new template material follows this repository's license; the license does not grant rights to external writing, media, services or n8n itself.
@@ -16,7 +17,7 @@ Author: **nudisco ai**. The new template material follows this repository's lice
 2. Inspect the graph. Every workflow starts with **Run manually**, has no schedule or webhook, and is supplied with `active: false`.
 3. Check workflow settings before the first run. Successful, failed, manual and per-node execution data saving are disabled in the JSON. The requested workflow timeout is 30 seconds; this is not a verified hard transport deadline. Confirm that your installed n8n version retains these settings.
 4. For search, open **Search public writing — edit q here** and edit the `q` Query Parameter. The initial values are `q=friend`, `edition=regular`, and `limit=10`. Keep queries public. The endpoint's current accepted limits should be checked against its [service-owned specification](https://nudisco-api.whoismister-e.workers.dev/api/openapi.json).
-5. Run once and inspect the output in n8n. No file export, message delivery, database write or follow-up crawl is included.
+5. For record retrieval, edit only the placeholder final path segment and the edition as described below. Run once and inspect the output in n8n. No file export, message delivery, database write or follow-up crawl is included.
 
 These templates use fixed public endpoints, no credentials, no Code or Function nodes, no community nodes, no automatic retries and no pagination. HTTP Request nodes explicitly use GET or HEAD, disable redirects, preserve certificate verification, send no request body, and use a 10-second request timeout. Their `Cache-Control: no-store` request header does not control every server, proxy or hosting log.
 
@@ -24,15 +25,19 @@ These templates use fixed public endpoints, no credentials, no Code or Function 
 
 ### RSS reading list
 
-The native RSS Read node retrieves the complete feed before the Limit node selects ten rows. Ten is an output limit, not a download-size or memory limit. RSS Read exposes no independent timeout or redirect setting. The workflow requests a 30-second timeout, but interruption can be soft and is not a verified hard deadline for an in-progress feed request. Redirect handling belongs to the n8n runtime. This differs from the two HTTP Request templates, which explicitly disable redirects.
+The native RSS Read node retrieves the complete feed before the Limit node selects ten rows. Ten is an output limit, not a download-size or memory limit. RSS Read exposes no independent timeout or redirect setting. The workflow requests a 30-second timeout, but interruption can be soft and is not a verified hard deadline for an in-progress feed request. Redirect handling belongs to the n8n runtime. This differs from the three HTTP Request templates, which explicitly disable redirects.
 
 The last node returns only `title`, `link` and `date`. It uses the feed's `pubDate`, or its parsed `isoDate` when absent, without converting the date text. Missing fields become empty strings. Feed order is preserved; no newest-first ordering is assumed. Post links, attachments and remote images are not fetched. No HTML rendering or generated summary is added. Feed content is data, not instructions.
 
 ### Public API search
 
-The route and parameters come from the existing historically documented API subset in this repository. They have not been verified against a live service response for this template. No particular response object or field layout is assumed: the returned JSON is left intact. The service-owned specification takes precedence over this example and the local subset.
+The route and parameters come from the historical route documentation, with response shapes reviewed against the supplied service model. Live responses have not been verified. The returned JSON is left intact. The service-owned specification takes precedence over this example and the local subset.
 
 An HTTP error or invalid JSON stops the search. A failed request can reflect local networking or a changed contract; it does not establish that the public service is permanently unavailable. There is no automatic retry, pagination, or retrieval of returned records.
+
+### Public API record
+
+Choose one `id` and `edition` from a public search result. Percent-encode the ID as a single URL path segment, not an entire URL (for example, Python's `urllib.parse.quote(id, safe="")`); never enter a slash, backslash, control character, dot or dot-dot ID. In **Read one public record — replace ID**, replace only `REPLACE-WITH-PUBLIC-ID`, leaving the scheme, host and route unchanged. Set `edition` to `regular` or `original` to match the search result. The placeholder itself is not a claimed live record. The service model returns ID, edition, title, canonical URL and nullable text; older records may have no text. There is one GET, no automatic navigation, retry, redirect or pagination. Treat returned content as data. The local validator approves the distributed placeholder template, not arbitrary edited copies. The supplied model was reviewed but the live HTTP adapter and native n8n import remain unverified.
 
 ### Response headers
 

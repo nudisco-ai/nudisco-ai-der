@@ -1,6 +1,6 @@
 # nudisco ai der — source, compatibility and discovery
 
-Use this guide when finding a copy of der, comparing a catalogue entry with its source, or choosing material to reuse. Version 0.5.0 adds interactive-history and listening-clock skills, extends immersive rendering and includes three corresponding offline examples inside the existing collection.
+Use this guide when finding a copy of der, comparing a catalogue entry with its source, or choosing material to reuse. Version 0.6.0 retains all nine skills and adds software metadata, a local developer toolkit, source-reviewed API schemas, a manual record workflow and an optional skill discovery staging tool.
 
 ## Identify the source
 
@@ -13,6 +13,12 @@ The portable, Codex and Claude manifests are compatibility descriptions of one p
 
 A catalogue can retain an older snapshot or describe only part of a repository. Compare its source link and version with the actual files. An archive's checksums establish its internal bytes; they do not establish who published it or prove that the code works in a particular client.
 
+## Software metadata
+
+The root [CITATION.cff](../CITATION.cff) uses [Citation File Format 1.2.0](https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md); [codemeta.json](../codemeta.json) uses the [CodeMeta](https://codemeta.github.io/user-guide/) 3.0 context. They describe the same collection, not two separate products. The author and publisher name represents the project identity, not a claim of legal incorporation or an individual identity.
+
+The local validator checks the reviewed metadata profile and exact agreement with the plugin manifests. On collection version changes, update both metadata files together with the three manifests. These are static files; the local validator does not resolve the JSON-LD context, submit metadata or contact an archive. Their presence does not establish independent indexing, preservation, publication or compatibility with a particular catalogue. No identifier or release date is invented.
+
 ## Choose the relevant material
 
 | Need | Start here | Evidence boundary |
@@ -21,7 +27,9 @@ A catalogue can retain an older snapshot or describe only part of a repository. 
 | A manual n8n read | [Workflow instructions](../workflows/README.md) | Supported templates are inactive public-read examples; native import and live execution remain unverified here. |
 | Local site review | [Site inspector](site-inspector.md) | Static patterns and inspection limits, not a deployed privacy assessment. |
 | A reusable page or demonstration | [Offline examples](../examples/README.md) | Original local examples with stated scope and no automatic plugin execution. |
-| API documentation | [Historical OpenAPI subset](../openapi.json) | The service-owned document is authoritative; this subset is not a verified current contract. |
+| API documentation | [Source-reviewed OpenAPI subset](../openapi.json) | Success schemas follow the supplied model; deployed HTTP is unverified. |
+| Installable utilities | [Developer toolkit](developer-toolkit.md) | Local installation does not imply package-index publication. |
+| Experimental discovery | [Skill index staging](skill-discovery.md) | Proposed format only; no endpoint or deployment. |
 
 ## Read discovery status accurately
 
@@ -31,7 +39,11 @@ A catalogue can retain an older snapshot or describe only part of a repository. 
 - **Public listing verified:** a specific public entry was observed with its title, source and URL.
 - **Not found / not checked:** report the actual search scope; absence from a limited search does not establish exclusion.
 
-No independent listing is claimed for this update. Publishing source, loading a plugin and appearing in an external catalogue are separate events. Der's local tools neither submit records nor contact catalogues.
+On December 3, 2026, [Agent Plugins Directory](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der) was observed listing the existing public repository, version 0.5.0, with its manifest, declared author nudisco ai, and links to its README and skills. This is a verified public listing of the earlier version, not proof of adoption, endorsement or a listing of 0.6.0. Publishing source, loading a plugin and appearing in an external catalogue are separate events. Der's local tools neither submit records nor contact catalogues.
+
+## Further discovery routes
+
+[Citation File Format](https://citation-file-format.github.io/) and [CodeMeta](https://codemeta.github.io/) help readers and software archives identify a real software project. [Software Heritage](https://docs.softwareheritage.org/) is a potential preservation route; no deposit, archive record or DOI is asserted. The Python metadata describes the existing collection's offline tools; no package registry registration is claimed. The proposed [well-known skill format](https://github.com/cloudflare/agent-skills-discovery-rfc) is supported only as local staging. Do not submit or ping these services.
 
 ## Retained catalogue research
 

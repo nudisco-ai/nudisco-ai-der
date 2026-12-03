@@ -1,16 +1,16 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "nudisco ai — public reading API (documented subset)",
-    "version": "0.1.0",
-    "description": "A non-authoritative, limited description of previously documented public read-only routes. This is not the live API specification; response schemas are intentionally unconstrained. See the service-owned OpenAPI document for current behavior.",
+    "title": "nudisco ai — public reading API (source-reviewed REST subset)",
+    "version": "0.6.0",
+    "description": "Versioned documentation of four public JSON read operations, using the supplied service model and historical route documentation. The deployed HTTP adapter and live contract remain unverified; the service-owned specification is authoritative. The document version is the der collection version, not a service version.",
     "contact": {
       "name": "nudisco ai",
       "url": "https://nudisco-ai.whoismister-e.workers.dev/"
     }
   },
   "externalDocs": {
-    "description": "Authoritative live nudisco ai API specification (not retrieved for this release)",
+    "description": "Authoritative live nudisco ai API specification (not retrieved for this review)",
     "url": "https://nudisco-api.whoismister-e.workers.dev/api/openapi.json"
   },
   "servers": [
@@ -23,18 +23,20 @@
       "get": {
         "operationId": "getCapabilities",
         "summary": "Read public nudisco ai API capabilities",
-        "description": "Documented public read-only route; current live response schema was not verified for this snapshot.",
+        "description": "Successful JSON shape is derived from the supplied public service model; the live HTTP transport has not been verified.",
         "responses": {
           "200": {
             "description": "Successful public JSON response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/Capabilities"
+                }
               }
             }
           },
           "default": {
-            "description": "Other response; consult the authoritative service specification."
+            "description": "Other HTTP response. Consult the service-owned specification; the HTTP error envelope is not established here."
           }
         }
       }
@@ -43,18 +45,20 @@
       "get": {
         "operationId": "getResources",
         "summary": "Read public resource and discovery links",
-        "description": "Documented public read-only route; current live response schema was not verified for this snapshot.",
+        "description": "Successful JSON shape is derived from the supplied public service model; the live HTTP transport has not been verified.",
         "responses": {
           "200": {
             "description": "Successful public JSON response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/Resources"
+                }
               }
             }
           },
           "default": {
-            "description": "Other response; consult the authoritative service specification."
+            "description": "Other HTTP response. Consult the service-owned specification; the HTTP error envelope is not established here."
           }
         }
       }
@@ -63,18 +67,26 @@
       "get": {
         "operationId": "searchPublicWriting",
         "summary": "Search public writing",
-        "description": "Documented public read-only route; current live response schema was not verified for this snapshot.",
+        "description": "Successful JSON shape is derived from the supplied public service model; the live HTTP transport has not been verified.",
         "responses": {
           "200": {
             "description": "Successful public JSON response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
               }
             }
           },
           "default": {
-            "description": "Other response; consult the authoritative service specification."
+            "description": "Other HTTP response. Consult the service-owned specification; the HTTP error envelope is not established here."
+          },
+          "400": {
+            "description": "Invalid query, edition or limit (service-model error). HTTP representation remains unverified."
+          },
+          "429": {
+            "description": "Search budget exhausted (service-model error). HTTP representation remains unverified."
           }
         },
         "parameters": [
@@ -82,16 +94,18 @@
             "name": "q",
             "in": "query",
             "required": true,
-            "description": "Literal case-insensitive search term documented for public titles, identifiers and available RSS text.",
+            "description": "Nonblank literal case-insensitive public search term, 1–120 Unicode code points; control characters are rejected.",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
             }
           },
           {
             "name": "edition",
             "in": "query",
             "required": false,
-            "description": "Published edition. Consult the authoritative API for default behavior.",
+            "description": "Optional edition; omit to search both regular and original.",
             "schema": {
               "type": "string",
               "enum": [
@@ -119,18 +133,26 @@
       "get": {
         "operationId": "getPublicRecord",
         "summary": "Retrieve one public record",
-        "description": "Documented public read-only route; current live response schema was not verified for this snapshot.",
+        "description": "Successful JSON shape is derived from the supplied public service model; the live HTTP transport has not been verified.",
         "responses": {
           "200": {
             "description": "Successful public JSON response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/PublicRecord"
+                }
               }
             }
           },
           "default": {
-            "description": "Other response; consult the authoritative service specification."
+            "description": "Other HTTP response. Consult the service-owned specification; the HTTP error envelope is not established here."
+          },
+          "400": {
+            "description": "Invalid public ID or edition (service-model error). HTTP representation remains unverified."
+          },
+          "404": {
+            "description": "No record in that edition (service-model error). HTTP representation remains unverified."
           }
         },
         "parameters": [
@@ -138,16 +160,18 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "description": "Public record identifier returned by the service.",
+            "description": "Public record ID from search, encoded as one URL path segment. The model limits IDs to 700 UTF-16 code units and rejects slash, backslash, control characters, dot and dot-dot.",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 700
             }
           },
           {
             "name": "edition",
             "in": "query",
             "required": false,
-            "description": "Published edition. Consult the authoritative API for default behavior.",
+            "description": "Published edition; regular by default.",
             "schema": {
               "type": "string",
               "enum": [
@@ -162,8 +186,326 @@
     }
   },
   "x-nudisco-ai-provenance": {
-    "status": "historical-documentation-subset",
+    "status": "source-reviewed-rest-subset",
     "live-verified": false,
-    "note": "Prepared from owner-provided previously documented public routes, not a live contract."
+    "review-date": "2026-12-03",
+    "sources": [
+      {
+        "component": "service.mjs",
+        "sha256": "a9f1e8c3a8fe55e65a72c2137c4f88a6437f32ac2b6f98663b3d2504f1d541ef"
+      },
+      {
+        "component": "live-corpus.mjs",
+        "sha256": "84055b44619076721d8b461fdcc9ff570a14c62841656385468f52f554c4b77f"
+      }
+    ],
+    "note": "Successful response shapes follow the supplied service implementation; route mapping is retained from prior documentation. Error envelope, HTTP adapter, MCP transport and service-owned OpenAPI are outside the verified scope."
+  },
+  "components": {
+    "schemas": {
+      "PublicRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string",
+            "enum": [
+              "regular",
+              "original"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "edition",
+          "title",
+          "url",
+          "text"
+        ]
+      },
+      "SearchHit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string",
+            "enum": [
+              "regular",
+              "original"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "snippet": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "edition",
+          "title",
+          "url",
+          "snippet"
+        ]
+      },
+      "SearchResponse": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "edition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "regular",
+              "original",
+              null
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchHit"
+            },
+            "maxItems": 25
+          }
+        },
+        "required": [
+          "query",
+          "edition",
+          "limit",
+          "truncated",
+          "results"
+        ]
+      },
+      "Resource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "url"
+        ]
+      },
+      "Resources": {
+        "type": "object",
+        "properties": {
+          "site_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "machine_entrance_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            }
+          }
+        },
+        "required": [
+          "site_url",
+          "machine_entrance_url",
+          "resources"
+        ]
+      },
+      "Freshness": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "last_verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_refresh_failed": {
+            "type": "boolean"
+          },
+          "freshness_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retry_seconds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "source",
+          "last_verified_at",
+          "last_refresh_failed",
+          "freshness_seconds",
+          "retry_seconds"
+        ]
+      },
+      "Corpus": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "regular": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "original": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "with_rss_text": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          }
+        },
+        "required": [
+          "records",
+          "regular",
+          "original",
+          "with_rss_text",
+          "coverage"
+        ]
+      },
+      "Capabilities": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "discovery": {
+                "type": "boolean"
+              },
+              "search": {
+                "type": "boolean"
+              },
+              "records": {
+                "type": "boolean"
+              },
+              "mcp": {
+                "type": "boolean"
+              },
+              "ask": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "discovery",
+              "search",
+              "records",
+              "mcp",
+              "ask"
+            ]
+          },
+          "endpoints": {
+            "type": "object",
+            "properties": {
+              "capabilities": {
+                "type": "string"
+              },
+              "resources": {
+                "type": "string"
+              },
+              "search": {
+                "type": "string"
+              },
+              "record_template": {
+                "type": "string"
+              },
+              "openapi": {
+                "type": "string"
+              },
+              "mcp": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "capabilities",
+              "resources",
+              "search",
+              "record_template",
+              "openapi",
+              "mcp"
+            ]
+          },
+          "corpus": {
+            "$ref": "#/components/schemas/Corpus"
+          }
+        },
+        "required": [
+          "name",
+          "schema_version",
+          "features",
+          "endpoints",
+          "corpus"
+        ]
+      }
+    }
   }
 }

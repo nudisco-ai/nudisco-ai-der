@@ -2,7 +2,7 @@
 
 Privacy-first agent skills, optional n8n workflows, local tools and offline examples from **nudisco ai**. Practical material for independent publishing, public reading APIs, immersive interfaces and passive discovery.
 
-**Version 0.5.0.** Choose the pieces that help your project. The plugin contains nine text-only Agent Skills. Repository instructions, Cursor rules, the design reference, local tools, n8n templates and examples have their own uses; installing the plugin does not automatically install or run them.
+**Version 0.6.0.** Choose the pieces that help your project. The plugin contains nine text-only Agent Skills. Repository instructions, Cursor rules, the design reference, local tools, n8n templates and examples have their own uses; installing the plugin does not automatically install or run them.
 
 ## Something to open
 
@@ -30,8 +30,10 @@ For a written example, start with the [workflow publication review](examples/wor
 | [Two Cursor rules](.cursor/rules/) | Selectively applied privacy and immersive-interface checks. |
 | [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) | Instructions for agents maintaining this repository; one policy with a compatibility import. |
 | [DESIGN.md](DESIGN.md) | A sourced reference for the existing nudisco ai Original reading surface. |
-| [Three n8n workflows](workflows/README.md) | Manually read RSS, search the public API or inspect a public page's response headers. |
-| [openapi.json](openapi.json) | Four historically documented read operations, explicitly a non-authoritative subset. |
+| [Four n8n workflows](workflows/README.md) | Manually read RSS, search the public API, retrieve one public record, or inspect a public page's response headers. |
+| [openapi.json](openapi.json) | Four source-reviewed public read operations with response schemas; live HTTP remains unverified. |
+| [Local developer toolkit](docs/developer-toolkit.md) | Installable offline source inspection and static website link/anchor review. |
+| [Optional skill discovery staging](docs/skill-discovery.md) | Generate a local proposed well-known index with content digests. |
 | [Local site inspector](docs/site-inspector.md) | Review HTML, CSS and JavaScript files for recognizable network, storage and dynamic-code patterns without running them. |
 | [Offline examples](examples/README.md) | Adapt a publishing starter, explore four interactive demonstrations, review synthetic workflow exports and walk through a public release. |
 
@@ -49,7 +51,7 @@ For a written example, start with the [workflow publication review](examples/wor
 | [nudisco ai passive discovery](skills/nudisco-ai-passive-discovery/SKILL.md) | Assess independent indexing and prepare accurate public metadata. |
 | [nudisco ai workflow publication](skills/nudisco-ai-workflow-publication/SKILL.md) | Review an n8n JSON export for private material, triggers, destinations and reuse limitations before public sharing. |
 
-The immersive-rendering skill is version 0.2.0. The two new skills and six unchanged skills are version 0.1.0; the enclosing collection is 0.5.0. Read a skill before enabling it. An agent using it must respect the user's instructions and its permission boundaries. Each skill is understandable without the optional repository examples or tools.
+The immersive-rendering skill is version 0.2.0. The other eight skills remain version 0.1.0; the enclosing collection is 0.6.0. Read a skill before enabling it. An agent using it must respect the user's instructions and its permission boundaries. Each skill is understandable without the optional repository examples or tools.
 
 ## Use
 
@@ -63,6 +65,14 @@ python3 tools/inspect_site.py /path/to/your/site --format json
 ```
 
 The inspector reads selected local source files and prints review locations. It does not execute the source or request its URLs. Reports omit source excerpts and destination values; relative filenames may still be sensitive. A finding is a reason to inspect the code, and a result with no recognized patterns is not a privacy certificate. File, byte and traversal limits are explicit. See [coverage, exit codes and examples](docs/site-inspector.md).
+
+### Offline link and asset review
+
+```bash
+python3 tools/check_site.py /path/to/generated/site --format json
+```
+
+Check literal local HTML navigation, assets and fragment IDs without requesting URLs. See [the developer toolkit](docs/developer-toolkit.md) for scope, limits and optional local installation. Both tools work directly from source.
 
 ### Agent clients
 
@@ -82,7 +92,7 @@ The workflow settings disable saving execution payloads. Instance diagnostics, h
 
 ## API material
 
-The bundled [OpenAPI subset](openapi.json) leaves response schemas unspecified and points to the [service-owned document](https://nudisco-api.whoismister-e.workers.dev/api/openapi.json) as authoritative. Review-environment API and RSS retrieval attempts could not be completed; no downtime or live-contract conclusion follows. The API workflow remains a source-informed example awaiting native import and live validation. A proposed single-record lookup is deferred until its authoritative contract can be checked.
+The bundled [OpenAPI subset](openapi.json) documents success response schemas for four public REST reads, based on the supplied service model and prior route documentation. The [service-owned document](https://nudisco-api.whoismister-e.workers.dev/api/openapi.json) remains authoritative; retrieval was unavailable in this review. The HTTP adapter, live compatibility and native n8n execution remain unverified. The single-record workflow requires a manually selected, percent-encoded public ID and its edition; it never follows search results automatically.
 
 ## Validate and package
 
@@ -93,19 +103,23 @@ Unzip the source package and enter its `nudisco-ai-der/` directory. The archive'
 ```bash
 python3 tools/validate.py
 python3 -m unittest discover -s tests -v
-python3 tools/package_release.py pack ../nudisco-ai-der-v0.5.0.zip
-python3 tools/package_release.py verify ../nudisco-ai-der-v0.5.0.zip
+python3 tools/package_release.py pack ../nudisco-ai-der-v0.6.0.zip
+python3 tools/package_release.py verify ../nudisco-ai-der-v0.6.0.zip
 ```
 
-Validation is offline. It checks the reviewed file boundary, identity, text skills, API subset and manual workflow constraints. The suite also checks the local inspector. Interactive-example model tests use Node when it is available and are explicitly skipped otherwise; they execute the example scripts with controlled browser doubles. Native rendering and device behavior require separate checks. No npm installation is needed.
+Validation is offline. It checks the reviewed file boundary, identity, text skills, the source-reviewed API subset and manual workflow constraints. The suite also checks both local inspection tools and the experimental skill index. Interactive-example model tests use Node when it is available and are explicitly skipped otherwise; they execute the example scripts with controlled browser doubles. Native rendering and device behavior require separate checks. No npm installation is needed.
 
 The packer uses an explicit file list, refuses extra files and existing output archives, and writes an inventory and checksums. It does not publish or install. GitHub Actions runs validation on real repository events. The [release walkthrough](examples/public-release/README.md) demonstrates a rejected extra file and a valid package. [Actual test scope](docs/validation.md).
 
 ## Discovery
 
-Use the [source and compatibility guide](docs/discovery.md) to identify this package and understand what external catalogue entries can establish. Recognition of a file format, discovery of this repository and creation of an independent public listing are separate outcomes. Historical research on plugin/API catalogues, Markdown harvesting and n8n discovery is linked there. No independent listing is claimed for this update.
+Use the [source and compatibility guide](docs/discovery.md) to identify this package and understand what external catalogue entries can establish. Recognition of a file format, discovery of this repository and creation of an independent public listing are separate outcomes. Historical research on plugin/API catalogues, Markdown harvesting and n8n discovery is linked there. The existing 0.5.0 [external listing](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der) was observed on December 3, 2026; no independent listing of 0.6.0 is claimed. The [skill discovery staging guide](docs/skill-discovery.md) describes another proposed format, not a hosted endpoint.
 
 No directory submissions, outreach, tracking, artificial activity or recurring discovery jobs are included. Existing nudisco ai projects keep their own roles.
+
+## Cite and reuse this collection
+
+Use [CITATION.cff](CITATION.cff) for citation information and [codemeta.json](codemeta.json) for machine-readable software metadata. Both identify the project as **nudisco ai der** by **nudisco ai**, link to the source repository and describe the collection version. Cite the particular revision used when a precise source snapshot matters. These files do not assert an archive deposit, DOI, tag, hosted release or independent catalogue listing. See [source and discovery](docs/discovery.md#software-metadata).
 
 ## Identity and rights
 

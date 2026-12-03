@@ -36,7 +36,13 @@ class NudiscoAiWorkflowTests(unittest.TestCase):
             validate_workflows(self.root)
 
     def test_reviewed_templates(self):
-        self.assertEqual(validate_workflows(self.root), {"n8n_workflows": 3})
+        self.assertEqual(validate_workflows(self.root), {"n8n_workflows": 4})
+
+    def test_record_template_refuses_changed_destination(self):
+        self.reject('nudisco-ai-public-api-record.json', lambda d: d['nodes'][1]['parameters'].update(url='https://example.invalid/record'), 'fixed public URL')
+
+    def test_record_template_refuses_extra_parameter(self):
+        self.reject('nudisco-ai-public-api-record.json', lambda d: d['nodes'][1]['parameters']['queryParameters']['parameters'].append({'name':'q','value':'fictional'}), 'reviewed edition placeholder')
 
     def test_active_workflow(self):
         self.reject(SEARCH, lambda d: d.update(active=True), "inactive")

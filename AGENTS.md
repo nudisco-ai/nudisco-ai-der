@@ -11,11 +11,11 @@ Maintain a small collection of useful, inspectable material for independent web 
 
 ## Layout and change discipline
 
-- `skills/` contains nine text workflows. Manifest variants describe one plugin identity and share the collection version. In collection 0.5.0, immersive rendering is 0.2.0; the two new skills and six unchanged skills remain 0.1.0.
+- `skills/` contains nine text workflows. Manifest variants describe one plugin identity and share the collection version. In collection 0.6.0, immersive rendering remains 0.2.0; the other eight skills remain 0.1.0.
 - `.cursor/rules/` contains separately reusable Cursor project rules. `CLAUDE.md` imports this file; keep shared contributor instructions here.
 - Workflow JSON files are separate, manually imported examples. Preserve their explicit execution model, bounded public reads, and lack of credentials, schedules, or outbound notifications.
 - `examples/` contains separately opened or inspected synthetic material. Workflow review fixtures are data, not supported import templates; keep them outside `workflows/n8n/`. Keep browser demonstrations local, without external assets or persistent state. Preserve each example's explicit resource and accounting limits. Optional examples must not be hidden prerequisites for a standalone skill.
-- `tools/` contains manually run offline utilities: local site inspection and repository validation/packaging. `tests/` exercises their stated boundaries. They must not call APIs, submit catalogue entries, or publish artifacts as a side effect. The site inspector must treat selected source as data, bound its reads and reports, and distinguish incomplete inspection from a complete scan with no recognized patterns.
+- `tools/` contains manually run offline utilities: local site inspection, integrity checking, experimental skill staging, and repository validation/packaging. `nudisco_ai_der/` contains the two canonical offline CLI implementations; `pyproject.toml` describes their optional installation. Build only in a disposable copy outside the guarded checkout. `tests/` exercises their stated boundaries. They must not call APIs, submit catalogue entries, or publish artifacts as a side effect. The site inspector must treat selected source as data, bound its reads and reports, and distinguish incomplete inspection from a complete scan with no recognized patterns.
 - Keep changes focused. Retain useful evidence and update documentation when behavior changes. Do not add formats, near-identical skills, dependencies, or executable components merely to increase file counts.
 
 ## Validate from the repository root
@@ -36,6 +36,8 @@ Keep the plugin free of automatic network calls, hooks, telemetry, visitor ident
 Use the user's existing task authorization. Continue authorized local work without repeated permission prompts. Perform external actions only within that authorization, and never send messages or notifications to others unless explicitly requested. Retired counters and services stay retired unless the owner makes a new explicit decision.
 
 ## Discovery and release
+
+Keep `CITATION.cff` and `codemeta.json` consistent with the collection manifests, public project title, publisher and license. Do not invent identifiers, dates or archive records. These static metadata files describe the same project.
 
 Maintain truthful names, descriptions, provenance, and useful examples. Do not manufacture stars, downloads, commits, duplicate repositories, submissions, pings, or scheduled activity. Record discovery as `format recognized`, `repository indexed`, or `public listing verified` only when the evidence supports that state. A failed search means `not found`, not proof of exclusion.
 
