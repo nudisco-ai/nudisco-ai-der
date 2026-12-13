@@ -29,7 +29,7 @@ Identify the supplied file, its intended public purpose and the n8n/node version
 
 Report JSON/source inspection, native import inspection and execution independently. A native check belongs in an appropriate disposable environment and must fit the user's requested scope. Inspect activation, node availability and retained settings before any authorized run. Never execute deliberately unsuitable fixtures or arbitrary exports merely to discover what they do.
 
-Use der's existing workflow validator only for its three supported templates. It enforces their exact reviewed graphs; it is not a general export validator. This skill remains usable without that validator or any supplementary repository examples.
+Use der's workflow validator only for the templates distributed in `workflows/n8n/`. It checks the exact reviewed graphs for RSS, public search, single-record lookup and response headers. Review other exports independently. You can use this skill without the validator or repository examples.
 
 ## Report
 

@@ -2,7 +2,9 @@
 
 Privacy-first agent skills, optional n8n workflows, local tools and offline examples from **nudisco ai**. Practical material for independent publishing, public reading APIs, immersive interfaces and passive discovery.
 
-**Version 0.6.0.** Choose the pieces that help your project. The plugin contains nine text-only Agent Skills. Repository instructions, Cursor rules, the design reference, local tools, n8n templates and examples have their own uses; installing the plugin does not automatically install or run them.
+**Version 0.6.0** · [Changelog](CHANGELOG.md) · [Agent Plugins Directory](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der)
+
+The plugin contains nine text-only Agent Skills. You can use the four manual n8n workflows, two offline site checkers, Cursor rules and examples separately. Installing the plugin runs none of them.
 
 ## Something to open
 
@@ -51,7 +53,7 @@ For a written example, start with the [workflow publication review](examples/wor
 | [nudisco ai passive discovery](skills/nudisco-ai-passive-discovery/SKILL.md) | Assess independent indexing and prepare accurate public metadata. |
 | [nudisco ai workflow publication](skills/nudisco-ai-workflow-publication/SKILL.md) | Review an n8n JSON export for private material, triggers, destinations and reuse limitations before public sharing. |
 
-The immersive-rendering skill is version 0.2.0. The other eight skills remain version 0.1.0; the enclosing collection is 0.6.0. Read a skill before enabling it. An agent using it must respect the user's instructions and its permission boundaries. Each skill is understandable without the optional repository examples or tools.
+Each skill has its own version in `SKILL.md`. Immersive rendering is at 0.2.0 and the other eight skills are at 0.1.0. Read a skill before enabling it and respect its permission boundaries. You can use any skill independently of the examples and tools.
 
 ## Use
 
@@ -92,13 +94,13 @@ The workflow settings disable saving execution payloads. Instance diagnostics, h
 
 ## API material
 
-The bundled [OpenAPI subset](openapi.json) documents success response schemas for four public REST reads, based on the supplied service model and prior route documentation. The [service-owned document](https://nudisco-api.whoismister-e.workers.dev/api/openapi.json) remains authoritative; retrieval was unavailable in this review. The HTTP adapter, live compatibility and native n8n execution remain unverified. The single-record workflow requires a manually selected, percent-encoded public ID and its edition; it never follows search results automatically.
+The bundled [OpenAPI subset](openapi.json) describes successful responses for four public reads. The schemas were checked against the service model. For the deployed contract, see the [service specification](https://nudisco-api.whoismister-e.workers.dev/api/openapi.json). Live HTTP and native n8n execution remain unverified.
+
+To [retrieve one record](workflows/README.md#public-api-record), choose a public search result, encode its ID as one path segment and select the matching edition. The template makes one request when you run it.
 
 ## Validate and package
 
-Python 3.10 or newer, standard library only:
-
-Unzip the source package and enter its `nudisco-ai-der/` directory. The archive's release inventory and checksum ledger sit alongside that directory, outside the repository source.
+Run these commands from the repository root with Python 3.10 or newer. The Python checks use the standard library. Node.js is optional and enables the interactive example tests.
 
 ```bash
 python3 tools/validate.py
@@ -113,9 +115,9 @@ The packer uses an explicit file list, refuses extra files and existing output a
 
 ## Discovery
 
-Use the [source and compatibility guide](docs/discovery.md) to identify this package and understand what external catalogue entries can establish. Recognition of a file format, discovery of this repository and creation of an independent public listing are separate outcomes. Historical research on plugin/API catalogues, Markdown harvesting and n8n discovery is linked there. The existing 0.5.0 [external listing](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der) was observed on December 3, 2026; no independent listing of 0.6.0 is claimed. The [skill discovery staging guide](docs/skill-discovery.md) describes another proposed format, not a hosted endpoint.
+The [Agent Plugins Directory version history](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der/versions) pairs each listed version with a Git commit. Compare that commit with [`plugin.json`](plugin.json) if a catalogue copy looks out of date. The [discovery guide](docs/discovery.md#read-discovery-status-accurately) records the verified listing and its source.
 
-No directory submissions, outreach, tracking, artificial activity or recurring discovery jobs are included. Existing nudisco ai projects keep their own roles.
+The [skill discovery tool](docs/skill-discovery.md) prepares an index locally. It does not host the index or submit it to a directory. Der includes no tracking, outreach or scheduled discovery jobs.
 
 ## Cite and reuse this collection
 

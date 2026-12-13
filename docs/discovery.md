@@ -1,6 +1,6 @@
 # nudisco ai der — source, compatibility and discovery
 
-Use this guide when finding a copy of der, comparing a catalogue entry with its source, or choosing material to reuse. Version 0.6.0 retains all nine skills and adds software metadata, a local developer toolkit, source-reviewed API schemas, a manual record workflow and an optional skill discovery staging tool.
+Use this guide to identify a copy of der, compare a catalogue entry with its source or choose material to reuse.
 
 ## Identify the source
 
@@ -39,7 +39,9 @@ The local validator checks the reviewed metadata profile and exact agreement wit
 - **Public listing verified:** a specific public entry was observed with its title, source and URL.
 - **Not found / not checked:** report the actual search scope; absence from a limited search does not establish exclusion.
 
-On December 3, 2026, [Agent Plugins Directory](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der) was observed listing the existing public repository, version 0.5.0, with its manifest, declared author nudisco ai, and links to its README and skills. This is a verified public listing of the earlier version, not proof of adoption, endorsement or a listing of 0.6.0. Publishing source, loading a plugin and appearing in an external catalogue are separate events. Der's local tools neither submit records nor contact catalogues.
+**Public listing verified on December 13, 2026.** [Agent Plugins Directory](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der) lists **nudisco ai der** by **nudisco ai** with nine skills. Its [version history](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der/versions) identifies **0.6.0** as the latest listed version and links to [`05bc6be`](https://github.com/nudisco-ai/nudisco-ai-der/commit/05bc6be2e5ceac5b1f370864cc94a1d85a643672), published on GitHub on December 3. The directory first saw that version on December 4.
+
+A directory can still display a prior copy of a file. For the exact text, follow the commit link for the version you need. The listing establishes discovery only. Client compatibility and usage require separate evidence.
 
 ## Further discovery routes
 
@@ -47,12 +49,12 @@ On December 3, 2026, [Agent Plugins Directory](https://agent-plugins.directory/n
 
 ## Retained catalogue research
 
-The following notes retain the November 27, 2026 (Pacific) source review. Catalogue production behavior and inclusion were not rechecked for 0.5.0. They explain what a reader may encounter, not a guarantee that any catalogue contains this repository.
+These notes summarize the November 27, 2026 review of catalogue methods. Only the Agent Plugins Directory entry above was rechecked on December 13.
 
 | Catalogue or route | What the earlier review established | Limits |
 | --- | --- | --- |
 | Agent Plugins Marketplace | Public documentation and source describe repository searches, Git-tree inspection and merging of manifest variants. | Search budgets and optional code-search access constrain coverage. |
-| OpenAPI Catalog | The operator describes finding public OpenAPI files through GitHub search and validating them. | The historical der subset is not a verified full contract or guaranteed accepted input. |
+| OpenAPI Catalog | The operator describes finding public OpenAPI files through GitHub search and validating them. | Der documents four reads. Acceptance by this catalogue remains unverified. |
 | markdownregistry | Published methods recognize several agent/project Markdown formats and `.mdc` files. | The reviewed September method had star floors, capped results and per-repository limits; later production settings were not established. |
 | AutomationFlows | The operator describes n8n workflow discovery and duplicate filtering. | Its production miner implementation was not inspected. |
 | Automation Hub | Public provider code describes a bounded repository crawl. | The reviewed provider had a ten-repository limit per run and no pagination; that does not establish coverage. |

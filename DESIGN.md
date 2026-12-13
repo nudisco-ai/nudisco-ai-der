@@ -7,7 +7,7 @@ omitted:
     reason: Existing authored effects have separate timing; this reference defines no shared animation scale.
 colors:
   primary: "#003B6F"
-  surface: "#000000"
+  surface: "#181818"
   on-surface: "#FFFFFF"
   control-stroke: "#0C6182"
   signal: "#00B6A3"
@@ -56,9 +56,9 @@ components:
 
 ## Overview
 
-Writing leads. The ordinary Original surface uses a black field, white reading text, monospace typography and quiet blue and teal structure. This reference records that surface for inspection and careful maintenance. It does not add a website to der or prescribe a shared theme for Neodisco, Magic, Void, Space, Radio or other independent worlds.
+Writing leads. The ordinary Original surface uses a charcoal field, white reading text, monospace typography and quiet blue and teal structure. This reference records that surface for inspection and careful maintenance. It does not add a website to der or prescribe a shared theme for Neodisco, Magic, Void, Space, Radio or other independent worlds.
 
-Values come from the owner's source export dated **November 27, 2026, 20:14 Pacific**. The ordinary-page rules near the end of `style.css` supersede earlier theme declarations. The [public stylesheet location](https://nudisco-ai.whoismister-e.workers.dev/style.css) identifies the corresponding asset; the live asset could not be retrieved during this review, so this document describes the supplied snapshot. Source SHA-256: `57966b1e90f8af47f67f616a75f868ec226797ed377f230d06d70aef281386a1`.
+The December 13, 2026 source snapshot sets the ordinary page, post and control backgrounds to `#181818`. The scoped rules near the end of [`style.css`](https://nudisco-ai.whoismister-e.workers.dev/style.css) override the earlier theme declarations. The reviewed stylesheet has SHA-256 digest `52a202cb056b0b93854ddfdf2a0d29adda761fabc7468eb64d5adbd81fd3a4d2`. The linked live asset may change independently.
 
 The token layout follows the [Google Labs DESIGN.md alpha specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md). Alpha is the format version, separate from der's package version. The token set is deliberately small and describes only observed values.
 
@@ -66,7 +66,7 @@ The token layout follows the [Google Labs DESIGN.md alpha specification](https:/
 
 | Token | Value | Observed role |
 | --- | --- | --- |
-| `surface` | `#000000` | Ordinary page and reading field. |
+| `surface` | `#181818` | Ordinary page, reading field and controls. |
 | `on-surface` | `#FFFFFF` | Authored reading text. |
 | `primary` | `#003B6F` | TARDIS blue structure, separators and selection fill. |
 | `control-stroke` | `#0C6182` | Ordinary control borders. |
@@ -76,7 +76,7 @@ The token layout follows the [Google Labs DESIGN.md alpha specification](https:/
 | `accent-magenta` | `#EA428B` | Selective accents within authored compositions. |
 | `accent-violet` | `#652D87` | Selective accents within authored compositions. |
 
-Keep white as the reading color. Structural blue is not a substitute for a readable text color on black. Preserve existing component-specific states and verify contrast when adapting these values to a new interface. This source reference is not an accessibility certification.
+Keep white as the reading color. Structural blue is not a substitute for a readable text color on charcoal. Preserve existing component-specific states and verify contrast when adapting these values to a new interface. This source reference is not an accessibility certification.
 
 The selection pair is white text on TARDIS blue. The three selective accents do not establish new success, warning or error semantics. Neodisco's Astra Midnight palette and the other worlds' palettes remain separately scoped.
 
@@ -94,7 +94,7 @@ Posts use `38px` above and `42px` below on the larger layout, changing to `34px`
 
 ## Elevation & Depth
 
-The ordinary post field is flat black. Color, spacing and thin separators establish hierarchy; ordinary posts have no card shadow. Authored visual compositions can have their own treatment. Do not flatten those separately scoped compositions merely to make this reference universal.
+The ordinary post field is flat charcoal. Color, spacing and thin separators establish hierarchy; ordinary posts have no card shadow. Authored visual compositions can have their own treatment. Do not flatten those separately scoped compositions merely to make this reference universal.
 
 ## Shapes
 
@@ -102,7 +102,7 @@ Ordinary search, sort, filter and load controls have square corners. The `0px` c
 
 ## Motion & Micro-interaction
 
-Ordinary visible links use color and underline feedback without a new background fill. Standard keyboard focus uses a visible outline; keep focus behavior distinguishable from hover alone. Existing reduced-motion handling remains part of the source behavior.
+Ordinary visible links use color and underline feedback without a new background fill. Standard keyboard focus uses a visible outline; keep focus behavior distinguishable from hover alone. Check reduced-motion preferences when adapting authored effects.
 
 This reference defines no shared duration tokens. Preserve authored animation timing in its own component, and assess performance with actual measurements before changing it. New effects require a functional purpose.
 

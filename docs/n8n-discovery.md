@@ -1,6 +1,6 @@
 # nudisco ai der — n8n discovery and source evidence
 
-Reviewed November 27, 2026, Pacific. This is evidence for a plausible passive discovery route, not evidence that der has been indexed or listed. Public documentation, code and existing third-party listings were read. No catalogue submission, ping, notification, email, service installation or workflow execution was performed.
+The catalogue research below dates to November 27, 2026. It covers workflow directories. The [verified plugin listing](discovery.md#read-discovery-status-accurately) does not establish that either workflow directory has indexed der.
 
 ## AutomationFlows
 
@@ -24,13 +24,15 @@ The inspected provider blob was `3a125ba9fa7f9b15b1b87dbdc90cf81c25667cc3`. A se
 
 An observed [n8n-CyberSecurity-Workflows repository listing](https://hub.mgks.dev/n8n/mahaishu-n8n-cybersecurity-workflows/) displays the source repository's name, description, topics and GitHub link. This supports the existence of a public named-record route. It does not prove that the provider will reach a new der repository.
 
-Implication: a truthful repository description mentioning its actual n8n workflows and the `n8n-workflow` topic can make the material recognizable. No extra repositories, synthetic commits, duplicate templates, manufactured popularity or threshold evasion are needed. The files alone do not set GitHub topics; repository metadata is a separate owner-authorized publication step.
+The public repository description mentions the manual n8n workflows and its topics include `n8n-workflow`. The directory decides which repositories to index.
 
 ## Source basis for the templates
 
 The RSS path was checked in the supplied publisher source: the regular edition publishes `/rss.xml` at `https://nudisco-ai.whoismister-e.workers.dev/`. It remains distinct from the literal edition. Private source and handoffs are not included in the public templates.
 
-The API search example uses the existing historically documented GET route `/api/v1/search`, with `q`, `edition` and `limit`. Its default is the public term `friend`, regular edition and ten results. This preparation did not retrieve a live API response; no field schema is fabricated. The [service-owned OpenAPI document](https://nudisco-api.whoismister-e.workers.dev/api/openapi.json) remains authoritative.
+The [search template](../workflows/n8n/nudisco-ai-public-api-search.json) calls `GET /api/v1/search` with the defaults `q=friend`, `edition=regular` and `limit=10`. The separate [record template](../workflows/n8n/nudisco-ai-public-api-record.json) calls `GET /api/v1/records/{id}` once with a manually chosen ID and edition. Search never starts a record lookup.
+
+The [bundled schemas](../openapi.json) describe successful results from the service model. Consult the [service-owned OpenAPI document](https://nudisco-api.whoismister-e.workers.dev/api/openapi.json) for the deployed contract.
 
 The HEAD template targets the public homepage. Support for HEAD on the live deployment was not established; the graph deliberately exposes HTTP responses such as 405 instead of calling another method automatically.
 
@@ -58,6 +60,6 @@ The official [telemetry controls](https://docs.n8n.io/hosting/securing/telemetry
 
 ## What was and was not checked
 
-Checked: public catalogue documentation; one catalogue's provider code; existing public listing examples; official node and settings definitions; local JSON and graph structure; fixed public destinations; the supplied RSS publisher and historical API subset.
+The review covered public catalogue documentation, one provider’s code, example listings, official node definitions and the supplied RSS publisher. The local validator checks the four [manual templates](../workflows/README.md), including their nodes, connections, destinations and settings.
 
-Not performed: native n8n import or execution, requests from these workflows to the nudisco services, runtime timeout/redirect tests, live API schema comparison, catalogue submissions, new external listings, or changes to any n8n instance. A fixture or structural check must never be described as a successful real n8n run.
+Native n8n import, live service calls, runtime timeout and redirect handling, and live schema comparison remain unverified. The review made no directory submissions or changes to an n8n instance.

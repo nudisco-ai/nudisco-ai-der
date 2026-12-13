@@ -19,6 +19,6 @@ All names, identifiers, records and authentication-like strings are fictional. L
 
 `clean` describes the fixture's intended review case, not a certificate of safety. None has been imported into n8n or executed against a service. JSON readability does not establish native compatibility, request behavior, privacy of a host or suitability of an arbitrary real export.
 
-The fixtures use n8n-shaped fields so the review is concrete. They deliberately live outside `workflows/n8n/`, and der's strict three-template validator is not a general review tool for them. The minimal method is also included in SKILL.md, so downloading a standalone skill does not require this example pack.
+The three fixtures are for manual review. Der's [workflow validator](../../tools/validate_workflows.py) checks only the [four supported templates](../../workflows/README.md) in `workflows/n8n/`. You can use the standalone skill without downloading these fixtures.
 
 Author: **nudisco ai**. These original examples follow der's license; that license does not cover n8n or external services.

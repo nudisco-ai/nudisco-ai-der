@@ -1,13 +1,19 @@
 # Changelog — nudisco ai der
 
-## 0.6.0 — reusable software and passive discovery (local candidate, 2026-12-03, Pacific)
+## 0.6.0 — reusable software and passive discovery (2026-12-03, Pacific)
 
 - Added CFF citation and CodeMeta software metadata for accurate reuse and attribution to nudisco ai.
 - Added an installable, dependency-free offline toolkit with a static HTML integrity checker. Preserved the source inspector implementation and its existing command.
 - Expanded the four documented REST reads with source-reviewed success schemas; added an inactive manual single-record n8n template. Live HTTP and native client execution remain unverified.
 - Added an offline staging and verification tool for the proposed Agent Skills discovery 0.2.0 index. No endpoint has been deployed.
-- Extended the literal public-file inventory and regression checks. The nine skill files, creative examples and front-page signature are unchanged.
-- Recorded the independently observed 0.5.0 directory entry; no 0.6.0 publication or listing is claimed.
+- Expanded the public inventory to 80 files and kept the nine skills, creative examples and front-page signature intact in the December 3 update.
+- Published the source in [`05bc6be`](https://github.com/nudisco-ai/nudisco-ai-der/commit/05bc6be2e5ceac5b1f370864cc94a1d85a643672). [Agent Plugins Directory](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der/versions) records December 4 as the first day it saw this version.
+
+### Documentation update · December 13, 2026
+
+- Corrected the listing status and the scope of the four manual n8n templates, including lookup by public record ID.
+- Updated the Original reading surface reference and checked the four API response schemas against the December 13 source.
+- Added checks for the documented collection version and workflow inventory.
 
 ## 0.5.0 — interactive histories, listening clocks and spatial text (2026-11-28, Pacific)
 

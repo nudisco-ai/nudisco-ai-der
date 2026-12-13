@@ -188,15 +188,15 @@
   "x-nudisco-ai-provenance": {
     "status": "source-reviewed-rest-subset",
     "live-verified": false,
-    "review-date": "2026-12-03",
+    "review-date": "2026-12-13",
     "sources": [
       {
         "component": "service.mjs",
-        "sha256": "a9f1e8c3a8fe55e65a72c2137c4f88a6437f32ac2b6f98663b3d2504f1d541ef"
+        "sha256": "a03539baf296b737b34f4fbd508ee2f16559502111a5ff7e46aa615f733b6942"
       },
       {
         "component": "live-corpus.mjs",
-        "sha256": "84055b44619076721d8b461fdcc9ff570a14c62841656385468f52f554c4b77f"
+        "sha256": "f32d6010459b461ad05251fd8a384f4222a5ef3a87e4e2eb219017e915bb26d0"
       }
     ],
     "note": "Successful response shapes follow the supplied service implementation; route mapping is retained from prior documentation. Error envelope, HTTP adapter, MCP transport and service-owned OpenAPI are outside the verified scope."

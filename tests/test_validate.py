@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import tempfile
 import unittest
@@ -22,6 +23,27 @@ class NudiscoAiMaterialTests(unittest.TestCase):
 
     def test_baseline(self):
         self.assertEqual(validate(self.root), {'skills':9,'manifests':3,'documented_read_routes':4,'cursor_rules':2,'n8n_workflows':4})
+
+    def test_documented_collection_version(self):
+        version = json.loads((self.root / 'plugin.json').read_text(encoding='utf-8'))['version']
+        readme = (self.root / 'README.md').read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r'^\*\*Version ([\d.]+)\*\*', readme, re.M), [version])
+        validation = (self.root / 'docs/validation.md').read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r'^Version ([\d.]+)', validation, re.M), [version])
+        changelog = (self.root / 'CHANGELOG.md').read_text(encoding='utf-8')
+        latest = next(line for line in changelog.splitlines() if line.startswith('## '))
+        self.assertEqual(latest.split()[1], version)
+        for name in ('README.md', 'docs/validation.md', 'examples/public-release/README.md'):
+            with self.subTest(name=name):
+                guide = (self.root / name).read_text(encoding='utf-8')
+                archives = re.findall(r'nudisco-ai-der-v([0-9.]+)\.zip', guide)
+                self.assertEqual(set(archives), {version})
+
+    def test_workflow_guide_lists_each_template_once(self):
+        guide = (self.root / 'workflows/README.md').read_text(encoding='utf-8')
+        links = re.findall(r'\]\(n8n/([^/()]+\.json)\)', guide)
+        templates = [p.name for p in (self.root / 'workflows/n8n').glob('*.json')]
+        self.assertCountEqual(links, templates)
 
     def test_codemeta_author_divergence(self):
         self.edit('codemeta.json', lambda d:d['author'].update(name='unrelated'))
