@@ -41,11 +41,15 @@ def payloads(root):
 
 def stage(output, root=ROOT):
     root = Path(root).resolve()
-    output = Path(os.path.abspath(output))
+    # Check the supplied parents before normalization can remove a symlink or missing directory.
+    supplied = Path(output)
+    absolute = supplied if supplied.is_absolute() else Path.cwd() / supplied
+    for parent in reversed(absolute.parents):
+        if parent.is_symlink() or not parent.is_dir():
+            raise ValueError('Choose an existing, non-symlinked output parent.')
+    output = Path(os.path.abspath(absolute))
     if output == root or root in output.parents or output.exists() or output.is_symlink():
         raise ValueError('Choose a new output directory outside the source tree.')
-    if any(p.is_symlink() for p in output.parents) or not output.parent.is_dir():
-        raise ValueError('Choose an existing, non-symlinked output parent.')
     artifacts = payloads(root)
     output.mkdir(mode=0o755)
     try:

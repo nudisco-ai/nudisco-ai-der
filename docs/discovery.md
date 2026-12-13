@@ -43,7 +43,7 @@ The local validator checks the reviewed metadata profile and exact agreement wit
 
 **Second public listing verified on December 13, 2026.** [Awesome Claude Plugins](https://awesomeclaudeplugins.com/nudisco-ai/nudisco-ai-der) identifies the standalone plugin as `nudisco-ai-der`, credits the GitHub account `nudisco-ai`, and includes “nudisco ai der” in the description. Its [methodology](https://awesomeclaudeplugins.com/about) describes daily automated discovery from public GitHub data. The page reviewed showed no version.
 
-Neither observation establishes a listing for 0.7.0. A directory can still display a prior copy of a file. For the exact text, follow the commit link for the version you need. The listing establishes discovery only. Client compatibility and usage require separate evidence.
+These observations predate the 0.7.0 and 0.7.1 updates. A directory can still display a prior copy of a file. For the exact text, follow the commit link for the version you need. The listing establishes discovery only. Client compatibility and usage require separate evidence.
 
 ## Automatic collection reviewed December 13, 2026
 

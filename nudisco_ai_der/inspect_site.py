@@ -335,7 +335,7 @@ def read_candidate(path, relative, review):
         review.skip(relative, 'unreadable-file')
         return
     try:
-        source = data.decode('utf-8-sig')
+        source = data.decode('utf-8-sig').replace('\r\n', '\n').replace('\r', '\n')
     except UnicodeDecodeError:
         review.skip(relative, 'non-utf8-file')
         return

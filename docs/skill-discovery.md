@@ -9,6 +9,8 @@ python3 tools/skill_index.py stage ../nudisco-ai-der-skill-stage
 python3 tools/skill_index.py verify ../nudisco-ai-der-skill-stage
 ```
 
+Every parent directory must exist and be free of symlinks. For example, `../build/../stage` requires a real `build` directory beside the repository. If it is absent or a symlink, staging stops before writing any files.
+
 The directory contains `.well-known/agent-skills/index.json` and one `SKILL.md` per indexed skill. Descriptions are taken from the original frontmatter. Relative artifact URLs resolve beside the index, and each `sha256:` value represents the exact file bytes. Verification compares the staged file inventory, index and artifacts against the validated local source. No deployment is attempted, and existing output is refused. A hash checks bytes, not author trust or permission to execute instructions.
 
 A host would need to serve the files at the proposed well-known path, preserve their bytes, provide suitable media types and support GET/HEAD. This utility does not configure hosting, alter a site or contact a discovery service. Hosting decisions remain separate owner-authorized work. A generated index is evidence of a prepared format only, not of client support or independent indexing. Do not submit, ping or manufacture discovery activity.

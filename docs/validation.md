@@ -1,21 +1,21 @@
 # nudisco ai der — compatibility and validation
 
-Version 0.7.0 · Reviewed December 13, 2026
+Version 0.7.1 · Reviewed December 13, 2026
 
 ## Current review
 
-**153 tests passed with no skips** on Python 3.12.16 and Node.js 24.24.0. The public source contains 84 files, including nine text skills, three plugin manifests, two Cursor rules and four manual n8n templates. The [two independent listings](discovery.md#read-discovery-status-accurately) were observed before this update. Neither confirms indexing of 0.7.0.
+**157 tests passed with no skips** on both Python 3.12.16 and 3.13.5 with Node.js 24.24.0. The public source contains 84 files, including nine text skills, three plugin manifests, two Cursor rules and four manual n8n templates. The [two independent listings](discovery.md#read-discovery-status-accurately) were observed before this update. Neither confirms indexing of 0.7.1.
 
 | Test group | Passing cases | Scope |
 | --- | ---: | --- |
 | Material validation | 22 | Identity, version references, documented workflows and rejected changes |
 | Supported workflows | 26 | Exact graphs for RSS, search, record lookup and response headers |
 | Packaging | 14 | Deterministic archives, byte verification and rejected inputs |
-| Site inspector | 20 | Source patterns, limits and filesystem boundaries |
-| Static site integrity | 16 | Local links, assets, fragments and inspection limits |
+| Site inspector | 21 | Source patterns, line endings, limits and filesystem boundaries |
+| Static site integrity | 18 | Root paths, line endings, local links, assets, fragments and inspection limits |
 | URL comparison | 10 | Origin checks, exact differences, duplicate lines, output privacy and file limits |
 | Playback coverage | 7 | Unique intervals, gaps, replays, precision and bounds |
-| Skill discovery | 6 | Local staging, inventory and digest verification |
+| Skill discovery | 7 | Output paths, local staging, inventory and digest verification |
 | Immersive rendering | 7 | Inline script with DOM and timer doubles |
 | Interactive history | 7 | Inline script with DOM and observer doubles |
 | Listening clock | 8 | Inline script with DOM doubles |
@@ -100,8 +100,8 @@ python3 tools/inspect_site.py examples
 python3 tools/check_site.py examples
 python3 tools/skill_index.py stage ../nudisco-ai-der-skill-stage
 python3 tools/skill_index.py verify ../nudisco-ai-der-skill-stage
-python3 tools/package_release.py pack ../nudisco-ai-der-v0.7.0.zip
-python3 tools/package_release.py verify ../nudisco-ai-der-v0.7.0.zip
+python3 tools/package_release.py pack ../nudisco-ai-der-v0.7.1.zip
+python3 tools/package_release.py verify ../nudisco-ai-der-v0.7.1.zip
 ```
 
 The current packer uses an explicit 84-file source inventory, refuses extra files and existing output archives, and writes sizes and SHA-256 digests outside the source directory. Verification checks those bytes without extracting or executing them. For older archives, use the verifier from the corresponding source revision. Regression cases also unpack a generated archive into a disposable directory and validate its source tree. The [release walkthrough](../examples/public-release/README.md) includes a rejected extra file.

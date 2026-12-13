@@ -76,6 +76,27 @@ class IntegrityTests(unittest.TestCase):
         report=check_site(self.root); self.assertFalse(report['complete']); self.assertIn('base-href-not-resolved', report['coverage_issues'])
         self.assertFalse(report['findings'])
 
+    def test_original_root_components(self):
+        (self.root / 'real').mkdir()
+        (self.root / 'other/nested').mkdir(parents=True)
+        (self.root / 'shortcut').symlink_to(self.root / 'other/nested')
+        self.write('ok/index.html', '<p>clean</p>')
+        self.write('other/ok/index.html', '<img src="missing.png">')
+        for component in ('shortcut', 'absent'):
+            with self.subTest(component=component), self.assertRaises(ValueError):
+                check_site(self.root / component / '..' / 'ok')
+        self.assertEqual(check_site(self.root / 'real/../ok')['status'], 'no-findings')
+
+    def test_line_endings(self):
+        for eol in ('\r', '\r\n', '\n'):
+            with self.subTest(eol=eol):
+                data = ('<p>a</p>' + eol + '<img src="absent.png">').encode()
+                (self.root / 'index.html').write_bytes(data)
+                report = check_site(self.root)
+                self.assertEqual(report['bytes_read'], len(data))
+                self.assertEqual(report['findings'], [
+                    {'path': 'index.html', 'line': 2, 'rule': 'missing-local-target'}])
+
     def test_symlink_is_not_followed(self):
         self.write('index.html','<a href="linked.html">a</a>')
         (self.root/'linked.html').symlink_to(self.root/'index.html')

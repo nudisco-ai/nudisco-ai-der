@@ -34,7 +34,8 @@ skipped entries, and coverage issues. Each finding has a relative `path`, `line`
 `category`, stable `rule` identifier and fixed explanation. HTML resource and navigation
 findings identify the start of the tag. JavaScript and CSS patterns in inline
 attributes use the physical source line. Repeated matches of the
-same rule on one line are grouped; the report is not an occurrence counter.
+same rule on one line are grouped. LF, CRLF and CR each count as one line
+break. Byte counts and limits use the original file bytes.
 
 Source excerpts, URLs, query strings, cookie values and storage values are not
 copied into findings. **Relative filenames can still contain private names or

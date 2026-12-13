@@ -67,6 +67,16 @@ class NudiscoAiSiteInspectorTests(unittest.TestCase):
         self.write('page.html', '<img src="https://example.invalid/private" src="">')
         self.assertIn('html-resource-absolute', self.rules(inspect_site(self.root)))
 
+    def test_line_endings_preserve_distinct_source_lines(self):
+        for eol in ('\r', '\r\n', '\n'):
+            with self.subTest(eol=eol):
+                data = eol.join(['<button', ' onclick="f&#101;tch(1)">go</button>',
+                                 '<script>fetch(2)</script>']).encode()
+                report = inspect_site(self.write('index.html', data))
+                self.assertEqual(report['bytes_read'], len(data))
+                self.assertEqual([(f['rule'], f['line']) for f in report['findings']],
+                                 [('js-fetch', 2), ('js-fetch', 3)])
+
     def test_multiline_inline_patterns_use_physical_lines_once(self):
         self.write('page.html', '''<button
  id="start"

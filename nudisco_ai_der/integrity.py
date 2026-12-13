@@ -85,14 +85,13 @@ def local_target(source, value):
 
 def check_site(path):
     """Inspect a selected directory, not a web origin. Reports omit URL values."""
-    root = Path(os.path.abspath(path))
-    # Reject symlink ancestors as well as symlink entries. The selected tree
-    # should be stable while inspected; this is not a hostile-filesystem sandbox.
-    for item in (root, *root.parents):
-        if item.is_symlink():
-            raise ValueError('Select a directory without symlink ancestors.')
-    if not root.is_dir():
-        raise ValueError('Select a local website directory.')
+    # Check every component before normalizing paths such as link/../site.
+    supplied = Path(path)
+    absolute = supplied if supplied.is_absolute() else Path.cwd() / supplied
+    for item in (*reversed(absolute.parents), absolute):
+        if item.is_symlink() or not item.is_dir():
+            raise ValueError('Select an existing directory without symlink components.')
+    root = Path(os.path.abspath(absolute))
     findings, issues, files, dirs, pages = [], set(), set(), {''}, {}
     count = total = 0
     skipped = set()
@@ -148,7 +147,9 @@ def check_site(path):
                     total += len(data)
                     if len(data) > budget:
                         issues.add('byte-limit'); continue
-                    page = Page(); page.feed(data.decode('utf-8-sig')); page.close()
+                    page = Page()
+                    page.feed(data.decode('utf-8-sig').replace('\r\n', '\n').replace('\r', '\n'))
+                    page.close()
                     pages[rel] = page
                 except (OSError, UnicodeError, ValueError, AssertionError):
                     issues.add('unreadable-html')

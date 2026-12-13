@@ -36,5 +36,20 @@ class SkillIndexTests(unittest.TestCase):
         stage(self.output); path=next(self.output.rglob('index.json')); path.write_text('{}')
         with self.assertRaisesRegex(ValueError,'artifact differs'): verify(self.output)
 
+    def test_original_staging_components(self):
+        base = self.output.parent
+        (base / 'real').mkdir()
+        (base / 'other/nested').mkdir(parents=True)
+        (base / 'shortcut').symlink_to(base / 'other/nested')
+        for component in ('shortcut', 'absent'):
+            with self.subTest(component=component):
+                name = 'stage-' + component
+                with self.assertRaises(ValueError):
+                    stage(base / component / '..' / name)
+                self.assertFalse((base / name).exists())
+                self.assertFalse((base / 'other' / name).exists())
+        self.assertEqual(stage(base / 'real/../stage'), 9)
+        self.assertEqual(verify(self.output), 9)
+
     def test_inside_source_refused(self):
         with self.assertRaises(ValueError): stage(ROOT/'staging-not-created')

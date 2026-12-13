@@ -2,7 +2,7 @@
 
 Privacy-first agent skills, optional n8n workflows, local tools and offline examples from **nudisco ai**. Practical material for independent publishing, public reading APIs, immersive interfaces and passive discovery.
 
-**Version 0.7.0** · [Changelog](CHANGELOG.md) · [Agent Plugins Directory](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der)
+**Version 0.7.1** · [Changelog](CHANGELOG.md) · [Agent Plugins Directory](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der)
 
 The plugin contains nine text-only Agent Skills. You can use the four manual n8n workflows, two site checkers, URL comparison and playback tools, Cursor rules and examples separately. Installing the plugin runs none of them.
 
@@ -113,8 +113,8 @@ Run these commands from the repository root with Python 3.10 or newer. The Pytho
 ```bash
 python3 tools/validate.py
 python3 -m unittest discover -s tests -v
-python3 tools/package_release.py pack ../nudisco-ai-der-v0.7.0.zip
-python3 tools/package_release.py verify ../nudisco-ai-der-v0.7.0.zip
+python3 tools/package_release.py pack ../nudisco-ai-der-v0.7.1.zip
+python3 tools/package_release.py verify ../nudisco-ai-der-v0.7.1.zip
 ```
 
 Validation is offline. It checks the reviewed file boundary, identity, text skills, the source-reviewed API subset and manual workflow constraints. The suite also checks the site tools, URL comparison, playback coverage and the experimental skill index. Interactive-example model tests use Node when it is available and are explicitly skipped otherwise; they execute the example scripts with controlled browser doubles. Native rendering and device behavior require separate checks. No npm installation is needed.

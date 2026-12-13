@@ -11,7 +11,7 @@ Maintain a small collection of useful, inspectable material for independent web 
 
 ## Layout and change discipline
 
-- `skills/` contains nine text workflows. Manifest variants describe one plugin identity and share the collection version. In collection 0.7.0, immersive rendering remains 0.2.0; the other eight skills remain 0.1.0.
+- `skills/` contains nine text workflows. Manifest variants describe one plugin identity and share the collection version. In collection 0.7.1, immersive rendering remains 0.2.0; the other eight skills remain 0.1.0.
 - `.cursor/rules/` contains separately reusable Cursor project rules. `CLAUDE.md` imports this file; keep shared contributor instructions here.
 - Workflow JSON files are separate, manually imported examples. Preserve their explicit execution model, bounded public reads, and lack of credentials, schedules, or outbound notifications.
 - `examples/` contains separately opened or inspected synthetic material. Workflow review fixtures are data, not supported import templates; keep them outside `workflows/n8n/`. Keep browser demonstrations local, without external assets or persistent state. Preserve each example's explicit resource and accounting limits. Optional examples must not be hidden prerequisites for a standalone skill.

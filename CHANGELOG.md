@@ -1,5 +1,11 @@
 # Changelog — nudisco ai der
 
+## 0.7.1 — path checks and line numbers (2026-12-13, Pacific)
+
+- Fixed a case where the integrity checker could scan the wrong directory or the skill staging tool could write to the wrong location. Both now reject a symlink or missing directory before `..` can hide it.
+- Both site checkers now report the correct line numbers for files with CR, LF or CRLF line endings. Byte counts and limits still use the original file sizes.
+- Added four regression tests covering the two fixes. The nine skills and four manual workflows are unchanged.
+
 ## 0.7.0 — URL comparison and playback coverage (2026-12-13, Pacific)
 
 - Added two [offline commands](docs/developer-toolkit.md) for comparing local lists of public URLs and finding gaps in played media. Run both from source.
