@@ -41,7 +41,19 @@ The local validator checks the reviewed metadata profile and exact agreement wit
 
 **Public listing verified on December 13, 2026.** [Agent Plugins Directory](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der) lists **nudisco ai der** by **nudisco ai** with nine skills. Its [version history](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der/versions) identifies **0.6.0** as the latest listed version and links to [`05bc6be`](https://github.com/nudisco-ai/nudisco-ai-der/commit/05bc6be2e5ceac5b1f370864cc94a1d85a643672), published on GitHub on December 3. The directory first saw that version on December 4.
 
-A directory can still display a prior copy of a file. For the exact text, follow the commit link for the version you need. The listing establishes discovery only. Client compatibility and usage require separate evidence.
+**Second public listing verified on December 13, 2026.** [Awesome Claude Plugins](https://awesomeclaudeplugins.com/nudisco-ai/nudisco-ai-der) identifies the standalone plugin as `nudisco-ai-der`, credits the GitHub account `nudisco-ai`, and includes “nudisco ai der” in the description. Its [methodology](https://awesomeclaudeplugins.com/about) describes daily automated discovery from public GitHub data. The page reviewed showed no version.
+
+Neither observation establishes a listing for 0.7.0. A directory can still display a prior copy of a file. For the exact text, follow the commit link for the version you need. The listing establishes discovery only. Client compatibility and usage require separate evidence.
+
+## Automatic collection reviewed December 13, 2026
+
+| Source | Documented method | Implication for der |
+| --- | --- | --- |
+| [SkillOx](https://skillox.io/docs/sources) | Searches GitHub for `SKILL.md` across six file-size ranges. Each search has a result cap. | The nine existing skills already use that filename. Coverage is uncertain. |
+| [SkillsLLM](https://skillsllm.com/about) | Describes a daily GitHub search for skill files and topics, with a minimum of 100 repository stars. | Adding another file format would not address that threshold. |
+| [ecosyste.ms Timeline](https://docs.ecosyste.ms/docs/services/indexes/timeline/) | Imports public GitHub events hourly from GH Archive. | Event records alone cannot establish a reusable skill listing or publisher credit. |
+
+A web search for the exact repository slug on the first two domains found no matching page. The Timeline entry describes a collection method only. This review made no submissions. The existing files already give the two skill catalogues a discovery route.
 
 ## Further discovery routes
 
@@ -49,7 +61,7 @@ A directory can still display a prior copy of a file. For the exact text, follow
 
 ## Retained catalogue research
 
-These notes summarize the November 27, 2026 review of catalogue methods. Only the Agent Plugins Directory entry above was rechecked on December 13.
+These notes summarize the November 27, 2026 review of catalogue methods. The December 13 observations above are separate from these earlier findings.
 
 | Catalogue or route | What the earlier review established | Limits |
 | --- | --- | --- |

@@ -1,11 +1,13 @@
 """Bounded, offline source review for nudisco ai der; never executes input."""
 
 import argparse
+import io
 import json
 import os
 import re
 import stat
 import sys
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -69,6 +71,9 @@ JS_RULES = [(rule, category, re.compile(pattern), message)
             for rule, category, pattern, message in JS_RULES]
 CSS_URL = re.compile(r'\burl\s*\(\s*([^\)\r\n]{0,4096})\)', re.IGNORECASE)
 CSS_IMPORT = re.compile(r'@import\b', re.IGNORECASE)
+# Match complete attribute values, including quoted text containing apparent
+# attributes. Used only to locate character references in parsed start tags.
+ATTRIBUTE = re.compile(r'''(?<=[\s/])([^\s"'=<>/]+)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)''')
 
 
 class InvalidInput(ValueError):
@@ -139,9 +144,9 @@ class Review:
                     notes=NOTES.copy())
 
 
-def scan_js(source, path, review, first_line=1):
+def scan_js(source, path, review):
     for rule, category, pattern, message in JS_RULES:
-        line, previous = first_line, 0
+        line, previous = 1, 0
         for match in pattern.finditer(source):
             line += source.count('\n', previous, match.start())
             previous = match.start()
@@ -171,15 +176,15 @@ def resource_finding(value, path, line, review, rule):
     review.finding(path, line, 'resource', rule + '-' + kind, messages[kind])
 
 
-def scan_css(source, path, review, first_line=1):
-    line, previous = first_line, 0
+def scan_css(source, path, review):
+    line, previous = 1, 0
     for match in CSS_IMPORT.finditer(source):
         line += source.count('\n', previous, match.start())
         previous = match.start()
         review.finding(path, line,
                        'resource', 'css-import',
                        'Stylesheet import reference; inspect the imported content separately.')
-    line, previous = first_line, 0
+    line, previous = 1, 0
     for match in CSS_URL.finditer(source):
         line += source.count('\n', previous, match.start())
         previous = match.start()
@@ -189,9 +194,41 @@ def scan_css(source, path, review, first_line=1):
 
 
 class MarkupReview(HTMLParser):
-    def __init__(self, path, review):
+    def __init__(self, path, review, source):
         super().__init__(convert_charrefs=True)
         self.path, self.review = path, review
+        self.source = source
+        self.output = io.StringIO()
+        self.line, self.line_start, self.copied = 1, 0, 0
+
+    def decode_inline(self):
+        """Substitute inline values in a lexical copy, preserving physical lines."""
+        raw = self.get_starttag_text()
+        if '&' not in raw:
+            return
+        line, column = self.getpos()
+        seen = set()
+        for match in ATTRIBUTE.finditer(raw):
+            name, value = match[1].lower(), match[2]
+            if name in seen:
+                continue
+            seen.add(name)
+            if '&' not in value or not (name.startswith('on') or name == 'style'):
+                continue
+            while self.line < line:
+                self.line_start = self.source.index('\n', self.line_start) + 1
+                self.line += 1
+            start = self.line_start + column + match.start(2)
+            self.output.write(self.source[self.copied:start])
+            # Character references can introduce whitespace but no source lines.
+            self.output.write(re.sub(r'[^\n]+', lambda m: unescape(m[0]).replace('\n', ' '), value))
+            self.copied = start + len(value)
+
+    def lexical_source(self):
+        if not self.copied:
+            return self.source
+        self.output.write(self.source[self.copied:])
+        return self.output.getvalue()
 
     def handle_starttag(self, tag, attrs):
         line = self.getpos()[0]
@@ -240,25 +277,23 @@ class MarkupReview(HTMLParser):
                     value.strip().lower().startswith('javascript:'):
                 find('execution', 'html-script-url',
                      'Script-valued URL reference; review the resulting code separately.')
-            if value and name.startswith('on'):
-                scan_js(value, self.path, self.review, line)
-            if value and name == 'style':
-                scan_css(value, self.path, self.review, line)
+        self.decode_inline()
 
     handle_startendtag = handle_starttag
 
 
 def inspect_source(source, suffix, path, review):
     if suffix in {'.html', '.htm'}:
-        # Lexical passes also see comments and text: findings remain potential.
-        scan_js(source, path, review)
-        scan_css(source, path, review)
-        parser = MarkupReview(path, review)
+        parser = MarkupReview(path, review, source)
         try:
             parser.feed(source)
             parser.close()
         except (AssertionError, ValueError):
             review.skip(path, 'markup-parse-error')
+        # One lexical pass per language, including comments and ordinary text.
+        lexical = parser.lexical_source()
+        scan_js(lexical, path, review)
+        scan_css(lexical, path, review)
     elif suffix == '.css':
         scan_css(source, path, review)
     else:

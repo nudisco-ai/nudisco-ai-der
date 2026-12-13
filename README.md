@@ -2,9 +2,9 @@
 
 Privacy-first agent skills, optional n8n workflows, local tools and offline examples from **nudisco ai**. Practical material for independent publishing, public reading APIs, immersive interfaces and passive discovery.
 
-**Version 0.6.0** · [Changelog](CHANGELOG.md) · [Agent Plugins Directory](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der)
+**Version 0.7.0** · [Changelog](CHANGELOG.md) · [Agent Plugins Directory](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der)
 
-The plugin contains nine text-only Agent Skills. You can use the four manual n8n workflows, two offline site checkers, Cursor rules and examples separately. Installing the plugin runs none of them.
+The plugin contains nine text-only Agent Skills. You can use the four manual n8n workflows, two site checkers, URL comparison and playback tools, Cursor rules and examples separately. Installing the plugin runs none of them.
 
 ## Something to open
 
@@ -34,7 +34,7 @@ For a written example, start with the [workflow publication review](examples/wor
 | [DESIGN.md](DESIGN.md) | A sourced reference for the existing nudisco ai Original reading surface. |
 | [Four n8n workflows](workflows/README.md) | Manually read RSS, search the public API, retrieve one public record, or inspect a public page's response headers. |
 | [openapi.json](openapi.json) | Four source-reviewed public read operations with response schemas; live HTTP remains unverified. |
-| [Local developer toolkit](docs/developer-toolkit.md) | Installable offline source inspection and static website link/anchor review. |
+| [Local developer toolkit](docs/developer-toolkit.md) | Check a local site, compare two URL lists or measure gaps in played audio. |
 | [Optional skill discovery staging](docs/skill-discovery.md) | Generate a local proposed well-known index with content digests. |
 | [Local site inspector](docs/site-inspector.md) | Review HTML, CSS and JavaScript files for recognizable network, storage and dynamic-code patterns without running them. |
 | [Offline examples](examples/README.md) | Adapt a publishing starter, explore four interactive demonstrations, review synthetic workflow exports and walk through a public release. |
@@ -76,6 +76,14 @@ python3 tools/check_site.py /path/to/generated/site --format json
 
 Check literal local HTML navigation, assets and fragment IDs without requesting URLs. See [the developer toolkit](docs/developer-toolkit.md) for scope, limits and optional local installation. Both tools work directly from source.
 
+### Compare a sitemap and a URL list
+
+Run `python3 tools/compare_urls.py sitemap.txt public-urls.txt` on two local text files meant to cover the same pages. The report shows which lines are missing, extra or repeated without printing the URLs. See the [worked example](docs/developer-toolkit.md#compare-public-url-lists).
+
+### Measure playback coverage
+
+Run `python3 tools/playback_coverage.py 90 0:15 5:20 60:90`. The first two intervals overlap, so the three ranges cover 50 seconds of the 90-second recording. The gap runs from second 20 to second 60. See [how to count replays and seeks](docs/developer-toolkit.md#measure-played-media).
+
 ### Agent clients
 
 Load an individual `skills/<name>/` directory with a compatible Agent Skills client. Root `plugin.json` uses Agent Plugins 1.0; `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` describe the same plugin for compatible clients. The three manifests are one identity. No hooks, MCP connections or automatic network requests are registered.
@@ -105,17 +113,17 @@ Run these commands from the repository root with Python 3.10 or newer. The Pytho
 ```bash
 python3 tools/validate.py
 python3 -m unittest discover -s tests -v
-python3 tools/package_release.py pack ../nudisco-ai-der-v0.6.0.zip
-python3 tools/package_release.py verify ../nudisco-ai-der-v0.6.0.zip
+python3 tools/package_release.py pack ../nudisco-ai-der-v0.7.0.zip
+python3 tools/package_release.py verify ../nudisco-ai-der-v0.7.0.zip
 ```
 
-Validation is offline. It checks the reviewed file boundary, identity, text skills, the source-reviewed API subset and manual workflow constraints. The suite also checks both local inspection tools and the experimental skill index. Interactive-example model tests use Node when it is available and are explicitly skipped otherwise; they execute the example scripts with controlled browser doubles. Native rendering and device behavior require separate checks. No npm installation is needed.
+Validation is offline. It checks the reviewed file boundary, identity, text skills, the source-reviewed API subset and manual workflow constraints. The suite also checks the site tools, URL comparison, playback coverage and the experimental skill index. Interactive-example model tests use Node when it is available and are explicitly skipped otherwise; they execute the example scripts with controlled browser doubles. Native rendering and device behavior require separate checks. No npm installation is needed.
 
 The packer uses an explicit file list, refuses extra files and existing output archives, and writes an inventory and checksums. It does not publish or install. GitHub Actions runs validation on real repository events. The [release walkthrough](examples/public-release/README.md) demonstrates a rejected extra file and a valid package. [Actual test scope](docs/validation.md).
 
 ## Discovery
 
-The [Agent Plugins Directory version history](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der/versions) pairs each listed version with a Git commit. Compare that commit with [`plugin.json`](plugin.json) if a catalogue copy looks out of date. The [discovery guide](docs/discovery.md#read-discovery-status-accurately) records the verified listing and its source.
+The [Agent Plugins Directory version history](https://agent-plugins.directory/nudisco-ai/nudisco-ai-der/versions) pairs each listed version with a Git commit. Compare that commit with [`plugin.json`](plugin.json) if a catalogue copy looks out of date. The [discovery guide](docs/discovery.md#read-discovery-status-accurately) records both verified listings and the version evidence for each.
 
 The [skill discovery tool](docs/skill-discovery.md) prepares an index locally. It does not host the index or submit it to a directory. Der includes no tracking, outreach or scheduled discovery jobs.
 

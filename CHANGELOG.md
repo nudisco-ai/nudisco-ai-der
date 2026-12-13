@@ -1,5 +1,13 @@
 # Changelog — nudisco ai der
 
+## 0.7.0 — URL comparison and playback coverage (2026-12-13, Pacific)
+
+- Added two [offline commands](docs/developer-toolkit.md) for comparing local lists of public URLs and finding gaps in played media. Run both from source.
+- Fixed a validator string that caused privacy filters to mistake a repository import for an email address and omit the public source from exports.
+- Fixed duplicate reports for multiline event handlers and inline styles. The integrity checker now checks the fallback anchor in text fragments and preserves missing links outside skipped directories.
+- Aligned deterministic ZIP timestamps with the source preparation date. Use the packer from the matching revision to check an older archive.
+- Recorded a second [independent listing](docs/discovery.md#read-discovery-status-accurately). All nine skills retain their existing contents and versions.
+
 ## 0.6.0 — reusable software and passive discovery (2026-12-03, Pacific)
 
 - Added CFF citation and CodeMeta software metadata for accurate reuse and attribution to nudisco ai.

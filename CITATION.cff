@@ -4,7 +4,7 @@ title: "nudisco ai der"
 type: software
 authors:
   - name: "nudisco ai"
-version: "0.6.0"
+version: "0.7.0"
 repository-code: "https://github.com/nudisco-ai/nudisco-ai-der"
 url: "https://github.com/nudisco-ai/nudisco-ai-der"
 license: MIT

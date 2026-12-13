@@ -1,6 +1,7 @@
 import copy
 import hashlib
 import json
+import json
 import shutil
 import stat
 import tempfile
@@ -51,8 +52,11 @@ class NudiscoAiPublicReleaseTests(unittest.TestCase):
         self.assertEqual(first.read_bytes(), second.read_bytes())
         result = verify(first)
         self.assertEqual(result['public_files'], len(PUBLIC_FILES))
-        self.assertEqual(result['version'], '0.6.0')
+        self.assertEqual(result['version'], json.loads((self.root / 'plugin.json').read_text())['version'])
         with zipfile.ZipFile(first) as archive:
+            prepared = json.loads(archive.read('RELEASE-MANIFEST.json'))['release_date']
+            stamp = tuple(map(int, prepared.split('-'))) + (0, 0, 0)
+            self.assertEqual({z.date_time for z in archive.infolist()}, {stamp})
             self.assertEqual(set(archive.namelist()),
                              {f'{ARCHIVE_ROOT}/{name}' for name in PUBLIC_FILES} |
                              {'RELEASE-MANIFEST.json', 'SHA256SUMS.txt'})

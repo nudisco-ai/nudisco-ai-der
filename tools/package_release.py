@@ -16,6 +16,7 @@ import stat
 import sys
 import tempfile
 import zipfile
+from datetime import date
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,8 +29,8 @@ from tools.public_files import PUBLIC_FILES, validate_public_files
 ARCHIVE_ROOT = 'nudisco-ai-der'
 MANIFEST_NAME = 'RELEASE-MANIFEST.json'
 SUMS_NAME = 'SHA256SUMS.txt'
-RELEASE_DATE = '2026-12-03'  # local source preparation date; not publication
-ZIP_TIMESTAMP = (2026, 12, 3, 0, 0, 0)
+RELEASE_DATE = '2026-12-13'  # local source preparation date, not publication
+ZIP_TIMESTAMP = date.fromisoformat(RELEASE_DATE).timetuple()[:3] + (0, 0, 0)
 MAX_MEMBER_BYTES = 5 * 1024 * 1024
 MAX_TOTAL_BYTES = 20 * 1024 * 1024
 MAX_ARCHIVE_BYTES = MAX_TOTAL_BYTES + 1024 * 1024

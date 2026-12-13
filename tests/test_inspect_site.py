@@ -67,6 +67,35 @@ class NudiscoAiSiteInspectorTests(unittest.TestCase):
         self.write('page.html', '<img src="https://example.invalid/private" src="">')
         self.assertIn('html-resource-absolute', self.rules(inspect_site(self.root)))
 
+    def test_multiline_inline_patterns_use_physical_lines_once(self):
+        self.write('page.html', '''<button
+ id="start"
+ onclick="fetch(&quot;/page&quot;)"
+ style="background:url(/tile)">go</button>
+<script>fetch('/other')</script>''')
+        report = inspect_site(self.root)
+        self.assertEqual([(f['rule'], f['line']) for f in report['findings']],
+                         [('js-fetch', 3), ('css-resource-other', 4), ('js-fetch', 5)])
+
+    def test_decoded_inline_code_keeps_real_line_numbers(self):
+        self.write('page.html', '''<button title="amp &amp; more"
+ ONCLICK='&#10;f&#101;tch("/DO_NOT_PUBLISH")
+ localStor&#97;ge.clear()'
+ style="background:u&#114;l(//example.invalid/tile)">go</button>''')
+        report = inspect_site(self.root)
+        self.assertEqual([(f['rule'], f['line']) for f in report['findings']],
+                         [('js-fetch', 2), ('js-web-storage', 3), ('css-resource-absolute', 4)])
+        self.assertNotIn('DO_NOT_PUBLISH', json.dumps(report))
+
+    def test_encoded_css_has_only_its_decoded_resource_kind(self):
+        self.write('page.html', '''<!-- <p style="color:red"> -->
+<p>text</p><span
+ style="background:url(&quot;https://example.invalid/tile&quot;)"></span>
+<button onclick="f&#101;tch('/')">go</button>''')
+        report = inspect_site(self.root)
+        self.assertEqual([(f['rule'], f['line']) for f in report['findings']],
+                         [('css-resource-absolute', 3), ('js-fetch', 4)])
+
     def test_stylesheet_imports_and_resource_values_are_not_copied(self):
         self.write('site.css', '''@import "https://styles.invalid/DO_NOT_PUBLISH";
 @font-face { src: url('/fonts/local.woff2'); }

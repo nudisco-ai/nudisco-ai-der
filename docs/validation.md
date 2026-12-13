@@ -1,18 +1,20 @@
 # nudisco ai der — compatibility and validation
 
-Version 0.6.0 · Reviewed December 13, 2026
+Version 0.7.0 · Reviewed December 13, 2026
 
 ## Current review
 
-**128 tests passed with no skips** on Python 3.12.16 and Node.js 24.24.0. The public source contains 80 files, including nine text skills, three plugin manifests, two Cursor rules and four manual n8n templates. The [Agent Plugins Directory listing](discovery.md#read-discovery-status-accurately) identifies the December 3 source commit for this version.
+**153 tests passed with no skips** on Python 3.12.16 and Node.js 24.24.0. The public source contains 84 files, including nine text skills, three plugin manifests, two Cursor rules and four manual n8n templates. The [two independent listings](discovery.md#read-discovery-status-accurately) were observed before this update. Neither confirms indexing of 0.7.0.
 
 | Test group | Passing cases | Scope |
 | --- | ---: | --- |
-| Material validation | 20 | Identity, version references, documented workflows and rejected changes |
+| Material validation | 22 | Identity, version references, documented workflows and rejected changes |
 | Supported workflows | 26 | Exact graphs for RSS, search, record lookup and response headers |
 | Packaging | 14 | Deterministic archives, byte verification and rejected inputs |
-| Site inspector | 17 | Source patterns, limits and filesystem boundaries |
-| Static site integrity | 13 | Local links, assets, fragments and inspection limits |
+| Site inspector | 20 | Source patterns, limits and filesystem boundaries |
+| Static site integrity | 16 | Local links, assets, fragments and inspection limits |
+| URL comparison | 10 | Origin checks, exact differences, duplicate lines, output privacy and file limits |
+| Playback coverage | 7 | Unique intervals, gaps, replays, precision and bounds |
 | Skill discovery | 6 | Local staging, inventory and digest verification |
 | Immersive rendering | 7 | Inline script with DOM and timer doubles |
 | Interactive history | 7 | Inline script with DOM and observer doubles |
@@ -20,6 +22,8 @@ Version 0.6.0 · Reviewed December 13, 2026
 | Spatial text | 10 | Eight model cases and two page adapter cases with DOM and event doubles |
 
 The package checks use the reviewed file list. The skill staging tool separately verified the bytes of all nine skills. Neither operation hosts or installs anything.
+
+A separate offline check built a wheel from a disposable copy, installed it in an isolated Python environment and ran both site checkers on the five examples. Their JSON reports matched the source commands. The URL and playback examples in the [toolkit guide](developer-toolkit.md) also produced the documented results directly from source.
 
 ## Source checks
 
@@ -96,10 +100,10 @@ python3 tools/inspect_site.py examples
 python3 tools/check_site.py examples
 python3 tools/skill_index.py stage ../nudisco-ai-der-skill-stage
 python3 tools/skill_index.py verify ../nudisco-ai-der-skill-stage
-python3 tools/package_release.py pack ../nudisco-ai-der-v0.6.0.zip
-python3 tools/package_release.py verify ../nudisco-ai-der-v0.6.0.zip
+python3 tools/package_release.py pack ../nudisco-ai-der-v0.7.0.zip
+python3 tools/package_release.py verify ../nudisco-ai-der-v0.7.0.zip
 ```
 
-The current packer uses an explicit 80-file source inventory, refuses extra files and existing output archives, and writes sizes and SHA-256 digests outside the source directory. Verification checks those bytes without extracting or executing them. Regression cases also unpack a generated archive into a disposable directory and validate its source tree. The [release walkthrough](../examples/public-release/README.md) includes a rejected extra file.
+The current packer uses an explicit 84-file source inventory, refuses extra files and existing output archives, and writes sizes and SHA-256 digests outside the source directory. Verification checks those bytes without extracting or executing them. For older archives, use the verifier from the corresponding source revision. Regression cases also unpack a generated archive into a disposable directory and validate its source tree. The [release walkthrough](../examples/public-release/README.md) includes a rejected extra file.
 
 Packaging does not publish or install anything. Checksums establish retained bytes, not authorship, remote behavior or independent adoption. The MIT license covers new der material; other nudisco ai writing, recordings, artwork and private production material remain outside this package.

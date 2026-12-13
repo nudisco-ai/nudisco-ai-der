@@ -10,6 +10,7 @@ from urllib.parse import unquote, urlsplit
 HTML = {'.html', '.htm'}
 IGNORE = {'.git', '.hg', '.svn', '__pycache__', 'node_modules', '.venv', 'venv'}
 MAX_ENTRIES = 10000
+MAX_DEPTH = 64
 MAX_HTML = 500
 MAX_FILE = 1024 * 1024
 MAX_TOTAL = 8 * 1024 * 1024
@@ -60,7 +61,8 @@ def local_target(source, value):
     if parsed.scheme or parsed.netloc or value.startswith('//'):
         return None
     raw = unquote(parsed.path, errors='strict')
-    fragment = unquote(parsed.fragment, errors='strict')
+    # Only a literal directive delimiter ends the fallback anchor.
+    fragment = unquote(parsed.fragment.partition(':~:')[0], errors='strict')
     if '\\' in raw or any(ord(c) < 32 or ord(c) == 127 for c in raw):
         raise ValueError('ambiguous-reference')
     if not raw:
@@ -93,6 +95,7 @@ def check_site(path):
         raise ValueError('Select a local website directory.')
     findings, issues, files, dirs, pages = [], set(), set(), {''}, {}
     count = total = 0
+    skipped = set()
 
     def finding(source, line, rule):
         if len(findings) >= MAX_FINDINGS:
@@ -102,7 +105,8 @@ def check_site(path):
 
     def walk(folder, depth=0):
         nonlocal count, total
-        if depth > 64:
+        if depth > MAX_DEPTH:
+            skipped.add(Path(folder).relative_to(root).as_posix())
             issues.add('depth-limit'); return
         try:
             with os.scandir(folder) as iterator:
@@ -117,12 +121,15 @@ def check_site(path):
                     return
                 rel = Path(entry.path).relative_to(root).as_posix()
                 if entry.is_symlink():
+                    skipped.add(rel)
                     issues.add('symlink-skipped'); continue
                 if entry.is_dir(follow_symlinks=False):
                     if entry.name in IGNORE:
+                        skipped.add(rel)
                         issues.add('excluded-directory'); continue
                     dirs.add(rel); walk(entry.path, depth+1); continue
                 if not entry.is_file(follow_symlinks=False):
+                    skipped.add(rel)
                     issues.add('nonregular-skipped'); continue
                 files.add(rel)
                 if Path(rel).suffix.lower() not in HTML:
@@ -146,9 +153,19 @@ def check_site(path):
                 except (OSError, UnicodeError, ValueError, AssertionError):
                     issues.add('unreadable-html')
         except OSError:
+            skipped.add(Path(folder).relative_to(root).as_posix())
             issues.add('unreadable-directory')
     walk(root)
-    inventory_complete = not issues.intersection({'entry-limit','depth-limit','unreadable-directory','symlink-skipped','excluded-directory','nonregular-skipped'})
+
+    def inventory_uncertain(target):
+        if 'entry-limit' in issues or '.' in skipped:
+            return True
+        if not skipped:
+            return False
+        # Only walk prefixes that could have appeared in the bounded inventory.
+        parts = target.split('/', MAX_DEPTH + 1)[:MAX_DEPTH + 1]
+        return any('/'.join(parts[:i]) in skipped for i in range(1, len(parts) + 1))
+
     external = 0
     for source, page in sorted(pages.items()):
         for line in page.duplicate_anchors:
@@ -167,7 +184,7 @@ def check_site(path):
             if directory in dirs:
                 target = (directory + '/' if directory else '') + 'index.html'
             if target not in files:
-                if inventory_complete:
+                if not inventory_uncertain(target):
                     finding(source, line, 'missing-local-target')
                 else:
                     issues.add('target-inventory-incomplete')
@@ -175,7 +192,7 @@ def check_site(path):
             if fragment and Path(target).suffix.lower() in HTML:
                 if target not in pages:
                     issues.add('anchor-target-unreadable')
-                elif fragment not in pages[target].anchors and not fragment.startswith(':~:text=') and fragment.lower() != 'top':
+                elif fragment not in pages[target].anchors and fragment.lower() != 'top':
                     finding(source, line, 'missing-anchor')
     if not pages:
         issues.add('no-html-read')

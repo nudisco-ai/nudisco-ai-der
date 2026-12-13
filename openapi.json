@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "nudisco ai — public reading API (source-reviewed REST subset)",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "description": "Versioned documentation of four public JSON read operations, using the supplied service model and historical route documentation. The deployed HTTP adapter and live contract remain unverified; the service-owned specification is authoritative. The document version is the der collection version, not a service version.",
     "contact": {
       "name": "nudisco ai",

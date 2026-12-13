@@ -31,8 +31,9 @@ python3 tools/inspect_site.py /path/to/your/site --format json > ../site-review.
 
 The JSON form includes `schema_version: 1`, scope, limits, read counts, findings,
 skipped entries, and coverage issues. Each finding has a relative `path`, `line`,
-`category`, stable `rule` identifier and fixed explanation. Lines for HTML
-attributes identify the start of the containing tag. Repeated matches of the
+`category`, stable `rule` identifier and fixed explanation. HTML resource and navigation
+findings identify the start of the tag. JavaScript and CSS patterns in inline
+attributes use the physical source line. Repeated matches of the
 same rule on one line are grouped; the report is not an occurrence counter.
 
 Source excerpts, URLs, query strings, cookie values and storage values are not
@@ -71,8 +72,8 @@ and link-ping attributes. A finding does not mean the behavior is unwanted.
 
 HTML uses Python's standard `HTMLParser` for attributes. Lexical JavaScript and
 CSS passes also inspect HTML source, including ordinary text and comments.
-Decoded inline event-handler and style attributes receive the respective
-lexical checks. This is intentionally a source triage tool, not an interpreter.
+The inspector decodes character references in inline handlers and styles
+before the lexical checks. Encoded newlines do not change source line numbers. This is intentionally a source triage tool, not an interpreter.
 
 **Known false positives and gaps:** comments, strings, inactive branches and
 documentation can match. Computed property names, aliases, escaped identifiers,

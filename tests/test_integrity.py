@@ -36,6 +36,31 @@ class IntegrityTests(unittest.TestCase):
         self.write('a b.html','<a name="café">anchor</a>')
         self.assertEqual(self.rules(),[])
 
+    def test_text_directives_check_the_file_and_fallback_only(self):
+        self.write('notes.html', '<p id="café">hello</p>')
+        self.write('index.html', '<a href="notes.html#caf%C3%A9:~:text=hello">a</a>'
+                   '<a href="notes.html#:~:text=absent">b</a>')
+        self.assertEqual(self.rules(), [])
+        self.write('index.html', '<a href="notes.html#missing:~:text=hello">a</a>'
+                   '<a href="missing.html#:~:text=hello">b</a>')
+        self.assertEqual(self.rules(), ['missing-anchor', 'missing-local-target'])
+
+    def test_encoded_directive_delimiter_remains_part_of_id(self):
+        self.write('index.html', '<p id="intro:~:text=one"></p>'
+                   '<a href="#intro%3A~%3Atext=one">a</a>'
+                   '<a href="#%3A~%3Atext=two">b</a>')
+        self.assertEqual(self.rules(), ['missing-anchor'])
+
+    def test_unrelated_exclusion_preserves_known_missing_links(self):
+        (self.root/'node_modules').mkdir()
+        self.write('index.html', '<a href="node_modules/unknown">a</a>' + '\n'
+                   '<a href="node_modules2/gone">b</a>')
+        report = check_site(self.root)
+        self.assertFalse(report['complete'])
+        self.assertIn('target-inventory-incomplete', report['coverage_issues'])
+        self.assertEqual(report['findings'], [
+            {'path': 'index.html', 'line': 2, 'rule': 'missing-local-target'}])
+
     def test_external_and_sensitive_values_not_reported(self):
         self.write('index.html','<img src="https://example.invalid/SECRET"><a href="missing?secret=DO_NOT_COPY">a</a>')
         report=check_site(self.root); encoded=json.dumps(report)

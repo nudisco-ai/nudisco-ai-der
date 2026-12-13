@@ -24,6 +24,21 @@ class NudiscoAiMaterialTests(unittest.TestCase):
     def test_baseline(self):
         self.assertEqual(validate(self.root), {'skills':9,'manifests':3,'documented_read_routes':4,'cursor_rules':2,'n8n_workflows':4})
 
+    def test_canonical_import_requires_its_own_line(self):
+        path = self.root / 'CLAUDE.md'
+        path.write_text('@AGENTS.md\n')
+        validate(self.root)
+        for invalid in ('see @AGENTS.md', '@AGENTS.md.bak', ''):
+            with self.subTest(invalid=invalid):
+                path.write_text(invalid)
+                with self.assertRaisesRegex(ValueError, 'must import'):
+                    validate(self.root)
+
+    def test_import_source_avoids_email_like_tokens(self):
+        # A literal newline escape next to the import trips text export filters.
+        source = (self.root / 'tools/validate.py').read_bytes()
+        self.assertNotRegex(source, rb'[\w.+%-]+@AGENTS[.]md')
+
     def test_documented_collection_version(self):
         version = json.loads((self.root / 'plugin.json').read_text(encoding='utf-8'))['version']
         readme = (self.root / 'README.md').read_text(encoding='utf-8')
@@ -57,7 +72,7 @@ class NudiscoAiMaterialTests(unittest.TestCase):
 
     def test_citation_version_divergence(self):
         path = self.root/'CITATION.cff'
-        path.write_text(path.read_text().replace('version: "0.6.0"', 'version: "9.0.0"'))
+        path.write_text(re.sub(r'(?m)^version: .*$', 'version: "9.0.0"', path.read_text()))
         with self.assertRaisesRegex(ValueError,'CITATION.cff differs'):
             validate(self.root)
 
@@ -110,7 +125,7 @@ class NudiscoAiMaterialTests(unittest.TestCase):
 
     def test_toolkit_version_divergence(self):
         path = self.root/'pyproject.toml'
-        path.write_text(path.read_text().replace('version = "0.6.0"', 'version = "9.0.0"'))
+        path.write_text(re.sub(r'(?m)^version = .*$', 'version = "9.0.0"', path.read_text()))
         with self.assertRaisesRegex(ValueError, 'Toolkit metadata diverges'):
             validate(self.root)
 

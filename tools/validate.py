@@ -199,7 +199,8 @@ def validate(root=ROOT):
         require(len(header) == 2 and header[0].startswith('description: ') and header[1] == 'alwaysApply: false', f'{path}: rule must be selective and described')
         description = scalar(header[0].removeprefix('description: '))
         require(bool(description.strip()) and bool(parts[1].strip()), f'{path}: empty rule')
-    require('\n@AGENTS.md\n' in (root/'CLAUDE.md').read_text(), 'CLAUDE.md must import canonical repository instructions')
+    imports = (root/'CLAUDE.md').read_text(encoding='utf-8').splitlines()
+    require('@AGENTS.md' in imports, 'CLAUDE.md must import canonical repository instructions')
     workflows = validate_workflows(root)
     validate_public_files(root)
     return {'skills':len(paths),'manifests':len(manifests),'documented_read_routes':len(ids),'cursor_rules':len(rules),**workflows}
